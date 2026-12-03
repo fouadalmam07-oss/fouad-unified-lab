@@ -136,6 +136,26 @@ button:hover { border-color: var(--accent); }
 </div>
 
 <div class="container">
+
+  <!-- البطاقات الثلاث في وسط الشاشة: كلمة المرور - الشبكة - اللغات البرمجية -->
+  <section class="panel" id="center-three-hub">
+    <h2 style="margin:0 0 14px;color:#38bdf8;text-align:center;">⚡ الأدوات الرئيسية</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+      <a href="projects/password-generator-Verification/password.html" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
+        <strong style="color:#38bdf8;font-size:16px;">🔑 كلمة المرور</strong>
+        <span style="font-size:13px;color:#cbd5e1;">توليد كلمات المرور والتحقق من قوتها</span>
+      </a>
+      <a href="projects/password-generator-Verification/subnet.html" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
+        <strong style="color:#38bdf8;font-size:16px;">🌐 الشبكة</strong>
+        <span style="font-size:13px;color:#cbd5e1;">حساب الشبكات الفرعية وعناوين IP</span>
+      </a>
+      <a href="#termux-langs" onclick="window.__toggleLangsPanel(true)" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
+        <strong style="color:#38bdf8;font-size:16px;">💻 اللغات البرمجية</strong>
+        <span style="font-size:13px;color:#cbd5e1;">المترجمات والمكتبات ومحرر الأكواد</span>
+      </a>
+    </div>
+  </section>
+
   <!-- 2. قسم اللغات والمترجمات والمكتبات -->
   <section id="termux-langs" class="panel" style="display:block;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -482,5 +502,13 @@ fetch('languages.json')
 runRubikCipher();
 buildMatrixGrid();
 </script>
+
+<!-- المرآة الأرضية في الزاوية السفلية اليسرى -->
+<div id="floor-mirror" style="position:fixed;bottom:14px;left:14px;z-index:9995;background:rgba(15,23,42,0.92);border:1px solid #38bdf8;border-radius:12px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;backdrop-filter:blur(6px);">
+  <video id="floorMirrorVideo" autoplay playsinline muted style="width:76px;height:54px;border-radius:8px;object-fit:cover;transform:scaleX(-1);background:#020617;display:none;"></video>
+  <div id="floorMirrorPlaceholder" style="font-size:12px;color:#cbd5e1;">🪞 المرآة الأرضية</div>
+  <button type="button" id="floorMirrorBtn" onclick="window.__toggleFloorMirror()" style="padding:5px 9px;font-size:11.5px;border-radius:7px;background:#0284c7;color:#fff;border:none;">تشغيل</button>
+</div>
+
 </body>
 </html>
