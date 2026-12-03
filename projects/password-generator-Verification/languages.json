@@ -1,0 +1,2902 @@
+[
+  {
+    "name": "Web Design (HTML / CSS / JS / ASP / JSP)",
+    "version": "HTML5 / ES2025 / ASP / JSP",
+    "description": "تصاميم الويب — الأدوات: Browser, Node.js, Apache/Nginx | المكتبات: Tailwind, React, Express, ASP.NET, JSP",
+    "install_cmd": "pkg install nodejs",
+    "compiler": "node server.js / python3 -m http.server 8080",
+    "libraries": "HTML5, CSS3, JavaScript (JS/JpAs), ASP/ASF, JSP",
+    "category": "web",
+    "sample_code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<body>\n  <h3>مرحباً بك في تصميم الويب</h3>\n  <script>console.log('Web & JS Ready');</script>\n</body>\n</html>"
+  },
+  {
+    "name": "Computer Dev (Microsoft / Linux / Unix)",
+    "version": "Win32 / POSIX / Linux",
+    "description": "تطوير الحاسوب — الأدوات: gcc/clang/make, PowerShell/.NET, WinAPI/POSIX | المكتبات: pthread, glibc, Win32 API",
+    "install_cmd": "pkg install clang make bash",
+    "compiler": "gcc app.c -o app && ./app",
+    "libraries": "libc, pthread, openssl, curl, .NET / Win32",
+    "category": "desktop",
+    "sample_code": "#include <stdio.h>\nint main(void) {\n    printf(\"Desktop / Linux / Unix / Microsoft Dev Ready\\n\");\n    return 0;\n}"
+  },
+  {
+    "name": "Mobile Dev (Android / iOS / Mac)",
+    "version": "Android / Swift / Flutter",
+    "description": "تطوير الموبايل — الأدوات: Android SDK/Gradle, Xcode/Swift, Flutter/Dart | المكتبات: Jetpack, SwiftUI, Dio",
+    "install_cmd": "pkg install aapt2 clang",
+    "compiler": "gradle assembleDebug / swiftc main.swift",
+    "libraries": "AndroidX, Jetpack Compose, SwiftUI, Flutter SDK",
+    "category": "mobile",
+    "sample_code": "// مثال منطق تطبيق موبايل (Kotlin / Swift style)\nfun welcomeMessage(platform: String): String {\n    return \"تطبيق الموبايل يعمل على نظام $platform\"\n}\nprintln(welcomeMessage(\"Android / iOS\"))"
+  },
+  {
+    "name": "AI & Machine Learning",
+    "version": "Python AI Stack",
+    "description": "الذكاء الاصطناعي — المفسر: python3 | المكتبات: numpy, pandas, scikit-learn, torch, transformers, langchain",
+    "install_cmd": "pkg install python && pip install numpy requests",
+    "compiler": "python3 train.py",
+    "libraries": "numpy, pandas, scipy, scikit-learn, torch, transformers",
+    "category": "ai",
+    "sample_code": "# مثال تهيئة بيانات بسيطة للذكاء الاصطناعي\ndata = [10, 20, 30, 40]\navg = sum(data) / len(data)\nprint(\"المتوسط الحسابي:\", avg)"
+  },
+  {
+    "name": "Oracle Database & PL/SQL",
+    "version": "Oracle SQL / PL-SQL",
+    "description": "قاعدة بيانات Oracle — الأدوات: SQL*Plus / SQLcl / Oracle XE | المكتبات: oracledb (Node/Python)",
+    "install_cmd": "pkg install sqlcipher",
+    "compiler": "sqlplus user/pass@localhost/XE",
+    "libraries": "oracledb (Python / Node.js), cx_Oracle",
+    "category": "oracle",
+    "sample_code": "SELECT 'Oracle SQL Ready' AS status FROM DUAL;\n-- مثال PL/SQL:\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('Hello Oracle PL/SQL');\nEND;\n/"
+  },
+  {
+    "name": "Java (OpenJDK)",
+    "version": "JDK 17 / 21",
+    "description": "لغة Java — المترجم والمشغل: javac و java | المكتبات: java.util, java.io, Spring, Maven, Gradle",
+    "install_cmd": "pkg install openjdk-17",
+    "compiler": "javac Main.java && java Main",
+    "libraries": "java.util.*, java.io.*, maven, gradle",
+    "category": "java",
+    "sample_code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello Java!\");\n    }\n}"
+  },
+  {
+    "name": "C# (.NET / Mono)",
+    "version": ".NET / Mono",
+    "description": "لغة C# — المترجم/المشغل: dotnet / mono / csc | المكتبات: System, System.Collections.Generic, LINQ",
+    "install_cmd": "pkg install mono",
+    "compiler": "mcs Program.cs && mono Program.exe",
+    "libraries": "System, System.IO, System.Linq, Newtonsoft.Json",
+    "category": "csharp",
+    "sample_code": "using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Hello C#!\");\n    }\n}"
+  },
+  {
+    "name": "SQL (SQLite / MariaDB / PostgreSQL)",
+    "version": "SQL Standard",
+    "description": "قواعد بيانات SQL — المحركات: sqlite3, mariadb, postgresql | المكتبات: sqlite3, psycopg2, pymysql",
+    "install_cmd": "pkg install sqlite mariadb",
+    "compiler": "sqlite3 app.db",
+    "libraries": "sqlite3 (مدمج في Python), pymysql, psycopg2",
+    "category": "sql",
+    "sample_code": "CREATE TABLE IF NOT EXISTS students (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  major TEXT\n);\nINSERT INTO students (name, major) VALUES ('فؤاد', 'IT');\nSELECT * FROM students;"
+  },
+  {
+    "name": "Termux Environment",
+    "version": "Latest",
+    "description": "بيئة Termux — الأوامر: pkg, apt, termux-setup-storage | الأدوات: openssh, git, vim, nano, python, clang",
+    "install_cmd": "pkg update && pkg upgrade -y && pkg install git vim python clang -y",
+    "compiler": "pkg install <package-name>",
+    "libraries": "termux-api, termux-tools, proot, proot-distro",
+    "category": "termux",
+    "sample_code": "# تحديث الحزم وتثبيت الأدوات الأساسية في Termux\npkg update -y && pkg install -y git python clang nano\necho \"Termux جاهز للعمل\""
+  },
+  {
+    "name": "Python 3",
+    "version": "3.12+",
+    "description": "لغة Python — المفسر: python3 | المكتبات: pip, numpy, pandas, requests, flask, torch",
+    "install_cmd": "pkg install python",
+    "compiler": "python3 script.py",
+    "libraries": "pip install numpy pandas requests flask beautifulsoup4",
+    "category": "python",
+    "sample_code": "def greet(name):\n    return f\"مرحباً {name} من بايثون في Termux!\"\n\nprint(greet(\"فؤاد\"))"
+  },
+  {
+    "name": "C++ (clang / g++)",
+    "version": "C++17 / C++20",
+    "description": "لغة C++ — المترجم: clang++ / g++ | المكتبات: STL, iostream, vector, algorithm, cmake",
+    "install_cmd": "pkg install clang cmake",
+    "compiler": "clang++ main.cpp -o main && ./main",
+    "libraries": "iostream, vector, string, algorithm, fmt, boost",
+    "category": "cpp",
+    "sample_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {10, 20, 30};\n    cout << \"Hello C++ from Termux! Count: \" << nums.size() << endl;\n    return 0;\n}"
+  },
+  {
+    "name": "abseil-cpp",
+    "version": "20250814.1",
+    "description": "Abseil C++ Common Libraries",
+    "install_cmd": "pkg install abseil-cpp",
+    "compiler": "pkg install abseil-cpp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ abseil-cpp\nconsole.log('Ready: abseil-cpp');"
+  },
+  {
+    "name": "algernon",
+    "version": "1.17.9",
+    "description": "Small self-contained web server with Lua, Markdown, QUIC, Redis and PostgreSQL support",
+    "install_cmd": "pkg install algernon",
+    "compiler": "pkg install algernon",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ algernon\nconsole.log('Ready: algernon');"
+  },
+  {
+    "name": "ant",
+    "version": "1.10.17",
+    "description": "Java based build tool like make",
+    "install_cmd": "pkg install ant",
+    "compiler": "pkg install ant",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ ant\nconsole.log('Ready: ant');"
+  },
+  {
+    "name": "aosp-libs",
+    "version": "16.0.0_r4",
+    "description": "bionic libc, libicuuc, liblzma, zlib, and boringssl for package builder and termux-docker",
+    "install_cmd": "pkg install aosp-libs",
+    "compiler": "pkg install aosp-libs",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ aosp-libs\nconsole.log('Ready: aosp-libs');"
+  },
+  {
+    "name": "aosp-utils",
+    "version": "16.0.0_r4",
+    "description": "AOSP-based mksh, toybox and iputils for termux-docker",
+    "install_cmd": "pkg install aosp-utils",
+    "compiler": "pkg install aosp-utils",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ aosp-utils\nconsole.log('Ready: aosp-utils');"
+  },
+  {
+    "name": "asciidoctor",
+    "version": "2.0.26",
+    "description": "An implementation of AsciiDoc in Ruby",
+    "install_cmd": "pkg install asciidoctor",
+    "compiler": "pkg install asciidoctor",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ asciidoctor\nconsole.log('Ready: asciidoctor');"
+  },
+  {
+    "name": "asm-lsp",
+    "version": "0.10.1",
+    "description": "language server for NASM/GAS/GO assembly",
+    "install_cmd": "pkg install asm-lsp",
+    "compiler": "pkg install asm-lsp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ asm-lsp\nconsole.log('Ready: asm-lsp');"
+  },
+  {
+    "name": "atomvm",
+    "version": "1:0.6.6-1",
+    "description": "The minimal Erlang VM implementation",
+    "install_cmd": "pkg install atomvm",
+    "compiler": "pkg install atomvm",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ atomvm\nconsole.log('Ready: atomvm');"
+  },
+  {
+    "name": "beanshell",
+    "version": "2.1.1-1",
+    "description": "Small, free, embeddable, source level Java interpreter with object based scripting language features written in Java",
+    "install_cmd": "pkg install beanshell",
+    "compiler": "pkg install beanshell",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ beanshell\nconsole.log('Ready: beanshell');"
+  },
+  {
+    "name": "bear",
+    "version": "4.1.4",
+    "description": "Bear is a tool that generates a compilation database for clang tooling.",
+    "install_cmd": "pkg install bear",
+    "compiler": "pkg install bear",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ bear\nconsole.log('Ready: bear');"
+  },
+  {
+    "name": "binutils-cross",
+    "version": "2.46.0-3",
+    "description": "GNU Binutils for cross build on the host (NOT for Termux)",
+    "install_cmd": "pkg install binutils-cross",
+    "compiler": "pkg install binutils-cross",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ binutils-cross\nconsole.log('Ready: binutils-cross');"
+  },
+  {
+    "name": "blackbox",
+    "version": "1.20220610",
+    "description": "Safely store secrets in Git/Mercurial/Subversion",
+    "install_cmd": "pkg install blackbox",
+    "compiler": "pkg install blackbox",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ blackbox\nconsole.log('Ready: blackbox');"
+  },
+  {
+    "name": "ca-certificates-java",
+    "version": "1:2026.05.14",
+    "description": "Common CA certificates (java keystore format)",
+    "install_cmd": "pkg install ca-certificates-java",
+    "compiler": "pkg install ca-certificates-java",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ ca-certificates-java\nconsole.log('Ready: ca-certificates-java');"
+  },
+  {
+    "name": "cargo-binstall",
+    "version": "1.20.1",
+    "description": "Tool to fetch and install precompiled musl-based static binaries from the Rust ecosystem",
+    "install_cmd": "pkg install cargo-binstall",
+    "compiler": "pkg install cargo-binstall",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cargo-binstall\nconsole.log('Ready: cargo-binstall');"
+  },
+  {
+    "name": "cargo-leptos",
+    "version": "0.3.6",
+    "description": "Build tool for the Rust framework Leptos",
+    "install_cmd": "pkg install cargo-leptos",
+    "compiler": "pkg install cargo-leptos",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cargo-leptos\nconsole.log('Ready: cargo-leptos');"
+  },
+  {
+    "name": "cavif",
+    "version": "1.6.0",
+    "description": "AVIF image creator in pure Rust",
+    "install_cmd": "pkg install cavif",
+    "compiler": "pkg install cavif",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cavif\nconsole.log('Ready: cavif');"
+  },
+  {
+    "name": "cccc",
+    "version": "3.2.0-1",
+    "description": "Source code counter and metrics tool for C++, C, and Java",
+    "install_cmd": "pkg install cccc",
+    "compiler": "pkg install cccc",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cccc\nconsole.log('Ready: cccc');"
+  },
+  {
+    "name": "cgdb",
+    "version": "0.8.0-1",
+    "description": "A lightweight curses (terminal-based) interface to the GNU Debugger (GDB)",
+    "install_cmd": "pkg install cgdb",
+    "compiler": "pkg install cgdb",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cgdb\nconsole.log('Ready: cgdb');"
+  },
+  {
+    "name": "clang",
+    "version": "21.1.8-2",
+    "description": "C language frontend for LLVM",
+    "install_cmd": "pkg install clang",
+    "compiler": "pkg install clang",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ clang\nconsole.log('Ready: clang');"
+  },
+  {
+    "name": "cli11",
+    "version": "2.6.2",
+    "description": "Command line parser for C++11",
+    "install_cmd": "pkg install cli11",
+    "compiler": "pkg install cli11",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cli11\nconsole.log('Ready: cli11');"
+  },
+  {
+    "name": "cmake",
+    "version": "4.3.4",
+    "description": "Family of tools designed to build, test and package software",
+    "install_cmd": "pkg install cmake",
+    "compiler": "pkg install cmake",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cmake\nconsole.log('Ready: cmake');"
+  },
+  {
+    "name": "cmake-curses-gui",
+    "version": "4.3.4",
+    "description": "Curses based user interface for CMake (ccmake)",
+    "install_cmd": "pkg install cmake-curses-gui",
+    "compiler": "pkg install cmake-curses-gui",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ cmake-curses-gui\nconsole.log('Ready: cmake-curses-gui');"
+  },
+  {
+    "name": "codon",
+    "version": "0.19.6",
+    "description": "A high-performance, zero-overhead, extensible Python compiler using LLVM",
+    "install_cmd": "pkg install codon",
+    "compiler": "pkg install codon",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ codon\nconsole.log('Ready: codon');"
+  },
+  {
+    "name": "composer",
+    "version": "2.10.1",
+    "description": "Dependency Manager for PHP",
+    "install_cmd": "pkg install composer",
+    "compiler": "pkg install composer",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ composer\nconsole.log('Ready: composer');"
+  },
+  {
+    "name": "corrosion",
+    "version": "0.6.1",
+    "description": "Tool for integrating Rust into an existing CMake project",
+    "install_cmd": "pkg install corrosion",
+    "compiler": "pkg install corrosion",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ corrosion\nconsole.log('Ready: corrosion');"
+  },
+  {
+    "name": "crystal",
+    "version": "1.20.2",
+    "description": "Fast and statically typed, compiled language with Ruby-like syntax",
+    "install_cmd": "pkg install crystal",
+    "compiler": "pkg install crystal",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ crystal\nconsole.log('Ready: crystal');"
+  },
+  {
+    "name": "dbus-python",
+    "version": "1.4.0-2",
+    "description": "Python bindings for D-Bus",
+    "install_cmd": "pkg install dbus-python",
+    "compiler": "pkg install dbus-python",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ dbus-python\nconsole.log('Ready: dbus-python');"
+  },
+  {
+    "name": "dex2jar",
+    "version": "2.4-1",
+    "description": "Tools to work with android .dex and java .class files",
+    "install_cmd": "pkg install dex2jar",
+    "compiler": "pkg install dex2jar",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ dex2jar\nconsole.log('Ready: dex2jar');"
+  },
+  {
+    "name": "dnslookup",
+    "version": "1.12.0",
+    "description": "Simple command line utility to make DNS lookups. Supports all known DNS protocols: plain DNS, DoH, DoT, DoQ, DNSCrypt.",
+    "install_cmd": "pkg install dnslookup",
+    "compiler": "pkg install dnslookup",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "ai",
+    "sample_code": "// كود تجريبي لـ dnslookup\nconsole.log('Ready: dnslookup');"
+  },
+  {
+    "name": "docopt",
+    "version": "0.6.3-4",
+    "description": "Command line arguments parser for C++11 and later",
+    "install_cmd": "pkg install docopt",
+    "compiler": "pkg install docopt",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ docopt\nconsole.log('Ready: docopt');"
+  },
+  {
+    "name": "doctest",
+    "version": "2.5.2",
+    "description": "The fastest feature-rich C++11/14/17/20 single-header testing framework",
+    "install_cmd": "pkg install doctest",
+    "compiler": "pkg install doctest",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ doctest\nconsole.log('Ready: doctest');"
+  },
+  {
+    "name": "doxygen",
+    "version": "1.17.0",
+    "description": "A documentation system for C++, C, Java, IDL and PHP",
+    "install_cmd": "pkg install doxygen",
+    "compiler": "pkg install doxygen",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ doxygen\nconsole.log('Ready: doxygen');"
+  },
+  {
+    "name": "dpkg-perl",
+    "version": "1.22.6-5",
+    "description": "Perl modules for dpkg",
+    "install_cmd": "pkg install dpkg-perl",
+    "compiler": "pkg install dpkg-perl",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ dpkg-perl\nconsole.log('Ready: dpkg-perl');"
+  },
+  {
+    "name": "dust",
+    "version": "1.2.4",
+    "description": "A more intuitive version of du in rust",
+    "install_cmd": "pkg install dust",
+    "compiler": "pkg install dust",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ dust\nconsole.log('Ready: dust');"
+  },
+  {
+    "name": "dx",
+    "version": "1.16-7",
+    "description": "Command which takes in Java class files and converts them to format executable by Dalvik VM",
+    "install_cmd": "pkg install dx",
+    "compiler": "pkg install dx",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ dx\nconsole.log('Ready: dx');"
+  },
+  {
+    "name": "ecj",
+    "version": "4.12-5",
+    "description": "Eclipse Compiler for Java",
+    "install_cmd": "pkg install ecj",
+    "compiler": "pkg install ecj",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ ecj\nconsole.log('Ready: ecj');"
+  },
+  {
+    "name": "elixir",
+    "version": "1.20.2",
+    "description": "Elixir is a dynamic, functional language designed for building scalable and maintainable applications",
+    "install_cmd": "pkg install elixir",
+    "compiler": "pkg install elixir",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "ai",
+    "sample_code": "// كود تجريبي لـ elixir\nconsole.log('Ready: elixir');"
+  },
+  {
+    "name": "emmylua-ls",
+    "version": "0.23.2",
+    "description": "Emmy Lua Language Server coded in Rust",
+    "install_cmd": "pkg install emmylua-ls",
+    "compiler": "pkg install emmylua-ls",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ emmylua-ls\nconsole.log('Ready: emmylua-ls');"
+  },
+  {
+    "name": "erlang",
+    "version": "29.0.2",
+    "description": "General-purpose concurrent functional programming language",
+    "install_cmd": "pkg install erlang",
+    "compiler": "pkg install erlang",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ erlang\nconsole.log('Ready: erlang');"
+  },
+  {
+    "name": "fennel",
+    "version": "1.6.1",
+    "description": "A Lisp that compiles to Lua",
+    "install_cmd": "pkg install fennel",
+    "compiler": "pkg install fennel",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ fennel\nconsole.log('Ready: fennel');"
+  },
+  {
+    "name": "feroxbuster",
+    "version": "2.13.1",
+    "description": "A fast, simple, recursive content discovery tool written in Rust",
+    "install_cmd": "pkg install feroxbuster",
+    "compiler": "pkg install feroxbuster",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ feroxbuster\nconsole.log('Ready: feroxbuster');"
+  },
+  {
+    "name": "findomain",
+    "version": "10.0.1-1",
+    "description": "Findomain is the fastest subdomain enumerator and the only one written in Rust",
+    "install_cmd": "pkg install findomain",
+    "compiler": "pkg install findomain",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "ai",
+    "sample_code": "// كود تجريبي لـ findomain\nconsole.log('Ready: findomain');"
+  },
+  {
+    "name": "flang",
+    "version": "21.1.8-2",
+    "description": "LLVM's Fortran frontend",
+    "install_cmd": "pkg install flang",
+    "compiler": "pkg install flang",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ flang\nconsole.log('Ready: flang');"
+  },
+  {
+    "name": "fselect",
+    "version": "0.10.1",
+    "description": "Find files with SQL-like queries",
+    "install_cmd": "pkg install fselect",
+    "compiler": "pkg install fselect",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ fselect\nconsole.log('Ready: fselect');"
+  },
+  {
+    "name": "gdb",
+    "version": "16.3-3",
+    "description": "The standard GNU Debugger that runs on many Unix-like systems and works for many programming languages",
+    "install_cmd": "pkg install gdb",
+    "compiler": "pkg install gdb",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "desktop",
+    "sample_code": "// كود تجريبي لـ gdb\nconsole.log('Ready: gdb');"
+  },
+  {
+    "name": "ghc",
+    "version": "9.12.2-2",
+    "description": "The Glasgow Haskell Compiler",
+    "install_cmd": "pkg install ghc",
+    "compiler": "pkg install ghc",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ ghc\nconsole.log('Ready: ghc');"
+  },
+  {
+    "name": "git",
+    "version": "2.54.0",
+    "description": "Fast, scalable, distributed revision control system",
+    "install_cmd": "pkg install git",
+    "compiler": "pkg install git",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git\nconsole.log('Ready: git');"
+  },
+  {
+    "name": "git-credential-manager",
+    "version": "2.8.0",
+    "description": "Cross-platform Git credential storage for multiple hosting providers",
+    "install_cmd": "pkg install git-credential-manager",
+    "compiler": "pkg install git-credential-manager",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-credential-manager\nconsole.log('Ready: git-credential-manager');"
+  },
+  {
+    "name": "git-crypt",
+    "version": "0.8.0",
+    "description": "Enables transparent encryption and decryption of files for a git repository",
+    "install_cmd": "pkg install git-crypt",
+    "compiler": "pkg install git-crypt",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-crypt\nconsole.log('Ready: git-crypt');"
+  },
+  {
+    "name": "git-delta",
+    "version": "0.19.2",
+    "description": "A syntax-highlighter for git and diff output",
+    "install_cmd": "pkg install git-delta",
+    "compiler": "pkg install git-delta",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-delta\nconsole.log('Ready: git-delta');"
+  },
+  {
+    "name": "git-extras",
+    "version": "7.5.0",
+    "description": "Little git extras.",
+    "install_cmd": "pkg install git-extras",
+    "compiler": "pkg install git-extras",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-extras\nconsole.log('Ready: git-extras');"
+  },
+  {
+    "name": "git-lfs",
+    "version": "3.7.1",
+    "description": "Git extension for versioning large files",
+    "install_cmd": "pkg install git-lfs",
+    "compiler": "pkg install git-lfs",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-lfs\nconsole.log('Ready: git-lfs');"
+  },
+  {
+    "name": "git-sizer",
+    "version": "1.5.0-5",
+    "description": "Compute various size metrics for a Git repository",
+    "install_cmd": "pkg install git-sizer",
+    "compiler": "pkg install git-sizer",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-sizer\nconsole.log('Ready: git-sizer');"
+  },
+  {
+    "name": "git-svn",
+    "version": "2.54.0",
+    "description": "Convert between Git and Subversion repositories",
+    "install_cmd": "pkg install git-svn",
+    "compiler": "pkg install git-svn",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-svn\nconsole.log('Ready: git-svn');"
+  },
+  {
+    "name": "git-town",
+    "version": "23.0.3",
+    "description": "Git branches made easy",
+    "install_cmd": "pkg install git-town",
+    "compiler": "pkg install git-town",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ git-town\nconsole.log('Ready: git-town');"
+  },
+  {
+    "name": "gitea",
+    "version": "1.26.4",
+    "description": "Git with a cup of tea, painless self-hosted git service",
+    "install_cmd": "pkg install gitea",
+    "compiler": "pkg install gitea",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "ai",
+    "sample_code": "// كود تجريبي لـ gitea\nconsole.log('Ready: gitea');"
+  },
+  {
+    "name": "gitflow-avh",
+    "version": "1.12.3-9",
+    "description": "Extend git with Vincent Driessen's branching model. The AVH Edition adds more functionality.",
+    "install_cmd": "pkg install gitflow-avh",
+    "compiler": "pkg install gitflow-avh",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ gitflow-avh\nconsole.log('Ready: gitflow-avh');"
+  },
+  {
+    "name": "gitoxide",
+    "version": "0.55.0",
+    "description": "Rust implementation of Git",
+    "install_cmd": "pkg install gitoxide",
+    "compiler": "pkg install gitoxide",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ gitoxide\nconsole.log('Ready: gitoxide');"
+  },
+  {
+    "name": "gitui",
+    "version": "0.28.1",
+    "description": "Blazing fast terminal-ui for git written in rust",
+    "install_cmd": "pkg install gitui",
+    "compiler": "pkg install gitui",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ gitui\nconsole.log('Ready: gitui');"
+  },
+  {
+    "name": "glib-cross",
+    "version": "2.88.1",
+    "description": "glib for host (NOT for Termux)",
+    "install_cmd": "pkg install glib-cross",
+    "compiler": "pkg install glib-cross",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ glib-cross\nconsole.log('Ready: glib-cross');"
+  },
+  {
+    "name": "gnustep-make",
+    "version": "2.9.3-1",
+    "description": "The GNUstep makefile package",
+    "install_cmd": "pkg install gnustep-make",
+    "compiler": "pkg install gnustep-make",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ gnustep-make\nconsole.log('Ready: gnustep-make');"
+  },
+  {
+    "name": "gobang",
+    "version": "0.1.0-alpha.5-4",
+    "description": "A cross-platform TUI database management tool written in Rust",
+    "install_cmd": "pkg install gobang",
+    "compiler": "pkg install gobang",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ gobang\nconsole.log('Ready: gobang');"
+  },
+  {
+    "name": "gogs",
+    "version": "0.14.3",
+    "description": "A painless self-hosted Git service",
+    "install_cmd": "pkg install gogs",
+    "compiler": "pkg install gogs",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "ai",
+    "sample_code": "// كود تجريبي لـ gogs\nconsole.log('Ready: gogs');"
+  },
+  {
+    "name": "golang",
+    "version": "3:1.26.4",
+    "description": "Go programming language compiler",
+    "install_cmd": "pkg install golang",
+    "compiler": "pkg install golang",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ golang\nconsole.log('Ready: golang');"
+  },
+  {
+    "name": "goose",
+    "version": "3.27.1",
+    "description": "A database migration tool. Supports SQL migrations and Go functions.",
+    "install_cmd": "pkg install goose",
+    "compiler": "pkg install goose",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ goose\nconsole.log('Ready: goose');"
+  },
+  {
+    "name": "gost",
+    "version": "2.12.0",
+    "description": "GO Simple Tunnel - a simple tunnel written in golang",
+    "install_cmd": "pkg install gost",
+    "compiler": "pkg install gost",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ gost\nconsole.log('Ready: gost');"
+  },
+  {
+    "name": "gpgme",
+    "version": "2.1.0",
+    "description": "Library designed to make access to GnuPG easier",
+    "install_cmd": "pkg install gpgme",
+    "compiler": "pkg install gpgme",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ gpgme\nconsole.log('Ready: gpgme');"
+  },
+  {
+    "name": "gst-python",
+    "version": "1.28.4",
+    "description": "Python bindings for GStreamer",
+    "install_cmd": "pkg install gst-python",
+    "compiler": "pkg install gst-python",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ gst-python\nconsole.log('Ready: gst-python');"
+  },
+  {
+    "name": "helix",
+    "version": "25.07.1-2",
+    "description": "A post-modern modal text editor written in rust",
+    "install_cmd": "pkg install helix",
+    "compiler": "pkg install helix",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ helix\nconsole.log('Ready: helix');"
+  },
+  {
+    "name": "hilbish",
+    "version": "1:2.3.4-1",
+    "description": "The Moon-powered shell! A comfy and extensible shell for Lua fans!",
+    "install_cmd": "pkg install hilbish",
+    "compiler": "pkg install hilbish",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ hilbish\nconsole.log('Ready: hilbish');"
+  },
+  {
+    "name": "hors",
+    "version": "0.8.2-3",
+    "description": "Instant coding answers via the command line (howdoi in rust)",
+    "install_cmd": "pkg install hors",
+    "compiler": "pkg install hors",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ hors\nconsole.log('Ready: hors');"
+  },
+  {
+    "name": "hub",
+    "version": "2.14.2-6",
+    "description": "Command-line wrapper for git that makes you better at GitHub",
+    "install_cmd": "pkg install hub",
+    "compiler": "pkg install hub",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ hub\nconsole.log('Ready: hub');"
+  },
+  {
+    "name": "jadx",
+    "version": "1.5.5",
+    "description": "Dex to Java decompiler",
+    "install_cmd": "pkg install jadx",
+    "compiler": "pkg install jadx",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ jadx\nconsole.log('Ready: jadx');"
+  },
+  {
+    "name": "jadx-x",
+    "version": "1.5.5",
+    "description": "Dex to Java decompiler GUI",
+    "install_cmd": "pkg install jadx-x",
+    "compiler": "pkg install jadx-x",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ jadx-x\nconsole.log('Ready: jadx-x');"
+  },
+  {
+    "name": "jigdo",
+    "version": "0.8.2-1",
+    "description": "Distribute large images by sending and receiving the files that make them up",
+    "install_cmd": "pkg install jigdo",
+    "compiler": "pkg install jigdo",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ jigdo\nconsole.log('Ready: jigdo');"
+  },
+  {
+    "name": "jython",
+    "version": "2.7.4-1",
+    "description": "Python for the Java Platform",
+    "install_cmd": "pkg install jython",
+    "compiler": "pkg install jython",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ jython\nconsole.log('Ready: jython');"
+  },
+  {
+    "name": "kibi",
+    "version": "0.3.3-1",
+    "description": "A tiny terminal text editor, written in Rust",
+    "install_cmd": "pkg install kibi",
+    "compiler": "pkg install kibi",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ kibi\nconsole.log('Ready: kibi');"
+  },
+  {
+    "name": "kotlin",
+    "version": "2.4.0",
+    "description": "The Kotlin Programming Language",
+    "install_cmd": "pkg install kotlin",
+    "compiler": "pkg install kotlin",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ kotlin\nconsole.log('Ready: kotlin');"
+  },
+  {
+    "name": "lazygit",
+    "version": "0.62.2",
+    "description": "Simple terminal UI for git commands",
+    "install_cmd": "pkg install lazygit",
+    "compiler": "pkg install lazygit",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lazygit\nconsole.log('Ready: lazygit');"
+  },
+  {
+    "name": "lilv",
+    "version": "0.28.0",
+    "description": "A C library to make the use of LV2 plugins as simple as possible for applications",
+    "install_cmd": "pkg install lilv",
+    "compiler": "pkg install lilv",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lilv\nconsole.log('Ready: lilv');"
+  },
+  {
+    "name": "lit",
+    "version": "3.8.5-3",
+    "description": "Toolkit for developing, sharing, and running luvit/lua programs and libraries.",
+    "install_cmd": "pkg install lit",
+    "compiler": "pkg install lit",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lit\nconsole.log('Ready: lit');"
+  },
+  {
+    "name": "llama-cpp",
+    "version": "0.0.0-b9590-0",
+    "description": "LLM inference in C/C++",
+    "install_cmd": "pkg install llama-cpp",
+    "compiler": "pkg install llama-cpp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ llama-cpp\nconsole.log('Ready: llama-cpp');"
+  },
+  {
+    "name": "llama-cpp-backend-opencl",
+    "version": "0.0.0-b9590-0",
+    "description": "OpenCL Backend for LLaMA.cpp",
+    "install_cmd": "pkg install llama-cpp-backend-opencl",
+    "compiler": "pkg install llama-cpp-backend-opencl",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ llama-cpp-backend-opencl\nconsole.log('Ready: llama-cpp-backend-opencl');"
+  },
+  {
+    "name": "llama-cpp-backend-vulkan",
+    "version": "0.0.0-b9590-0",
+    "description": "Vulkan Backend for LLaMA.cpp",
+    "install_cmd": "pkg install llama-cpp-backend-vulkan",
+    "compiler": "pkg install llama-cpp-backend-vulkan",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ llama-cpp-backend-vulkan\nconsole.log('Ready: llama-cpp-backend-vulkan');"
+  },
+  {
+    "name": "llbuild",
+    "version": "6.2.1",
+    "description": "A low-level build system, used by the Swift Package Manager",
+    "install_cmd": "pkg install llbuild",
+    "compiler": "pkg install llbuild",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "mobile",
+    "sample_code": "// كود تجريبي لـ llbuild\nconsole.log('Ready: llbuild');"
+  },
+  {
+    "name": "logo-ls",
+    "version": "2024.07.17-1",
+    "description": "Modern ls command with vscode like File Icon and Git Integrations",
+    "install_cmd": "pkg install logo-ls",
+    "compiler": "pkg install logo-ls",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ logo-ls\nconsole.log('Ready: logo-ls');"
+  },
+  {
+    "name": "lua-language-server",
+    "version": "3.18.2",
+    "description": "Sumneko Lua Language Server coded in Lua",
+    "install_cmd": "pkg install lua-language-server",
+    "compiler": "pkg install lua-language-server",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua-language-server\nconsole.log('Ready: lua-language-server');"
+  },
+  {
+    "name": "lua-lgi",
+    "version": "0.9.2+p20251219-2",
+    "description": "Dynamic Lua binding to GObject libraries using GObject-Introspection",
+    "install_cmd": "pkg install lua-lgi",
+    "compiler": "pkg install lua-lgi",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua-lgi\nconsole.log('Ready: lua-lgi');"
+  },
+  {
+    "name": "lua-lpeg",
+    "version": "1.1.0-2-0",
+    "description": "Pattern-matching library for Lua 5.4",
+    "install_cmd": "pkg install lua-lpeg",
+    "compiler": "pkg install lua-lpeg",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua-lpeg\nconsole.log('Ready: lua-lpeg');"
+  },
+  {
+    "name": "lua51",
+    "version": "5.1.5-8",
+    "description": "Shared library for the Lua interpreter (v5.1.x)",
+    "install_cmd": "pkg install lua51",
+    "compiler": "pkg install lua51",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua51\nconsole.log('Ready: lua51');"
+  },
+  {
+    "name": "lua51-lpeg",
+    "version": "1.1.0-2-0",
+    "description": "Pattern-matching library for Lua 5.1",
+    "install_cmd": "pkg install lua51-lpeg",
+    "compiler": "pkg install lua51-lpeg",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua51-lpeg\nconsole.log('Ready: lua51-lpeg');"
+  },
+  {
+    "name": "lua52",
+    "version": "5.2.4-16",
+    "description": "Shared library for the Lua interpreter (v5.2.x)",
+    "install_cmd": "pkg install lua52",
+    "compiler": "pkg install lua52",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua52\nconsole.log('Ready: lua52');"
+  },
+  {
+    "name": "lua52-lpeg",
+    "version": "1.1.0-2-0",
+    "description": "Pattern-matching library for Lua 5.2",
+    "install_cmd": "pkg install lua52-lpeg",
+    "compiler": "pkg install lua52-lpeg",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua52-lpeg\nconsole.log('Ready: lua52-lpeg');"
+  },
+  {
+    "name": "lua53",
+    "version": "5.3.6-7",
+    "description": "Shared library for the Lua interpreter (v5.3.x)",
+    "install_cmd": "pkg install lua53",
+    "compiler": "pkg install lua53",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua53\nconsole.log('Ready: lua53');"
+  },
+  {
+    "name": "lua53-lpeg",
+    "version": "1.1.0-2-0",
+    "description": "Pattern-matching library for Lua 5.3",
+    "install_cmd": "pkg install lua53-lpeg",
+    "compiler": "pkg install lua53-lpeg",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua53-lpeg\nconsole.log('Ready: lua53-lpeg');"
+  },
+  {
+    "name": "lua54",
+    "version": "5.4.8-7",
+    "description": "Shared library for the Lua interpreter (v5.4.x)",
+    "install_cmd": "pkg install lua54",
+    "compiler": "pkg install lua54",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua54\nconsole.log('Ready: lua54');"
+  },
+  {
+    "name": "lua54-lpeg",
+    "version": "1.1.0-2-0",
+    "description": "Pattern-matching library for Lua 5.4",
+    "install_cmd": "pkg install lua54-lpeg",
+    "compiler": "pkg install lua54-lpeg",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua54-lpeg\nconsole.log('Ready: lua54-lpeg');"
+  },
+  {
+    "name": "lua55",
+    "version": "5.5.0-3",
+    "description": "Shared library for the Lua interpreter (v5.5.x)",
+    "install_cmd": "pkg install lua55",
+    "compiler": "pkg install lua55",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lua55\nconsole.log('Ready: lua55');"
+  },
+  {
+    "name": "luajit",
+    "version": "1:2.1.1780076327+gb925b3e",
+    "description": "Just-In-Time Compiler for Lua",
+    "install_cmd": "pkg install luajit",
+    "compiler": "pkg install luajit",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ luajit\nconsole.log('Ready: luajit');"
+  },
+  {
+    "name": "luajit-lgi",
+    "version": "0.9.2+p20251219-3",
+    "description": "Dynamic Lua binding to GObject libraries using GObject-Introspection",
+    "install_cmd": "pkg install luajit-lgi",
+    "compiler": "pkg install luajit-lgi",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ luajit-lgi\nconsole.log('Ready: luajit-lgi');"
+  },
+  {
+    "name": "luarocks",
+    "version": "3.13.0-1",
+    "description": "Deployment and management system for Lua modules",
+    "install_cmd": "pkg install luarocks",
+    "compiler": "pkg install luarocks",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ luarocks\nconsole.log('Ready: luarocks');"
+  },
+  {
+    "name": "luv",
+    "version": "1.52.1-0-0",
+    "description": "Bare libuv bindings for lua",
+    "install_cmd": "pkg install luv",
+    "compiler": "pkg install luv",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ luv\nconsole.log('Ready: luv');"
+  },
+  {
+    "name": "luvit",
+    "version": "2.18.1-1",
+    "description": "Asynchronous I/O for Lua",
+    "install_cmd": "pkg install luvit",
+    "compiler": "pkg install luvit",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ luvit\nconsole.log('Ready: luvit');"
+  },
+  {
+    "name": "lux-cli",
+    "version": "0.33.4",
+    "description": "A package manager for Lua, similar to luarocks",
+    "install_cmd": "pkg install lux-cli",
+    "compiler": "pkg install lux-cli",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lux-cli\nconsole.log('Ready: lux-cli');"
+  },
+  {
+    "name": "lychee",
+    "version": "0.24.2",
+    "description": "A fast, async, resource-friendly link checker written in Rust",
+    "install_cmd": "pkg install lychee",
+    "compiler": "pkg install lychee",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ lychee\nconsole.log('Ready: lychee');"
+  },
+  {
+    "name": "magic-wormhole-rs",
+    "version": "0.7.6-1",
+    "description": "Rust implementation of Magic Wormhole, with new features and enhancements",
+    "install_cmd": "pkg install magic-wormhole-rs",
+    "compiler": "pkg install magic-wormhole-rs",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ magic-wormhole-rs\nconsole.log('Ready: magic-wormhole-rs');"
+  },
+  {
+    "name": "make",
+    "version": "4.4.1-1",
+    "description": "Tool to control the generation of non-source files from source files",
+    "install_cmd": "pkg install make",
+    "compiler": "pkg install make",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ make\nconsole.log('Ready: make');"
+  },
+  {
+    "name": "make-guile",
+    "version": "4.4.1-2",
+    "description": "Tool to control the generation of non-source files from source files",
+    "install_cmd": "pkg install make-guile",
+    "compiler": "pkg install make-guile",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ make-guile\nconsole.log('Ready: make-guile');"
+  },
+  {
+    "name": "manim",
+    "version": "0.20.1-2",
+    "description": "A community-maintained Python framework for creating mathematical animations",
+    "install_cmd": "pkg install manim",
+    "compiler": "pkg install manim",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ manim\nconsole.log('Ready: manim');"
+  },
+  {
+    "name": "mariadb",
+    "version": "2:12.3.2",
+    "description": "A drop-in replacement for mysql server",
+    "install_cmd": "pkg install mariadb",
+    "compiler": "pkg install mariadb",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ mariadb\nconsole.log('Ready: mariadb');"
+  },
+  {
+    "name": "matplotlib",
+    "version": "3.11.0",
+    "description": "A comprehensive library for creating static, animated, and interactive visualizations in Python",
+    "install_cmd": "pkg install matplotlib",
+    "compiler": "pkg install matplotlib",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ matplotlib\nconsole.log('Ready: matplotlib');"
+  },
+  {
+    "name": "maven",
+    "version": "3.9.16",
+    "description": "A Java software project management and comprehension tool",
+    "install_cmd": "pkg install maven",
+    "compiler": "pkg install maven",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ maven\nconsole.log('Ready: maven');"
+  },
+  {
+    "name": "mosh-perl",
+    "version": "1.4.0-16",
+    "description": "The mosh Perl script",
+    "install_cmd": "pkg install mosh-perl",
+    "compiler": "pkg install mosh-perl",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ mosh-perl\nconsole.log('Ready: mosh-perl');"
+  },
+  {
+    "name": "mruby",
+    "version": "4.0.0",
+    "description": "Lightweight implementation of the Ruby language",
+    "install_cmd": "pkg install mruby",
+    "compiler": "pkg install mruby",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ mruby\nconsole.log('Ready: mruby');"
+  },
+  {
+    "name": "nasm",
+    "version": "2.16.03-1",
+    "description": "A cross-platform x86 assembler with an Intel-like syntax",
+    "install_cmd": "pkg install nasm",
+    "compiler": "pkg install nasm",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ nasm\nconsole.log('Ready: nasm');"
+  },
+  {
+    "name": "ncspot",
+    "version": "1.3.4",
+    "description": "An ncurses Spotify client written in Rust",
+    "install_cmd": "pkg install ncspot",
+    "compiler": "pkg install ncspot",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ ncspot\nconsole.log('Ready: ncspot');"
+  },
+  {
+    "name": "neocmakelsp",
+    "version": "0.10.3",
+    "description": "a cmake lsp based on tower-lsp and treesitter",
+    "install_cmd": "pkg install neocmakelsp",
+    "compiler": "pkg install neocmakelsp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ neocmakelsp\nconsole.log('Ready: neocmakelsp');"
+  },
+  {
+    "name": "nodejs",
+    "version": "26.3.1",
+    "description": "Open Source, cross-platform JavaScript runtime environment",
+    "install_cmd": "pkg install nodejs",
+    "compiler": "pkg install nodejs",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ nodejs\nconsole.log('Ready: nodejs');"
+  },
+  {
+    "name": "nodejs-lts",
+    "version": "24.17.0",
+    "description": "Open Source, cross-platform JavaScript runtime environment",
+    "install_cmd": "pkg install nodejs-lts",
+    "compiler": "pkg install nodejs-lts",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ nodejs-lts\nconsole.log('Ready: nodejs-lts');"
+  },
+  {
+    "name": "octave",
+    "version": "2:10.3.0-2",
+    "description": "GNU Octave is a high-level language, primarily intended for numerical computations. (only CLI)",
+    "install_cmd": "pkg install octave",
+    "compiler": "pkg install octave",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ octave\nconsole.log('Ready: octave');"
+  },
+  {
+    "name": "onefetch",
+    "version": "2.27.1",
+    "description": "A command-line Git information tool written in Rust",
+    "install_cmd": "pkg install onefetch",
+    "compiler": "pkg install onefetch",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ onefetch\nconsole.log('Ready: onefetch');"
+  },
+  {
+    "name": "openjdk-21",
+    "version": "21.0.11",
+    "description": "Java development kit and runtime",
+    "install_cmd": "pkg install openjdk-21",
+    "compiler": "pkg install openjdk-21",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ openjdk-21\nconsole.log('Ready: openjdk-21');"
+  },
+  {
+    "name": "openjdk-25",
+    "version": "25.0.3",
+    "description": "Java development kit and runtime",
+    "install_cmd": "pkg install openjdk-25",
+    "compiler": "pkg install openjdk-25",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ openjdk-25\nconsole.log('Ready: openjdk-25');"
+  },
+  {
+    "name": "osslsigncode",
+    "version": "2.13",
+    "description": "OpenSSL based Authenticode signing for PE/MSI/Java CAB files",
+    "install_cmd": "pkg install osslsigncode",
+    "compiler": "pkg install osslsigncode",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ osslsigncode\nconsole.log('Ready: osslsigncode');"
+  },
+  {
+    "name": "panda3d",
+    "version": "1.10.16-1",
+    "description": "A framework for 3D rendering and game development for Python and C++ programs",
+    "install_cmd": "pkg install panda3d",
+    "compiler": "pkg install panda3d",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ panda3d\nconsole.log('Ready: panda3d');"
+  },
+  {
+    "name": "panda3d-samples",
+    "version": "1.10.16-1",
+    "description": "Python sample programs that use Panda3D",
+    "install_cmd": "pkg install panda3d-samples",
+    "compiler": "pkg install panda3d-samples",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ panda3d-samples\nconsole.log('Ready: panda3d-samples');"
+  },
+  {
+    "name": "pcre",
+    "version": "8.45-2",
+    "description": "Library implementing regular expression pattern matching using the same syntax and semantics as Perl 5",
+    "install_cmd": "pkg install pcre",
+    "compiler": "pkg install pcre",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ pcre\nconsole.log('Ready: pcre');"
+  },
+  {
+    "name": "pcre2",
+    "version": "10.47",
+    "description": "Perl 5 compatible regular expression library",
+    "install_cmd": "pkg install pcre2",
+    "compiler": "pkg install pcre2",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ pcre2\nconsole.log('Ready: pcre2');"
+  },
+  {
+    "name": "pcre2grep",
+    "version": "10.47",
+    "description": "A grep with Perl-compatible regular expressions",
+    "install_cmd": "pkg install pcre2grep",
+    "compiler": "pkg install pcre2grep",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ pcre2grep\nconsole.log('Ready: pcre2grep');"
+  },
+  {
+    "name": "pcregrep",
+    "version": "8.45-2",
+    "description": "A grep with Perl-compatible regular expressions",
+    "install_cmd": "pkg install pcregrep",
+    "compiler": "pkg install pcregrep",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ pcregrep\nconsole.log('Ready: pcregrep');"
+  },
+  {
+    "name": "perl",
+    "version": "5.42.0",
+    "description": "Capable, feature-rich programming language",
+    "install_cmd": "pkg install perl",
+    "compiler": "pkg install perl",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ perl\nconsole.log('Ready: perl');"
+  },
+  {
+    "name": "perl-rename",
+    "version": "1.14",
+    "description": "renames multiple files using perl expressions.",
+    "install_cmd": "pkg install perl-rename",
+    "compiler": "pkg install perl-rename",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ perl-rename\nconsole.log('Ready: perl-rename');"
+  },
+  {
+    "name": "php",
+    "version": "8.5.1",
+    "description": "Server-side, HTML-embedded scripting language",
+    "install_cmd": "pkg install php",
+    "compiler": "pkg install php",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "ai",
+    "sample_code": "// كود تجريبي لـ php\nconsole.log('Ready: php');"
+  },
+  {
+    "name": "php-apache",
+    "version": "8.5.1",
+    "description": "Apache 2.0 Handler module for PHP",
+    "install_cmd": "pkg install php-apache",
+    "compiler": "pkg install php-apache",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-apache\nconsole.log('Ready: php-apache');"
+  },
+  {
+    "name": "php-apache-ldap",
+    "version": "8.5.1",
+    "description": "LDAP module for PHP/Apache",
+    "install_cmd": "pkg install php-apache-ldap",
+    "compiler": "pkg install php-apache-ldap",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-apache-ldap\nconsole.log('Ready: php-apache-ldap');"
+  },
+  {
+    "name": "php-apache-pgsql",
+    "version": "8.5.1",
+    "description": "PostgreSQL modules for PHP/Apache",
+    "install_cmd": "pkg install php-apache-pgsql",
+    "compiler": "pkg install php-apache-pgsql",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ php-apache-pgsql\nconsole.log('Ready: php-apache-pgsql');"
+  },
+  {
+    "name": "php-apache-sodium",
+    "version": "8.5.1",
+    "description": "Sodium module for PHP/Apache",
+    "install_cmd": "pkg install php-apache-sodium",
+    "compiler": "pkg install php-apache-sodium",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-apache-sodium\nconsole.log('Ready: php-apache-sodium');"
+  },
+  {
+    "name": "php-apcu",
+    "version": "5.1.28",
+    "description": "APCu - APC User Cache",
+    "install_cmd": "pkg install php-apcu",
+    "compiler": "pkg install php-apcu",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-apcu\nconsole.log('Ready: php-apcu');"
+  },
+  {
+    "name": "php-fpm",
+    "version": "8.5.1",
+    "description": "FastCGI Process Manager for PHP",
+    "install_cmd": "pkg install php-fpm",
+    "compiler": "pkg install php-fpm",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-fpm\nconsole.log('Ready: php-fpm');"
+  },
+  {
+    "name": "php-gd",
+    "version": "8.5.1",
+    "description": "gd module for PHP",
+    "install_cmd": "pkg install php-gd",
+    "compiler": "pkg install php-gd",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-gd\nconsole.log('Ready: php-gd');"
+  },
+  {
+    "name": "php-imagick",
+    "version": "3.8.1-1",
+    "description": "The Imagick PHP extension",
+    "install_cmd": "pkg install php-imagick",
+    "compiler": "pkg install php-imagick",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-imagick\nconsole.log('Ready: php-imagick');"
+  },
+  {
+    "name": "php-ldap",
+    "version": "8.5.1",
+    "description": "LDAP module for PHP",
+    "install_cmd": "pkg install php-ldap",
+    "compiler": "pkg install php-ldap",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-ldap\nconsole.log('Ready: php-ldap');"
+  },
+  {
+    "name": "php-pgsql",
+    "version": "8.5.1",
+    "description": "PostgreSQL modules for PHP",
+    "install_cmd": "pkg install php-pgsql",
+    "compiler": "pkg install php-pgsql",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ php-pgsql\nconsole.log('Ready: php-pgsql');"
+  },
+  {
+    "name": "php-psr",
+    "version": "1.2.0-4",
+    "description": "PHP extension providing the accepted PSR interfaces",
+    "install_cmd": "pkg install php-psr",
+    "compiler": "pkg install php-psr",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-psr\nconsole.log('Ready: php-psr');"
+  },
+  {
+    "name": "php-redis",
+    "version": "6.3.0RC1",
+    "description": "PHP extension for interfacing with Redis",
+    "install_cmd": "pkg install php-redis",
+    "compiler": "pkg install php-redis",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-redis\nconsole.log('Ready: php-redis');"
+  },
+  {
+    "name": "php-sodium",
+    "version": "8.5.1",
+    "description": "Sodium module for PHP",
+    "install_cmd": "pkg install php-sodium",
+    "compiler": "pkg install php-sodium",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-sodium\nconsole.log('Ready: php-sodium');"
+  },
+  {
+    "name": "php-zephir-parser",
+    "version": "2.0.4",
+    "description": "The Zephir Parser delivered as a C extension for the PHP language",
+    "install_cmd": "pkg install php-zephir-parser",
+    "compiler": "pkg install php-zephir-parser",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ php-zephir-parser\nconsole.log('Ready: php-zephir-parser');"
+  },
+  {
+    "name": "phpmyadmin",
+    "version": "5.2.3-1",
+    "description": "A PHP tool for administering MySQL and MariaDB databases",
+    "install_cmd": "pkg install phpmyadmin",
+    "compiler": "pkg install phpmyadmin",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ phpmyadmin\nconsole.log('Ready: phpmyadmin');"
+  },
+  {
+    "name": "plutolang",
+    "version": "0.13.0",
+    "description": "A superset of Lua 5.4 with a focus on general-purpose programming.",
+    "install_cmd": "pkg install plutolang",
+    "compiler": "pkg install plutolang",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ plutolang\nconsole.log('Ready: plutolang');"
+  },
+  {
+    "name": "postgresql",
+    "version": "18.2",
+    "description": "Object-relational SQL database",
+    "install_cmd": "pkg install postgresql",
+    "compiler": "pkg install postgresql",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ postgresql\nconsole.log('Ready: postgresql');"
+  },
+  {
+    "name": "procyon-decompiler",
+    "version": "0.6.0-2",
+    "description": "A standalone front-end for the Java decompiler in Procyon Compiler Toolset",
+    "install_cmd": "pkg install procyon-decompiler",
+    "compiler": "pkg install procyon-decompiler",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ procyon-decompiler\nconsole.log('Ready: procyon-decompiler');"
+  },
+  {
+    "name": "proot-distro",
+    "version": "5.3.0",
+    "description": "Termux official utility for managing proot'ed Linux distributions",
+    "install_cmd": "pkg install proot-distro",
+    "compiler": "pkg install proot-distro",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ proot-distro\nconsole.log('Ready: proot-distro');"
+  },
+  {
+    "name": "pybind11",
+    "version": "3.0.4",
+    "description": "A lightweight header-only library that exposes C++ types in Python and vice versa",
+    "install_cmd": "pkg install pybind11",
+    "compiler": "pkg install pybind11",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ pybind11\nconsole.log('Ready: pybind11');"
+  },
+  {
+    "name": "pycairo",
+    "version": "1.29.0-1",
+    "description": "Python bindings for the cairo graphics library",
+    "install_cmd": "pkg install pycairo",
+    "compiler": "pkg install pycairo",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ pycairo\nconsole.log('Ready: pycairo');"
+  },
+  {
+    "name": "pygobject",
+    "version": "3.56.3",
+    "description": "Python package which provides bindings for GObject based libraries",
+    "install_cmd": "pkg install pygobject",
+    "compiler": "pkg install pygobject",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ pygobject\nconsole.log('Ready: pygobject');"
+  },
+  {
+    "name": "pyrefly",
+    "version": "1.1.1",
+    "description": "A fast type checker and language server for Python",
+    "install_cmd": "pkg install pyrefly",
+    "compiler": "pkg install pyrefly",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ pyrefly\nconsole.log('Ready: pyrefly');"
+  },
+  {
+    "name": "pystring",
+    "version": "1.1.4-1",
+    "description": "C++ functions matching the interface and behavior of python string methods with std::string",
+    "install_cmd": "pkg install pystring",
+    "compiler": "pkg install pystring",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ pystring\nconsole.log('Ready: pystring');"
+  },
+  {
+    "name": "python",
+    "version": "3.13.13-1",
+    "description": "Python 3 programming language intended to enable clear programs",
+    "install_cmd": "pkg install python",
+    "compiler": "pkg install python",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python\nconsole.log('Ready: python');"
+  },
+  {
+    "name": "python-apsw",
+    "version": "3.53.2.0",
+    "description": "Another Python SQLite Wrapper",
+    "install_cmd": "pkg install python-apsw",
+    "compiler": "pkg install python-apsw",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ python-apsw\nconsole.log('Ready: python-apsw');"
+  },
+  {
+    "name": "python-apt",
+    "version": "3.1.0-1",
+    "description": "Python bindings for APT",
+    "install_cmd": "pkg install python-apt",
+    "compiler": "pkg install python-apt",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-apt\nconsole.log('Ready: python-apt');"
+  },
+  {
+    "name": "python-bcrypt",
+    "version": "5.0.0-2",
+    "description": "Acceptable password hashing for your software and your servers",
+    "install_cmd": "pkg install python-bcrypt",
+    "compiler": "pkg install python-bcrypt",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-bcrypt\nconsole.log('Ready: python-bcrypt');"
+  },
+  {
+    "name": "python-brotli",
+    "version": "1.2.0-1",
+    "description": "lossless compression algorithm and format (Python bindings)",
+    "install_cmd": "pkg install python-brotli",
+    "compiler": "pkg install python-brotli",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-brotli\nconsole.log('Ready: python-brotli');"
+  },
+  {
+    "name": "python-cmake",
+    "version": "4.3.4",
+    "description": "Python wrapper for CMake",
+    "install_cmd": "pkg install python-cmake",
+    "compiler": "pkg install python-cmake",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-cmake\nconsole.log('Ready: python-cmake');"
+  },
+  {
+    "name": "python-contourpy",
+    "version": "1.3.3-4",
+    "description": "Python library for calculating contours in 2D quadrilateral grids",
+    "install_cmd": "pkg install python-contourpy",
+    "compiler": "pkg install python-contourpy",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-contourpy\nconsole.log('Ready: python-contourpy');"
+  },
+  {
+    "name": "python-cryptography",
+    "version": "48.0.1-1",
+    "description": "Provides cryptographic recipes and primitives to Python developers",
+    "install_cmd": "pkg install python-cryptography",
+    "compiler": "pkg install python-cryptography",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-cryptography\nconsole.log('Ready: python-cryptography');"
+  },
+  {
+    "name": "python-ensurepip-wheels",
+    "version": "3.13.13-1",
+    "description": "Wheels for Python ensurepip",
+    "install_cmd": "pkg install python-ensurepip-wheels",
+    "compiler": "pkg install python-ensurepip-wheels",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-ensurepip-wheels\nconsole.log('Ready: python-ensurepip-wheels');"
+  },
+  {
+    "name": "python-greenlet",
+    "version": "3.5.2",
+    "description": "Lightweight coroutines for in-process concurrent programming",
+    "install_cmd": "pkg install python-greenlet",
+    "compiler": "pkg install python-greenlet",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-greenlet\nconsole.log('Ready: python-greenlet');"
+  },
+  {
+    "name": "python-grpcio",
+    "version": "1.81.1",
+    "description": "High performance, open source, general RPC framework that puts mobile and HTTP/2 first",
+    "install_cmd": "pkg install python-grpcio",
+    "compiler": "pkg install python-grpcio",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-grpcio\nconsole.log('Ready: python-grpcio');"
+  },
+  {
+    "name": "python-lameenc",
+    "version": "1.8.2",
+    "description": "Python bindings around the LAME encoder",
+    "install_cmd": "pkg install python-lameenc",
+    "compiler": "pkg install python-lameenc",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-lameenc\nconsole.log('Ready: python-lameenc');"
+  },
+  {
+    "name": "python-libsass",
+    "version": "0.23.0-2",
+    "description": "A straightforward binding of libsass for Python",
+    "install_cmd": "pkg install python-libsass",
+    "compiler": "pkg install python-libsass",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-libsass\nconsole.log('Ready: python-libsass');"
+  },
+  {
+    "name": "python-llvmlite",
+    "version": "0.47.0-2",
+    "description": "A lightweight LLVM python binding for writing JIT compilers",
+    "install_cmd": "pkg install python-llvmlite",
+    "compiler": "pkg install python-llvmlite",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-llvmlite\nconsole.log('Ready: python-llvmlite');"
+  },
+  {
+    "name": "python-lxml",
+    "version": "6.1.1",
+    "description": "Python binding for the libxml2 and libxslt libraries",
+    "install_cmd": "pkg install python-lxml",
+    "compiler": "pkg install python-lxml",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-lxml\nconsole.log('Ready: python-lxml');"
+  },
+  {
+    "name": "python-msgpack",
+    "version": "1.2.1",
+    "description": "MessagePack serializer implementation for Python",
+    "install_cmd": "pkg install python-msgpack",
+    "compiler": "pkg install python-msgpack",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-msgpack\nconsole.log('Ready: python-msgpack');"
+  },
+  {
+    "name": "python-numpy",
+    "version": "2.4.4",
+    "description": "The fundamental package for scientific computing with Python",
+    "install_cmd": "pkg install python-numpy",
+    "compiler": "pkg install python-numpy",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-numpy\nconsole.log('Ready: python-numpy');"
+  },
+  {
+    "name": "python-onnxruntime",
+    "version": "1.27.0",
+    "description": "Cross-platform, high performance ML inferencing and training accelerator (Python bindings)",
+    "install_cmd": "pkg install python-onnxruntime",
+    "compiler": "pkg install python-onnxruntime",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-onnxruntime\nconsole.log('Ready: python-onnxruntime');"
+  },
+  {
+    "name": "python-pillow",
+    "version": "12.2.0",
+    "description": "Python Imaging Library",
+    "install_cmd": "pkg install python-pillow",
+    "compiler": "pkg install python-pillow",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-pillow\nconsole.log('Ready: python-pillow');"
+  },
+  {
+    "name": "python-pip",
+    "version": "26.1.2",
+    "description": "The PyPA recommended tool for installing Python packages",
+    "install_cmd": "pkg install python-pip",
+    "compiler": "pkg install python-pip",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-pip\nconsole.log('Ready: python-pip');"
+  },
+  {
+    "name": "python-psutil",
+    "version": "7.2.2",
+    "description": "Cross-platform process and system utilities module for Python",
+    "install_cmd": "pkg install python-psutil",
+    "compiler": "pkg install python-psutil",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-psutil\nconsole.log('Ready: python-psutil');"
+  },
+  {
+    "name": "python-pyarrow",
+    "version": "24.0.0",
+    "description": "Python bindings for Apache Arrow",
+    "install_cmd": "pkg install python-pyarrow",
+    "compiler": "pkg install python-pyarrow",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-pyarrow\nconsole.log('Ready: python-pyarrow');"
+  },
+  {
+    "name": "python-pycryptodomex",
+    "version": "3.23.0-3",
+    "description": "A self-contained Python package of low-level cryptographic primitives",
+    "install_cmd": "pkg install python-pycryptodomex",
+    "compiler": "pkg install python-pycryptodomex",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-pycryptodomex\nconsole.log('Ready: python-pycryptodomex');"
+  },
+  {
+    "name": "python-pynvim",
+    "version": "0.6.0-2",
+    "description": "Python client for Neovim",
+    "install_cmd": "pkg install python-pynvim",
+    "compiler": "pkg install python-pynvim",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-pynvim\nconsole.log('Ready: python-pynvim');"
+  },
+  {
+    "name": "python-pyppmd",
+    "version": "1.3.1",
+    "description": "PPM compression/decompression library",
+    "install_cmd": "pkg install python-pyppmd",
+    "compiler": "pkg install python-pyppmd",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-pyppmd\nconsole.log('Ready: python-pyppmd');"
+  },
+  {
+    "name": "python-ruff",
+    "version": "0.15.19",
+    "description": "An extremely fast Python linter, written in Rust (Python bindings)",
+    "install_cmd": "pkg install python-ruff",
+    "compiler": "pkg install python-ruff",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-ruff\nconsole.log('Ready: python-ruff');"
+  },
+  {
+    "name": "python-sabyenc3",
+    "version": "9.5.0",
+    "description": "C implementations of functions for use within SABnzbd",
+    "install_cmd": "pkg install python-sabyenc3",
+    "compiler": "pkg install python-sabyenc3",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-sabyenc3\nconsole.log('Ready: python-sabyenc3');"
+  },
+  {
+    "name": "python-scipy",
+    "version": "1.18.0",
+    "description": "Fundamental algorithms for scientific computing in Python",
+    "install_cmd": "pkg install python-scipy",
+    "compiler": "pkg install python-scipy",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-scipy\nconsole.log('Ready: python-scipy');"
+  },
+  {
+    "name": "python-skia-pathops",
+    "version": "0.9.2-1",
+    "description": "Python bindings for the Skia library's Path Ops",
+    "install_cmd": "pkg install python-skia-pathops",
+    "compiler": "pkg install python-skia-pathops",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-skia-pathops\nconsole.log('Ready: python-skia-pathops');"
+  },
+  {
+    "name": "python-tflite-runtime",
+    "version": "2.20.0-3",
+    "description": "TensorFlow Lite Python bindings",
+    "install_cmd": "pkg install python-tflite-runtime",
+    "compiler": "pkg install python-tflite-runtime",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-tflite-runtime\nconsole.log('Ready: python-tflite-runtime');"
+  },
+  {
+    "name": "python-tkinter",
+    "version": "3.13.13-1",
+    "description": "Tkinter support for Python 3",
+    "install_cmd": "pkg install python-tkinter",
+    "compiler": "pkg install python-tkinter",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-tkinter\nconsole.log('Ready: python-tkinter');"
+  },
+  {
+    "name": "python-tldp",
+    "version": "0.7.5-7",
+    "description": "Tools for publishing from TLDP sources",
+    "install_cmd": "pkg install python-tldp",
+    "compiler": "pkg install python-tldp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-tldp\nconsole.log('Ready: python-tldp');"
+  },
+  {
+    "name": "python-torch",
+    "version": "2.11.0",
+    "description": "Tensors and Dynamic neural networks in Python",
+    "install_cmd": "pkg install python-torch",
+    "compiler": "pkg install python-torch",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-torch\nconsole.log('Ready: python-torch');"
+  },
+  {
+    "name": "python-torchaudio",
+    "version": "2.11.0-1",
+    "description": "Data manipulation and transformation for audio signal processing, powered by PyTorch",
+    "install_cmd": "pkg install python-torchaudio",
+    "compiler": "pkg install python-torchaudio",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-torchaudio\nconsole.log('Ready: python-torchaudio');"
+  },
+  {
+    "name": "python-torchcodec",
+    "version": "0.11.0-1",
+    "description": "PyTorch media decoding and encoding",
+    "install_cmd": "pkg install python-torchcodec",
+    "compiler": "pkg install python-torchcodec",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-torchcodec\nconsole.log('Ready: python-torchcodec');"
+  },
+  {
+    "name": "python-torchvision",
+    "version": "0.27.0",
+    "description": "Datasets, Transforms and Models specific to Computer Vision",
+    "install_cmd": "pkg install python-torchvision",
+    "compiler": "pkg install python-torchvision",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-torchvision\nconsole.log('Ready: python-torchvision');"
+  },
+  {
+    "name": "python-xcbgen",
+    "version": "1.17.0-2",
+    "description": "The xcbgen Python module",
+    "install_cmd": "pkg install python-xcbgen",
+    "compiler": "pkg install python-xcbgen",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-xcbgen\nconsole.log('Ready: python-xcbgen');"
+  },
+  {
+    "name": "python-xlib",
+    "version": "0.33-3",
+    "description": "The Python X Library",
+    "install_cmd": "pkg install python-xlib",
+    "compiler": "pkg install python-xlib",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-xlib\nconsole.log('Ready: python-xlib');"
+  },
+  {
+    "name": "python-yt-dlp",
+    "version": "2026.06.09",
+    "description": "A youtube-dl fork with additional features and fixes",
+    "install_cmd": "pkg install python-yt-dlp",
+    "compiler": "pkg install python-yt-dlp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python-yt-dlp\nconsole.log('Ready: python-yt-dlp');"
+  },
+  {
+    "name": "python2",
+    "version": "2.7.18-15",
+    "description": "Python 2 programming language intended to enable clear programs",
+    "install_cmd": "pkg install python2",
+    "compiler": "pkg install python2",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ python2\nconsole.log('Ready: python2');"
+  },
+  {
+    "name": "pyunbound",
+    "version": "1.25.1",
+    "description": "Python bindings for Unbound",
+    "install_cmd": "pkg install pyunbound",
+    "compiler": "pkg install pyunbound",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ pyunbound\nconsole.log('Ready: pyunbound');"
+  },
+  {
+    "name": "range-v3",
+    "version": "0.12.0",
+    "description": "Range library for C++14/17/20, basis for C++20's std::ranges",
+    "install_cmd": "pkg install range-v3",
+    "compiler": "pkg install range-v3",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ range-v3\nconsole.log('Ready: range-v3');"
+  },
+  {
+    "name": "recoll-python",
+    "version": "1.43.17-1",
+    "description": "Python interface for Recoll",
+    "install_cmd": "pkg install recoll-python",
+    "compiler": "pkg install recoll-python",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ recoll-python\nconsole.log('Ready: recoll-python');"
+  },
+  {
+    "name": "renameutils",
+    "version": "0.12.0-3",
+    "description": "A set of programs designed to make renaming of files faster and less cumbersome",
+    "install_cmd": "pkg install renameutils",
+    "compiler": "pkg install renameutils",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ renameutils\nconsole.log('Ready: renameutils');"
+  },
+  {
+    "name": "rgbds",
+    "version": "1.0.1",
+    "description": "Rednex Game Boy Development System - An assembly toolchain for the Nintendo Game Boy & Game Boy Color",
+    "install_cmd": "pkg install rgbds",
+    "compiler": "pkg install rgbds",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "ai",
+    "sample_code": "// كود تجريبي لـ rgbds\nconsole.log('Ready: rgbds');"
+  },
+  {
+    "name": "rnr",
+    "version": "0.5.1",
+    "description": "Batch rename files and directories using regular expression (rust)",
+    "install_cmd": "pkg install rnr",
+    "compiler": "pkg install rnr",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rnr\nconsole.log('Ready: rnr');"
+  },
+  {
+    "name": "ruby",
+    "version": "3.4.1-2",
+    "description": "Dynamic programming language with a focus on simplicity and productivity",
+    "install_cmd": "pkg install ruby",
+    "compiler": "pkg install ruby",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ ruby\nconsole.log('Ready: ruby');"
+  },
+  {
+    "name": "ruby-ri",
+    "version": "3.4.1-2",
+    "description": "Ruby documentation index",
+    "install_cmd": "pkg install ruby-ri",
+    "compiler": "pkg install ruby-ri",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ ruby-ri\nconsole.log('Ready: ruby-ri');"
+  },
+  {
+    "name": "ruff",
+    "version": "0.15.19",
+    "description": "An extremely fast Python linter, written in Rust",
+    "install_cmd": "pkg install ruff",
+    "compiler": "pkg install ruff",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ ruff\nconsole.log('Ready: ruff');"
+  },
+  {
+    "name": "rust",
+    "version": "1.96.0",
+    "description": "Systems programming language focused on safety, speed and concurrency",
+    "install_cmd": "pkg install rust",
+    "compiler": "pkg install rust",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust\nconsole.log('Ready: rust');"
+  },
+  {
+    "name": "rust-analyzer",
+    "version": "20260622",
+    "description": "A Rust compiler front-end for IDEs",
+    "install_cmd": "pkg install rust-analyzer",
+    "compiler": "pkg install rust-analyzer",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-analyzer\nconsole.log('Ready: rust-analyzer');"
+  },
+  {
+    "name": "rust-bindgen",
+    "version": "0.72.1",
+    "description": "Automatically generates Rust FFI bindings to C (and some C++) libraries",
+    "install_cmd": "pkg install rust-bindgen",
+    "compiler": "pkg install rust-bindgen",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-bindgen\nconsole.log('Ready: rust-bindgen');"
+  },
+  {
+    "name": "rust-docs",
+    "version": "1.96.0",
+    "description": "Rust documentation",
+    "install_cmd": "pkg install rust-docs",
+    "compiler": "pkg install rust-docs",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-docs\nconsole.log('Ready: rust-docs');"
+  },
+  {
+    "name": "rust-src",
+    "version": "1.96.0",
+    "description": "Rust source code files",
+    "install_cmd": "pkg install rust-src",
+    "compiler": "pkg install rust-src",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-src\nconsole.log('Ready: rust-src');"
+  },
+  {
+    "name": "rust-std-aarch64-linux-android",
+    "version": "1.96.0",
+    "description": "Component files for target aarch64-linux-android",
+    "install_cmd": "pkg install rust-std-aarch64-linux-android",
+    "compiler": "pkg install rust-std-aarch64-linux-android",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "mobile",
+    "sample_code": "// كود تجريبي لـ rust-std-aarch64-linux-android\nconsole.log('Ready: rust-std-aarch64-linux-android');"
+  },
+  {
+    "name": "rust-std-armv7-linux-androideabi",
+    "version": "1.96.0",
+    "description": "Component files for target armv7-linux-androideabi",
+    "install_cmd": "pkg install rust-std-armv7-linux-androideabi",
+    "compiler": "pkg install rust-std-armv7-linux-androideabi",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "mobile",
+    "sample_code": "// كود تجريبي لـ rust-std-armv7-linux-androideabi\nconsole.log('Ready: rust-std-armv7-linux-androideabi');"
+  },
+  {
+    "name": "rust-std-i686-linux-android",
+    "version": "1.96.0",
+    "description": "Component files for target i686-linux-android",
+    "install_cmd": "pkg install rust-std-i686-linux-android",
+    "compiler": "pkg install rust-std-i686-linux-android",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "mobile",
+    "sample_code": "// كود تجريبي لـ rust-std-i686-linux-android\nconsole.log('Ready: rust-std-i686-linux-android');"
+  },
+  {
+    "name": "rust-std-wasm32-unknown-unknown",
+    "version": "1.96.0",
+    "description": "Component files for target wasm32-unknown-unknown",
+    "install_cmd": "pkg install rust-std-wasm32-unknown-unknown",
+    "compiler": "pkg install rust-std-wasm32-unknown-unknown",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-std-wasm32-unknown-unknown\nconsole.log('Ready: rust-std-wasm32-unknown-unknown');"
+  },
+  {
+    "name": "rust-std-wasm32-wasip1",
+    "version": "1.96.0",
+    "description": "Component files for target wasm32-wasip1",
+    "install_cmd": "pkg install rust-std-wasm32-wasip1",
+    "compiler": "pkg install rust-std-wasm32-wasip1",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-std-wasm32-wasip1\nconsole.log('Ready: rust-std-wasm32-wasip1');"
+  },
+  {
+    "name": "rust-std-wasm32-wasip2",
+    "version": "1.96.0",
+    "description": "Component files for target wasm32-wasip2",
+    "install_cmd": "pkg install rust-std-wasm32-wasip2",
+    "compiler": "pkg install rust-std-wasm32-wasip2",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-std-wasm32-wasip2\nconsole.log('Ready: rust-std-wasm32-wasip2');"
+  },
+  {
+    "name": "rust-std-wasm32-wasip3",
+    "version": "1.96.0",
+    "description": "Component files for target wasm32-wasip3",
+    "install_cmd": "pkg install rust-std-wasm32-wasip3",
+    "compiler": "pkg install rust-std-wasm32-wasip3",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-std-wasm32-wasip3\nconsole.log('Ready: rust-std-wasm32-wasip3');"
+  },
+  {
+    "name": "rust-std-wasm32v1-none",
+    "version": "1.96.0",
+    "description": "Component files for target wasm32v1-none",
+    "install_cmd": "pkg install rust-std-wasm32v1-none",
+    "compiler": "pkg install rust-std-wasm32v1-none",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rust-std-wasm32v1-none\nconsole.log('Ready: rust-std-wasm32v1-none');"
+  },
+  {
+    "name": "rust-std-x86-64-linux-android",
+    "version": "1.96.0",
+    "description": "Component files for target x86_64-linux-android",
+    "install_cmd": "pkg install rust-std-x86-64-linux-android",
+    "compiler": "pkg install rust-std-x86-64-linux-android",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "mobile",
+    "sample_code": "// كود تجريبي لـ rust-std-x86-64-linux-android\nconsole.log('Ready: rust-std-x86-64-linux-android');"
+  },
+  {
+    "name": "rustc-src",
+    "version": "1.96.0",
+    "description": "Rust compiler source code files",
+    "install_cmd": "pkg install rustc-src",
+    "compiler": "pkg install rustc-src",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ rustc-src\nconsole.log('Ready: rustc-src');"
+  },
+  {
+    "name": "scrub",
+    "version": "2.6.1-2",
+    "description": "Iteratively writes patterns on files or disk devices to make retreiving the data more difficult",
+    "install_cmd": "pkg install scrub",
+    "compiler": "pkg install scrub",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ scrub\nconsole.log('Ready: scrub');"
+  },
+  {
+    "name": "sendxmpp",
+    "version": "1.24-1",
+    "description": "A perl-script to send XMPP (jabber) messages",
+    "install_cmd": "pkg install sendxmpp",
+    "compiler": "pkg install sendxmpp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ sendxmpp\nconsole.log('Ready: sendxmpp');"
+  },
+  {
+    "name": "silicon",
+    "version": "0.5.3-1",
+    "description": "Silicon is an alternative to Carbon implemented in Rust",
+    "install_cmd": "pkg install silicon",
+    "compiler": "pkg install silicon",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ silicon\nconsole.log('Ready: silicon');"
+  },
+  {
+    "name": "sqlcipher",
+    "version": "4.16.0",
+    "description": "SQLCipher is an SQLite extension that provides 256 bit AES encryption of database files",
+    "install_cmd": "pkg install sqlcipher",
+    "compiler": "pkg install sqlcipher",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ sqlcipher\nconsole.log('Ready: sqlcipher');"
+  },
+  {
+    "name": "sqlite",
+    "version": "3.53.2",
+    "description": "Command line shell for SQLite",
+    "install_cmd": "pkg install sqlite",
+    "compiler": "pkg install sqlite",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ sqlite\nconsole.log('Ready: sqlite');"
+  },
+  {
+    "name": "stdman",
+    "version": "2024.07.05",
+    "description": "Formatted C++23 stdlib man pages (cppreference)",
+    "install_cmd": "pkg install stdman",
+    "compiler": "pkg install stdman",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ stdman\nconsole.log('Ready: stdman');"
+  },
+  {
+    "name": "stylua",
+    "version": "2.5.2",
+    "description": "An opinionated Lua code formatter",
+    "install_cmd": "pkg install stylua",
+    "compiler": "pkg install stylua",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ stylua\nconsole.log('Ready: stylua');"
+  },
+  {
+    "name": "subversion-perl",
+    "version": "1.14.5-1",
+    "description": "Perl interface to Subversion",
+    "install_cmd": "pkg install subversion-perl",
+    "compiler": "pkg install subversion-perl",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ subversion-perl\nconsole.log('Ready: subversion-perl');"
+  },
+  {
+    "name": "sudo",
+    "version": "1.2.0",
+    "description": "A wrapper script to drop to the supported shells or execute shell script files or their text passed as an argument as the root (superuser) user in the Termux app",
+    "install_cmd": "pkg install sudo",
+    "compiler": "pkg install sudo",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ sudo\nconsole.log('Ready: sudo');"
+  },
+  {
+    "name": "sysprop",
+    "version": "13.0.0.15-10",
+    "description": "Generates cpp / java sysprop",
+    "install_cmd": "pkg install sysprop",
+    "compiler": "pkg install sysprop",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ sysprop\nconsole.log('Ready: sysprop');"
+  },
+  {
+    "name": "tdl",
+    "version": "0.20.3",
+    "description": "Telegram downloader/tools written in Golang",
+    "install_cmd": "pkg install tdl",
+    "compiler": "pkg install tdl",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ tdl\nconsole.log('Ready: tdl');"
+  },
+  {
+    "name": "tealdeer",
+    "version": "1.8.1",
+    "description": "A very fast implementation of tldr in Rust",
+    "install_cmd": "pkg install tealdeer",
+    "compiler": "pkg install tealdeer",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ tealdeer\nconsole.log('Ready: tealdeer');"
+  },
+  {
+    "name": "tere",
+    "version": "1.6.0-1",
+    "description": "Terminal file explorer written in rust",
+    "install_cmd": "pkg install tere",
+    "compiler": "pkg install tere",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ tere\nconsole.log('Ready: tere');"
+  },
+  {
+    "name": "tergent",
+    "version": "1.0.0-5",
+    "description": "A cryptoki/PKCS#11 library for Termux that uses Android Keystore as its backend",
+    "install_cmd": "pkg install tergent",
+    "compiler": "pkg install tergent",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ tergent\nconsole.log('Ready: tergent');"
+  },
+  {
+    "name": "termux-am",
+    "version": "0.8.0-2",
+    "description": "Android Oreo-compatible am command reimplementation",
+    "install_cmd": "pkg install termux-am",
+    "compiler": "pkg install termux-am",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-am\nconsole.log('Ready: termux-am');"
+  },
+  {
+    "name": "termux-api",
+    "version": "0.59.1",
+    "description": "Termux API commands (install also the Termux:API app)",
+    "install_cmd": "pkg install termux-api",
+    "compiler": "pkg install termux-api",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-api\nconsole.log('Ready: termux-api');"
+  },
+  {
+    "name": "termux-apt-repo",
+    "version": "0.5-4",
+    "description": "Script to create Termux apt repositories",
+    "install_cmd": "pkg install termux-apt-repo",
+    "compiler": "pkg install termux-apt-repo",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-apt-repo\nconsole.log('Ready: termux-apt-repo');"
+  },
+  {
+    "name": "termux-auth",
+    "version": "1.5.0-1",
+    "description": "Password authentication library and utility for Termux",
+    "install_cmd": "pkg install termux-auth",
+    "compiler": "pkg install termux-auth",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-auth\nconsole.log('Ready: termux-auth');"
+  },
+  {
+    "name": "termux-create-package",
+    "version": "0.12.0-3",
+    "description": "Utility to create Termux packages",
+    "install_cmd": "pkg install termux-create-package",
+    "compiler": "pkg install termux-create-package",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-create-package\nconsole.log('Ready: termux-create-package');"
+  },
+  {
+    "name": "termux-elf-cleaner",
+    "version": "3.0.1-1",
+    "description": "Cleaner of ELF files for Android",
+    "install_cmd": "pkg install termux-elf-cleaner",
+    "compiler": "pkg install termux-elf-cleaner",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-elf-cleaner\nconsole.log('Ready: termux-elf-cleaner');"
+  },
+  {
+    "name": "termux-exec",
+    "version": "1.9",
+    "description": "An execve() wrapper to make /bin and /usr/bin shebangs work",
+    "install_cmd": "pkg install termux-exec",
+    "compiler": "pkg install termux-exec",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-exec\nconsole.log('Ready: termux-exec');"
+  },
+  {
+    "name": "termux-gui-bash",
+    "version": "0.1.2-1",
+    "description": "A bash library for Termux:GUI",
+    "install_cmd": "pkg install termux-gui-bash",
+    "compiler": "pkg install termux-gui-bash",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-gui-bash\nconsole.log('Ready: termux-gui-bash');"
+  },
+  {
+    "name": "termux-gui-c",
+    "version": "0.1.3-6",
+    "description": "A C library for the Termux:GUI plugin",
+    "install_cmd": "pkg install termux-gui-c",
+    "compiler": "pkg install termux-gui-c",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-gui-c\nconsole.log('Ready: termux-gui-c');"
+  },
+  {
+    "name": "termux-gui-package",
+    "version": "0.1.6-4",
+    "description": "A Termux package containing utilities for Termux:GUI",
+    "install_cmd": "pkg install termux-gui-package",
+    "compiler": "pkg install termux-gui-package",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-gui-package\nconsole.log('Ready: termux-gui-package');"
+  },
+  {
+    "name": "termux-gui-pm",
+    "version": "1.0.0-4",
+    "description": "A graphical package manager for various package formats for Termux and proot-distro distros",
+    "install_cmd": "pkg install termux-gui-pm",
+    "compiler": "pkg install termux-gui-pm",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-gui-pm\nconsole.log('Ready: termux-gui-pm');"
+  },
+  {
+    "name": "termux-keyring",
+    "version": "3.15",
+    "description": "GPG public keys for the official Termux repositories",
+    "install_cmd": "pkg install termux-keyring",
+    "compiler": "pkg install termux-keyring",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-keyring\nconsole.log('Ready: termux-keyring');"
+  },
+  {
+    "name": "termux-licenses",
+    "version": "2.1",
+    "description": "Contains LICENSE files for common licenses",
+    "install_cmd": "pkg install termux-licenses",
+    "compiler": "pkg install termux-licenses",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-licenses\nconsole.log('Ready: termux-licenses');"
+  },
+  {
+    "name": "termux-services",
+    "version": "0.13-1",
+    "description": "Service daemon for Termux",
+    "install_cmd": "pkg install termux-services",
+    "compiler": "pkg install termux-services",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-services\nconsole.log('Ready: termux-services');"
+  },
+  {
+    "name": "termux-tools",
+    "version": "3.0.9",
+    "description": "Basic system tools for Termux",
+    "install_cmd": "pkg install termux-tools",
+    "compiler": "pkg install termux-tools",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ termux-tools\nconsole.log('Ready: termux-tools');"
+  },
+  {
+    "name": "tig",
+    "version": "2.6.1",
+    "description": "Ncurses-based text-mode interface for git",
+    "install_cmd": "pkg install tig",
+    "compiler": "pkg install tig",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ tig\nconsole.log('Ready: tig');"
+  },
+  {
+    "name": "toml11",
+    "version": "4.4.0",
+    "description": "toml11 is a C++11 (or later) header-only toml parser/encoder depending only on C++ standard library",
+    "install_cmd": "pkg install toml11",
+    "compiler": "pkg install toml11",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ toml11\nconsole.log('Ready: toml11');"
+  },
+  {
+    "name": "tree-sitter-go",
+    "version": "0.25.0-1",
+    "description": "Golang grammar for tree-sitter",
+    "install_cmd": "pkg install tree-sitter-go",
+    "compiler": "pkg install tree-sitter-go",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ tree-sitter-go\nconsole.log('Ready: tree-sitter-go');"
+  },
+  {
+    "name": "tree-sitter-java",
+    "version": "0.23.5-1",
+    "description": "Java grammar for tree-sitter",
+    "install_cmd": "pkg install tree-sitter-java",
+    "compiler": "pkg install tree-sitter-java",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ tree-sitter-java\nconsole.log('Ready: tree-sitter-java');"
+  },
+  {
+    "name": "tree-sitter-lua",
+    "version": "0.5.0-1",
+    "description": "Lua grammar for tree-sitter",
+    "install_cmd": "pkg install tree-sitter-lua",
+    "compiler": "pkg install tree-sitter-lua",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ tree-sitter-lua\nconsole.log('Ready: tree-sitter-lua');"
+  },
+  {
+    "name": "tree-sitter-python",
+    "version": "0.25.0-1",
+    "description": "Python grammar for tree-sitter",
+    "install_cmd": "pkg install tree-sitter-python",
+    "compiler": "pkg install tree-sitter-python",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ tree-sitter-python\nconsole.log('Ready: tree-sitter-python');"
+  },
+  {
+    "name": "tree-sitter-rust",
+    "version": "0.24.2-1",
+    "description": "Rust grammar for tree-sitter",
+    "install_cmd": "pkg install tree-sitter-rust",
+    "compiler": "pkg install tree-sitter-rust",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ tree-sitter-rust\nconsole.log('Ready: tree-sitter-rust');"
+  },
+  {
+    "name": "tree-sitter-sql",
+    "version": "0.3.11-1",
+    "description": "SQL grammar for tree-sitter",
+    "install_cmd": "pkg install tree-sitter-sql",
+    "compiler": "pkg install tree-sitter-sql",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ tree-sitter-sql\nconsole.log('Ready: tree-sitter-sql');"
+  },
+  {
+    "name": "trunk",
+    "version": "0.21.14-1",
+    "description": "Build, bundle & ship your Rust WASM application to the web",
+    "install_cmd": "pkg install trunk",
+    "compiler": "pkg install trunk",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "web",
+    "sample_code": "// كود تجريبي لـ trunk\nconsole.log('Ready: trunk');"
+  },
+  {
+    "name": "tsduck-java",
+    "version": "3.44.4676",
+    "description": "Java bindings for TSDuck",
+    "install_cmd": "pkg install tsduck-java",
+    "compiler": "pkg install tsduck-java",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "java",
+    "sample_code": "// كود تجريبي لـ tsduck-java\nconsole.log('Ready: tsduck-java');"
+  },
+  {
+    "name": "tsduck-python",
+    "version": "3.44.4676",
+    "description": "Python bindings for TSDuck",
+    "install_cmd": "pkg install tsduck-python",
+    "compiler": "pkg install tsduck-python",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ tsduck-python\nconsole.log('Ready: tsduck-python');"
+  },
+  {
+    "name": "tsu",
+    "version": "8.6.0-1",
+    "description": "A su wrapper for Termux",
+    "install_cmd": "pkg install tsu",
+    "compiler": "pkg install tsu",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ tsu\nconsole.log('Ready: tsu');"
+  },
+  {
+    "name": "tur-repo",
+    "version": "1.0.1-1",
+    "description": "A single and trusted place for all unofficial/less popular termux packages",
+    "install_cmd": "pkg install tur-repo",
+    "compiler": "pkg install tur-repo",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "termux",
+    "sample_code": "// كود تجريبي لـ tur-repo\nconsole.log('Ready: tur-repo');"
+  },
+  {
+    "name": "turbopack",
+    "version": "16.2.5",
+    "description": "Rust-based incremental compilation engine and bundler for Next.js",
+    "install_cmd": "pkg install turbopack",
+    "compiler": "pkg install turbopack",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "web",
+    "sample_code": "// كود تجريبي لـ turbopack\nconsole.log('Ready: turbopack');"
+  },
+  {
+    "name": "ty",
+    "version": "0.0.52",
+    "description": "An extremely fast Python type checker and language server, written in Rust",
+    "install_cmd": "pkg install ty",
+    "compiler": "pkg install ty",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ ty\nconsole.log('Ready: ty');"
+  },
+  {
+    "name": "units-cur",
+    "version": "2.27",
+    "description": "units_cur Python script",
+    "install_cmd": "pkg install units-cur",
+    "compiler": "pkg install units-cur",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ units-cur\nconsole.log('Ready: units-cur');"
+  },
+  {
+    "name": "usql",
+    "version": "0.21.4",
+    "description": "A universal command-line interface for SQL databases",
+    "install_cmd": "pkg install usql",
+    "compiler": "pkg install usql",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "sql",
+    "sample_code": "// كود تجريبي لـ usql\nconsole.log('Ready: usql');"
+  },
+  {
+    "name": "utf8cpp",
+    "version": "1:4.1.1",
+    "description": "UTF8-CPP: UTF-8 with C++ in a Portable Way",
+    "install_cmd": "pkg install utf8cpp",
+    "compiler": "pkg install utf8cpp",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ utf8cpp\nconsole.log('Ready: utf8cpp');"
+  },
+  {
+    "name": "uv",
+    "version": "0.11.24",
+    "description": "An extremely fast Python package installer and resolver, written in Rust.",
+    "install_cmd": "pkg install uv",
+    "compiler": "pkg install uv",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ uv\nconsole.log('Ready: uv');"
+  },
+  {
+    "name": "vcsh",
+    "version": "2.0.10",
+    "description": "Config manager based on Git",
+    "install_cmd": "pkg install vcsh",
+    "compiler": "pkg install vcsh",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ vcsh\nconsole.log('Ready: vcsh');"
+  },
+  {
+    "name": "weechat-lua-plugin",
+    "version": "4.9.2",
+    "description": "WeeChat Lua Plugin",
+    "install_cmd": "pkg install weechat-lua-plugin",
+    "compiler": "pkg install weechat-lua-plugin",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ weechat-lua-plugin\nconsole.log('Ready: weechat-lua-plugin');"
+  },
+  {
+    "name": "weechat-matrix-rs",
+    "version": "2022.10.04-2",
+    "description": "Rust rewrite of the python weechat-matrix script",
+    "install_cmd": "pkg install weechat-matrix-rs",
+    "compiler": "pkg install weechat-matrix-rs",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ weechat-matrix-rs\nconsole.log('Ready: weechat-matrix-rs');"
+  },
+  {
+    "name": "weechat-perl-plugin",
+    "version": "4.9.2",
+    "description": "WeeChat Perl Plugin",
+    "install_cmd": "pkg install weechat-perl-plugin",
+    "compiler": "pkg install weechat-perl-plugin",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ weechat-perl-plugin\nconsole.log('Ready: weechat-perl-plugin');"
+  },
+  {
+    "name": "weechat-python-plugin",
+    "version": "4.9.2",
+    "description": "WeeChat Python3 Plugin",
+    "install_cmd": "pkg install weechat-python-plugin",
+    "compiler": "pkg install weechat-python-plugin",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "python",
+    "sample_code": "// كود تجريبي لـ weechat-python-plugin\nconsole.log('Ready: weechat-python-plugin');"
+  },
+  {
+    "name": "weechat-ruby-plugin",
+    "version": "4.9.2",
+    "description": "WeeChat Ruby Plugin",
+    "install_cmd": "pkg install weechat-ruby-plugin",
+    "compiler": "pkg install weechat-ruby-plugin",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ weechat-ruby-plugin\nconsole.log('Ready: weechat-ruby-plugin');"
+  },
+  {
+    "name": "wiz",
+    "version": "2025.04.10",
+    "description": "A high-level assembly language for writing homebrew software for retro console platforms",
+    "install_cmd": "pkg install wiz",
+    "compiler": "pkg install wiz",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ wiz\nconsole.log('Ready: wiz');"
+  },
+  {
+    "name": "xmake",
+    "version": "3.0.9",
+    "description": "A cross-platform build utility based on Lua",
+    "install_cmd": "pkg install xmake",
+    "compiler": "pkg install xmake",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ xmake\nconsole.log('Ready: xmake');"
+  },
+  {
+    "name": "yazi",
+    "version": "26.5.6",
+    "description": "Blazing fast terminal file manager written in Rust, based on async I/O",
+    "install_cmd": "pkg install yazi",
+    "compiler": "pkg install yazi",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ yazi\nconsole.log('Ready: yazi');"
+  },
+  {
+    "name": "youtubedr",
+    "version": "2.10.6",
+    "description": "Download youtube video in Golang",
+    "install_cmd": "pkg install youtubedr",
+    "compiler": "pkg install youtubedr",
+    "libraries": "مكتبات حزمة Termux الرسمية",
+    "category": "cpp",
+    "sample_code": "// كود تجريبي لـ youtubedr\nconsole.log('Ready: youtubedr');"
+  }
+]

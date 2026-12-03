@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlTag">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">أدواتي السريعة | Micro-Tools</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .lang-picker {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+    }
+    html[dir="ltr"] .lang-picker {
+      right: auto;
+      left: 16px;
+    }
+    .lang-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .lang-btn:hover {
+      border-color: #38bdf8;
+    }
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: 46px;
+      right: 0;
+      width: 260px;
+      max-height: 340px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      flex-direction: column;
+    }
+    html[dir="ltr"] .lang-dropdown {
+      right: auto;
+      left: 0;
+    }
+    .lang-dropdown.open {
+      display: flex;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-bottom: 1px solid #334155;
+      background: #0f172a;
+    }
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    .lang-list {
+      overflow-y: auto;
+      max-height: 270px;
+    }
+    .lang-item {
+      width: 100%;
+      text-align: left;
+      direction: ltr;
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+      padding: 10px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lang-item:hover, .lang-item.active {
+      background: #2563eb;
+      color: #fff;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.6);
+      color: #38bdf8;
+    }
+    .lang-item.active .badge {
+      color: #fff;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 36px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      text-align: center;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .tool-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .tool-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    .tool-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .notice {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="lang-picker">
+    <button id="langToggle" class="lang-btn" type="button" aria-label="World languages">
+      <span>🌐</span>
+      <span id="langLabel">Arabic</span>
+    </button>
+
+    <div id="langDropdown" class="lang-dropdown">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="langSearch" type="text" placeholder="Search language..." autocomplete="off" />
+      </div>
+
+<script>
+  let homeLanguages = [];
+  let homeLanguagesLoaded = false;
+  let currentLangCat = 'all';
+
+  function toggleQuickMenu(forceState) {
+    const drawer = document.getElementById('quickMenuDrawer');
+    const backdrop = document.getElementById('quickMenuBackdrop');
+    const isOpen = drawer.style.display === 'block';
+    const next = typeof forceState === 'boolean' ? forceState : !isOpen;
+    drawer.style.display = next ? 'block' : 'none';
+    backdrop.style.display = next ? 'block' : 'none';
+  }
+
+  function openLangsPanel(forceOpen) {
+    const sec = document.getElementById('termux-langs');
+    const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : (sec.style.display === 'none');
+    sec.style.display = shouldOpen ? 'block' : 'none';
+    if (shouldOpen) {
+      if (!homeLanguagesLoaded) {
+        fetch('languages.json')
+          .then(r => r.json())
+          .then(data => {
+            homeLanguages = [...data].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { sensitivity: 'base' }));
+            homeLanguagesLoaded = true;
+            applyLangFilters();
+          })
+          .catch(() => {
+            document.getElementById('homeLangGrid').innerHTML = '<p style="color:#f87171;text-align:center;">تعذر تحميل ملف languages.json</p>';
+          });
+      } else {
+        applyLangFilters();
+      }
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        const inp = document.getElementById('homeLangSearch');
+        if (inp) inp.focus();
+      }, 250);
+    }
+  }
+
+  function setLangCat(cat, btn) {
+    currentLangCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    applyLangFilters();
+  }
+
+  function applyLangFilters() {
+    const q = (document.getElementById('homeLangSearch').value || '').toLowerCase().trim();
+    const filtered = homeLanguages.filter(l => {
+      const catMatch = (currentLangCat === 'all') || (l.category === currentLangCat);
+      const hay = `${l.name || ''} ${l.description || ''} ${l.category || ''}`.toLowerCase();
+      const searchMatch = !q || hay.includes(q);
+      return catMatch && searchMatch;
+    });
+    renderHomeLangs(filtered);
+  }
+
+  function renderHomeLangs(list) {
+    document.getElementById('homeLangCount').textContent = list.length;
+    const grid = document.getElementById('homeLangGrid');
+    grid.innerHTML = list.map(lang => `
+      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="font-weight:bold;color:#38bdf8;font-size:16px;direction:ltr;text-align:left;">${lang.name || ''}</div>
+          <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px;direction:ltr;text-align:left;">${lang.version ? 'v' + lang.version : ''}</div>
+          <div style="font-size:13px;color:#cbd5e1;margin-bottom:12px;line-height:1.5;">${lang.description || ''}</div>
+        </div>
+        <button
+          onclick="copyTermuxCmd('${lang.install_cmd || ('pkg install ' + lang.name)}', this)"
+          style="padding:8px 10px;border:none;border-radius:7px;background:#0284c7;color:#fff;cursor:pointer;font-size:13px;"
+        >
+          نسخ: ${lang.install_cmd || ('pkg install ' + lang.name)}
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function copyTermuxCmd(cmd, btn) {
+    navigator.clipboard.writeText(cmd);
+    const prev = btn.textContent;
+    btn.textContent = 'تم النسخ ✓';
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  }
+
+  document.getElementById('homeLangSearch').addEventListener('input', applyLangFilters);
+</script>
+
+      <div id="langList" class="lang-list"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1 id="mainTitle">أدواتي السريعة</h1>
+    <p id="subTitle" class="subtitle">مجموعة أدوات عملية وسريعة في مكان واحد</p>
+    <div id="ordered-tools-stack" style="display:flex;flex-direction:column;gap:16px;max-width:680px;margin:20px auto;">
+      <div class="tool-card">
+      <h2 id="tool1Title">مولّد كلمات المرور</h2>
+      <p id="tool1Desc">إنشاء كلمات مرور قوية ومخصصة حسب الطول ونوع الأحرف والرموز مع مؤشر للقوة ونسخ سريع.</p>
+      <a class="btn tool-btn" href="password.html">فتح الأداة</a>
+    </div>
+      <div class="tool-card">
+      <h2 id="tool2Title">حاسبة الشبكة الفرعية</h2>
+      <p id="tool2Desc">حساب عنوان الشبكة، قناع الشبكة، أول وآخر مضيف، عنوان البث، وعدد الأجهزة المتاحة بنظام CIDR.</p>
+      <a class="btn tool-btn" href="subnet.html">فتح الأداة</a>
+    </div>
+
+<div id="langs-card-holder" style="max-width:680px;width:92%;margin:16px auto;box-sizing:border-box;">
+  <div style="background:#162032;border:1px solid #2b3c58;border-radius:12px;padding:18px;text-align:right;color:#f8fafc;box-sizing:border-box;">
+    <h3 style="margin:0 0 6px;color:#f8fafc;font-size:18px;">اللغات البرمجة</h3>
+    <p style="margin:0 0 14px;color:#94a3b8;font-size:13.5px;line-height:1.5;">
+      تصفح اللغات البرمجة والأقسام التقنية (SQL، C#، Java، Python، Termux، Oracle، AI، Mobile، Computer، تصاميم ويب) مع بحث سريع.
+    </p>
+    <button
+      id="toggleLangsBtn"
+      onclick="openLangsPanel()"
+      style="padding:9px 16px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:13.5px;cursor:pointer;"
+    >فتح اللغات البرمجة</button>
+  </div>
+</div>
+
+    </div>
+    
+
+    
+
+    
+
+    <div id="langNotice" class="notice"></div>
+  </div>
+
+  <script>
+    const worldLanguages = [
+      "Afrikaans", "Albanian", "Amharic", "Arabic", "Armenian", "Azerbaijani",
+      "Basque", "Belarusian", "Bengali", "Bosnian", "Bulgarian", "Burmese",
+      "Catalan", "Cebuano", "Chinese", "Corsican", "Croatian", "Czech",
+      "Danish", "Dutch", "English", "Esperanto", "Estonian", "Filipino",
+      "Finnish", "French", "Galician", "Georgian", "German", "Greek",
+      "Gujarati", "Haitian Creole", "Hausa", "Hawaiian", "Hebrew", "Hindi",
+      "Hmong", "Hungarian", "Icelandic", "Igbo", "Indonesian", "Irish",
+      "Italian", "Japanese", "Javanese", "Kannada", "Kazakh", "Khmer",
+      "Korean", "Kurdish", "Kyrgyz", "Lao", "Latin", "Latvian", "Lithuanian",
+      "Luxembourgish", "Macedonian", "Malagasy", "Malay", "Malayalam", "Maltese",
+      "Maori", "Marathi", "Mongolian", "Nepali", "Norwegian", "Nyanja",
+      "Pashto", "Persian", "Polish", "Portuguese", "Punjabi", "Romanian",
+      "Russian", "Samoan", "Scottish Gaelic", "Serbian", "Shona", "Sindhi",
+      "Sinhala", "Slovak", "Slovenian", "Somali", "Spanish", "Sundanese",
+      "Swahili", "Swedish", "Tajik", "Tamil", "Telugu", "Thai", "Turkish",
+      "Ukrainian", "Urdu", "Uzbek", "Vietnamese", "Welsh", "Xhosa",
+      "Yiddish", "Yoruba", "Zulu"
+    ];
+
+    const uiTexts = {
+      ar: {
+        lang: "ar",
+        dir: "rtl",
+        pageTitle: "أدواتي السريعة | Micro-Tools",
+        mainTitle: "أدواتي السريعة",
+        subTitle: "مجموعة أدوات عملية وسريعة في مكان واحد",
+        tool1Title: "مولّد كلمات المرور",
+        tool1Desc: "إنشاء كلمات مرور قوية ومخصصة حسب الطول ونوع الأحرف والرموز مع مؤشر للقوة ونسخ سريع.",
+        tool2Title: "حاسبة الشبكة الفرعية",
+        tool2Desc: "حساب عنوان الشبكة، قناع الشبكة، أول وآخر مضيف، عنوان البث، وعدد الأجهزة المتاحة بنظام CIDR.",
+        btnText: "فتح الأداة",
+        otherNotice: (name) => `تم اختيار ${name} — الترجمة الكاملة الفورية مفعّلة للعربية والإنجليزية حالياً.`
+      },
+      en: {
+        lang: "en",
+        dir: "ltr",
+        pageTitle: "Quick Micro-Tools",
+        mainTitle: "Quick Micro-Tools",
+        subTitle: "Fast and practical everyday utilities in one place",
+        tool1Title: "Password Generator",
+        tool1Desc: "Create strong custom passwords by length, character types, and symbols with strength indicator and quick copy.",
+        tool2Title: "Subnet Calculator",
+        tool2Desc: "Calculate network address, subnet mask, first and last host, broadcast address, and usable hosts with CIDR.",
+        btnText: "Open Tool",
+        otherNotice: null
+      }
+    };
+
+    const STORAGE_KEY = "micro_tools_selected_lang";
+    let selectedLang = localStorage.getItem(STORAGE_KEY) || "Arabic";
+    if (!worldLanguages.includes(selectedLang)) selectedLang = "Arabic";
+
+    const htmlTag = document.getElementById("htmlTag");
+    const langToggle = document.getElementById("langToggle");
+    const langDropdown = document.getElementById("langDropdown");
+    const langSearch = document.getElementById("langSearch");
+    const langList = document.getElementById("langList");
+    const langLabel = document.getElementById("langLabel");
+    const langNotice = document.getElementById("langNotice");
+
+    function applyInterface(langName) {
+      selectedLang = langName;
+      localStorage.setItem(STORAGE_KEY, langName);
+      langLabel.textContent = langName;
+
+      const mode = langName === "Arabic" ? uiTexts.ar : uiTexts.en;
+      htmlTag.lang = mode.lang;
+      htmlTag.dir = mode.dir;
+      document.title = mode.pageTitle;
+      document.getElementById("mainTitle").textContent = mode.mainTitle;
+      document.getElementById("subTitle").textContent = mode.subTitle;
+      document.getElementById("tool1Title").textContent = mode.tool1Title;
+      document.getElementById("tool1Desc").textContent = mode.tool1Desc;
+      document.getElementById("tool2Title").textContent = mode.tool2Title;
+      document.getElementById("tool2Desc").textContent = mode.tool2Desc;
+      document.querySelectorAll(".tool-btn").forEach(btn => {
+        btn.textContent = mode.btnText;
+      });
+
+      if (langName === "Arabic" || langName === "English") {
+        langNotice.textContent = "";
+      } else {
+        langNotice.textContent = uiTexts.ar.otherNotice(langName);
+      }
+      renderLanguages(langSearch.value);
+    }
+
+    function renderLanguages(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = worldLanguages.filter(l => l.toLowerCase().includes(q));
+      langList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.padding = "12px";
+        empty.style.fontSize = "13px";
+        empty.style.color = "#94a3b8";
+        empty.textContent = "No matching language";
+        langList.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(langName => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-item" + (langName === selectedLang ? " active" : "");
+        const tag = (langName === "Arabic" || langName === "English") ? "Ready" : "List";
+        btn.innerHTML = `<span>${langName}</span><span class="badge">${tag}</span>`;
+        btn.addEventListener("click", () => {
+          applyInterface(langName);
+          langDropdown.classList.remove("open");
+          langSearch.value = "";
+        });
+        langList.appendChild(btn);
+      });
+    }
+
+    langToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle("open");
+      if (langDropdown.classList.contains("open")) {
+        renderLanguages(langSearch.value);
+        setTimeout(() => langSearch.focus(), 50);
+      }
+    });
+
+    langSearch.addEventListener("input", () => {
+      renderLanguages(langSearch.value);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langDropdown.contains(e.target) && !langToggle.contains(e.target)) {
+        langDropdown.classList.remove("open");
+      }
+    });
+
+    applyInterface(selectedLang);
+  </script>
+
+
+
+
+<script id="move-globe-top-left">
+  (function() {
+    function placeGlobeTopLeft() {
+      const menuBtn = document.getElementById('quickMenuBtn');
+      const candidates = Array.from(document.querySelectorAll('button, a, div, span, select'));
+      const target = candidates.find(el => {
+        if (!el || el.id === 'quickMenuBtn' || el.closest('#quickMenuDrawer') || el.closest('#quick-drawer-wrap')) return false;
+        const txt = (el.innerText || el.textContent || '').trim();
+        const aria = (el.getAttribute('aria-label') || '').toLowerCase();
+        const cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+        const hasGlobe = txt.includes('🌐') || aria.includes('lang') || aria.includes('translat') || cls.includes('lang') || cls.includes('globe') || cls.includes('translat');
+        const isLangLabel = /^(arabic|english|العربية|language)$/i.test(txt);
+        if (!hasGlobe && !isLangLabel) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.top < 140;
+      });
+
+      const box = target ? (target.closest('button, a, [role="button"], .lang-switcher, .language-selector') || target) : null;
+      if (box && box !== menuBtn) {
+        box.style.position = 'fixed';
+        box.style.top = '14px';
+        box.style.left = '14px';
+        box.style.right = 'auto';
+        box.style.bottom = 'auto';
+        box.style.margin = '0';
+        box.style.zIndex = '1150';
+      }
+    }
+    window.addEventListener('DOMContentLoaded', placeGlobeTopLeft);
+    window.addEventListener('load', placeGlobeTopLeft);
+    setTimeout(placeGlobeTopLeft, 200);
+  })();
+</script>
+
+
+
+<div id="quick-drawer-wrap">
+  <button id="quickMenuBtn" type="button" onclick="window.__openQuickMenu && window.__openQuickMenu(true)" style="position:fixed;top:14px;right:14px;z-index:9999;padding:8px 13px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:18px;cursor:pointer;">☰</button>
+  <div id="quickMenuBackdrop" onclick="window.__openQuickMenu && window.__openQuickMenu(false)" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9990;"></div>
+  <aside id="quickMenuDrawer" style="display:none;position:fixed;top:0;right:0;height:100vh;width:275px;max-width:82vw;background:#0f172a;border-left:1px solid #334155;z-index:10000;padding:20px 16px;box-sizing:border-box;color:#f8fafc;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
+      <strong style="color:#38bdf8;font-size:16px;">الوصول السريع</strong>
+      <button type="button" onclick="window.__openQuickMenu && window.__openQuickMenu(false)" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:10px;">
+      <a href="#top" onclick="window.__openQuickMenu && window.__openQuickMenu(false); window.scrollTo({top:0,behavior:'smooth'});" style="padding:10px 12px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-size:14px;font-weight:bold;">🏠 الرئيسية (Home)</a>
+      <a href="#password-tool" onclick="window.__openQuickMenu && window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">🔐 مولد كلمات المرور</a>
+      <a href="#subnet-tool" onclick="window.__openQuickMenu && window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">🌐 حاسبة الشبكة الفرعية</a>
+      <button type="button" onclick="window.__openQuickMenu && window.__openQuickMenu(false); window.__toggleLangsPanel && window.__toggleLangsPanel(true);" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#38bdf8;border:none;text-align:right;font-size:14px;font-weight:bold;cursor:pointer;">💻 اللغات البرمجة والمكتبات</button>
+    </nav>
+  </aside>
+</div>
+
+<section id="termux-langs" style="display:none;max-width:960px;width:92%;margin:20px auto 40px;padding:20px;background:#162032;border-radius:14px;border:1px solid #2b3c58;color:#f8fafc;box-sizing:border-box;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <h2 style="margin:0;color:#38bdf8;font-size:20px;">اللغات البرمجة والمترجمات والمكتبات</h2>
+    <button type="button" onclick="window.__toggleLangsPanel && window.__toggleLangsPanel(false)" style="padding:6px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;cursor:pointer;font-size:12.5px;">إغلاق</button>
+  </div>
+
+  <!-- 1. البحث في الأعلى -->
+  <div style="position:relative;max-width:620px;margin:0 auto 14px;">
+    <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;">🔍</span>
+    <input type="text" id="homeLangSearch" oninput="window.__filterLangs && window.__filterLangs()" placeholder="ابحث (C++, ++C, Python, Termux, SQL, C#, Java, Oracle, AI, Android, iOS, Mac, Linux, HTML, JS)..." style="width:100%;padding:12px 44px 12px 14px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px;box-sizing:border-box;outline:none;">
+  </div>
+
+  <!-- 2. التصنيفات والمؤسسات -->
+  <div id="langCatBar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px;">
+    <button type="button" class="cat-btn active" data-cat="all" onclick="window.__setLangCat && window.__setLangCat('all', this)">الكل</button>
+    <button type="button" class="cat-btn" data-cat="cpp" onclick="window.__setLangCat && window.__setLangCat('cpp', this)">C++</button>
+    <button type="button" class="cat-btn" data-cat="python" onclick="window.__setLangCat && window.__setLangCat('python', this)">Python</button>
+    <button type="button" class="cat-btn" data-cat="termux" onclick="window.__setLangCat && window.__setLangCat('termux', this)">Termux</button>
+    <button type="button" class="cat-btn" data-cat="sql" onclick="window.__setLangCat && window.__setLangCat('sql', this)">SQL</button>
+    <button type="button" class="cat-btn" data-cat="csharp" onclick="window.__setLangCat && window.__setLangCat('csharp', this)">C#</button>
+    <button type="button" class="cat-btn" data-cat="java" onclick="window.__setLangCat && window.__setLangCat('java', this)">Java</button>
+    <button type="button" class="cat-btn" data-cat="oracle" onclick="window.__setLangCat && window.__setLangCat('oracle', this)">Oracle</button>
+    <button type="button" class="cat-btn" data-cat="ai" onclick="window.__setLangCat && window.__setLangCat('ai', this)">AI</button>
+    <button type="button" class="cat-btn" data-cat="mobile" onclick="window.__setLangCat && window.__setLangCat('mobile', this)">Mobile (Android / iOS / Mac)</button>
+    <button type="button" class="cat-btn" data-cat="desktop" onclick="window.__setLangCat && window.__setLangCat('desktop', this)">Computer (Microsoft / Linux / Unix)</button>
+    <button type="button" class="cat-btn" data-cat="web" onclick="window.__setLangCat && window.__setLangCat('web', this)">تصاميم ويب (HTML / JS / ASP)</button>
+  </div>
+
+  <!-- 3. صندوق كتابة الكود المباشر عند اختيار أي لغة -->
+  <div id="codeEditorMeta" style="font-size:12.5px;color:#94a3b8;margin-bottom:8px;line-height:1.5;"></div>
+    <textarea id="codeEditorArea" rows="7" dir="ltr" style="width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#020617;color:#e2e8f0;font-family:monospace;font-size:13px;box-sizing:border-box;resize:vertical;"></textarea>
+  </div>
+
+  <style>
+    .cat-btn { padding:7px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;cursor:pointer;font-size:12.5px; }
+    .cat-btn.active, .cat-btn:hover { background:#0284c7;border-color:#38bdf8;color:#fff; }
+  </style>
+
+  
+<div id="fullLangPage" style="display:none;max-width:960px;width:100%;margin:0 auto 24px;padding:22px;background:#0b1120;border:1px solid #38bdf8;border-radius:14px;box-sizing:border-box;color:#f8fafc;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #1e293b;">
+    <div>
+      <h3 id="flpTitle" style="margin:0;color:#38bdf8;font-size:22px;direction:ltr;text-align:left;"></h3>
+      <div id="flpVersion" style="color:#94a3b8;font-size:13px;margin-top:4px;direction:ltr;text-align:left;"></div>
+    </div>
+    <button type="button" onclick="window.__closeFullLangPage && window.__closeFullLangPage()" style="padding:8px 14px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;cursor:pointer;font-size:13px;font-weight:bold;">← العودة إلى اللغات</button>
+  </div>
+
+  <p id="flpDesc" style="margin:0 0 14px;color:#e2e8f0;font-size:14px;line-height:1.6;"></p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
+    <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:12px;">
+      <div style="color:#7dd3fc;font-size:12.5px;margin-bottom:6px;font-weight:bold;">المترجم / المفسر / التشغيل</div>
+      <div id="flpCompiler" dir="ltr" style="color:#f8fafc;font-family:monospace;font-size:13px;margin-bottom:10px;word-break:break-word;"></div>
+      <button type="button" id="flpCopyCompiler" style="padding:7px 12px;border:none;border-radius:7px;background:#0284c7;color:#fff;cursor:pointer;font-size:12.5px;">نسخ أمر التشغيل</button>
+    </div>
+
+    <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:12px;">
+      <div style="color:#7dd3fc;font-size:12.5px;margin-bottom:6px;font-weight:bold;">المكتبات والحزم</div>
+      <div id="flpLibraries" style="color:#cbd5e1;font-size:13px;line-height:1.5;margin-bottom:10px;"></div>
+      <button type="button" id="flpCopyInstall" style="padding:7px 12px;border:none;border-radius:7px;background:#1d4ed8;color:#fff;cursor:pointer;font-size:12.5px;">نسخ أمر التثبيت</button>
+    </div>
+  </div>
+
+  <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <strong style="color:#4ade80;font-size:15px;">✍️ صفحة كتابة الكود الخاصة باللغة</strong>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="window.__copyFlpCode && window.__copyFlpCode(this)" style="padding:7px 13px;border:none;border-radius:7px;background:#16a34a;color:#fff;cursor:pointer;font-size:12.5px;font-weight:bold;">نسخ الكود</button>
+        <button type="button" onclick="window.__resetFlpCode && window.__resetFlpCode()" style="padding:7px 12px;border:1px solid #334155;border-radius:7px;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:12.5px;">استعادة المثال</button>
+      </div>
+    </div>
+    <textarea id="flpCodeArea" rows="12" dir="ltr" style="width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#020617;color:#f1f5f9;font-family:monospace;font-size:13.5px;line-height:1.55;box-sizing:border-box;resize:vertical;"></textarea>
+  </div>
+</div>
+
+<div id="langCatalogView">
+  <p style="text-align:center;color:#94a3b8;font-size:13.5px;margin:0 0 16px;">العدد المعروض: <strong id="homeLangCount">0</strong></p>
+  <div id="homeLangGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;"></div>
+</div>
+
+</section>
+
+
+<script>
+(function() {
+  let homeLanguages = [];
+  let loaded = false;
+  let activeCat = 'all';
+  let currentLangItem = null;
+
+  function normQuery(str) {
+    return (str || '').toLowerCase().replace(/\+\+/g, 'cpp').replace(/c\+\+/g, 'cpp').trim();
+  }
+
+  window.__openQuickMenu = function(open) {
+    const drawer = document.getElementById('quickMenuDrawer');
+    const backdrop = document.getElementById('quickMenuBackdrop');
+    if (!drawer || !backdrop) return;
+    drawer.style.display = open ? 'block' : 'none';
+    backdrop.style.display = open ? 'block' : 'none';
+  };
+
+  function copyWithFeedback(text, btn, okLabel) {
+    if (navigator.clipboard && text) navigator.clipboard.writeText(text);
+    if (!btn) return;
+    const prev = btn.textContent;
+    btn.textContent = okLabel || 'تم النسخ ✓';
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  }
+
+  window.__openFullLangPage = function(index) {
+    const item = homeLanguages[index];
+    if (!item) return;
+    currentLangItem = item;
+
+    const catalog = document.getElementById('langCatalogView');
+    const catBar = document.getElementById('langCatBar');
+    const searchWrap = document.getElementById('homeLangSearch') ? document.getElementById('homeLangSearch').parentElement : null;
+    const page = document.getElementById('fullLangPage');
+    if (!page) return;
+
+    if (catalog) catalog.style.display = 'none';
+    if (catBar) catBar.style.display = 'none';
+    if (searchWrap) searchWrap.style.display = 'none';
+    page.style.display = 'block';
+
+    document.getElementById('flpTitle').textContent = item.name || '';
+    document.getElementById('flpVersion').textContent = item.version ? ('الإصدار / البيئة: ' + item.version) : '';
+    document.getElementById('flpDesc').textContent = item.description || '';
+    document.getElementById('flpCompiler').textContent = item.compiler || item.install_cmd || '';
+    document.getElementById('flpLibraries').textContent = item.libraries || '';
+    document.getElementById('flpCodeArea').value = item.sample_code || '';
+
+    const cBtn = document.getElementById('flpCopyCompiler');
+    const iBtn = document.getElementById('flpCopyInstall');
+    if (cBtn) cBtn.onclick = function() { copyWithFeedback(item.compiler || item.install_cmd || '', cBtn, 'تم نسخ الأمر ✓'); };
+    if (iBtn) iBtn.onclick = function() { copyWithFeedback(item.install_cmd || ('pkg install ' + (item.name || '')), iBtn, 'تم نسخ التثبيت ✓'); };
+
+    const sec = document.getElementById('termux-langs');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.__closeFullLangPage = function() {
+    const page = document.getElementById('fullLangPage');
+    const catalog = document.getElementById('langCatalogView');
+    const catBar = document.getElementById('langCatBar');
+    const searchWrap = document.getElementById('homeLangSearch') ? document.getElementById('homeLangSearch').parentElement : null;
+    if (page) page.style.display = 'none';
+    if (catalog) catalog.style.display = 'block';
+    if (catBar) catBar.style.display = 'flex';
+    if (searchWrap) searchWrap.style.display = 'block';
+    window.__filterLangs();
+  };
+
+  window.__copyFlpCode = function(btn) {
+    const area = document.getElementById('flpCodeArea');
+    copyWithFeedback(area ? area.value : '', btn, 'تم نسخ الكود ✓');
+  };
+
+  window.__resetFlpCode = function() {
+    const area = document.getElementById('flpCodeArea');
+    if (area && currentLangItem) area.value = currentLangItem.sample_code || '';
+  };
+
+  function renderList(list) {
+    const countEl = document.getElementById('homeLangCount');
+    const grid = document.getElementById('homeLangGrid');
+    if (countEl) countEl.textContent = list.length;
+    if (!grid) return;
+    grid.innerHTML = list.map(lang => {
+      const realIdx = homeLanguages.indexOf(lang);
+      const cmd = lang.install_cmd || ('pkg install ' + (lang.name || ''));
+      const safeCmd = cmd.replace(/'/g, "\'");
+      return `
+        <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+          <div>
+            <div style="font-weight:bold;color:#38bdf8;font-size:15.5px;direction:ltr;text-align:left;">${lang.name || ''}</div>
+            <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px;direction:ltr;text-align:left;">${lang.version ? 'v' + lang.version : ''}</div>
+            <div style="font-size:13px;color:#cbd5e1;margin-bottom:6px;line-height:1.5;">${lang.description || ''}</div>
+            <div style="font-size:12px;color:#7dd3fc;line-height:1.45;"><strong>المكتبات:</strong> ${lang.libraries || ''}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <button type="button" onclick="window.__openFullLangPage && window.__openFullLangPage(${realIdx})" style="padding:8px 10px;border:none;border-radius:7px;background:#16a34a;color:#fff;cursor:pointer;font-size:13px;font-weight:bold;">📄 فتح صفحة اللغة والمحرر</button>
+            <button type="button" onclick="window.__copyCmd && window.__copyCmd('${safeCmd}', this)" style="padding:7px 10px;border:none;border-radius:7px;background:#0284c7;color:#fff;cursor:pointer;font-size:12.5px;">نسخ: ${cmd}</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.__filterLangs = function() {
+    const inp = document.getElementById('homeLangSearch');
+    const q = normQuery(inp ? inp.value : '');
+    const filtered = homeLanguages.filter(l => {
+      const catOk = (activeCat === 'all') || (l.category === activeCat);
+      const hay = normQuery(`${l.name || ''} ${l.description || ''} ${l.libraries || ''} ${l.compiler || ''} ${l.category || ''}`);
+      return catOk && (!q || hay.includes(q));
+    });
+    renderList(filtered);
+  };
+
+  window.__setLangCat = function(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    window.__closeFullLangPage();
+  };
+
+  window.__copyCmd = function(cmd, btn) {
+    copyWithFeedback(cmd, btn, 'تم النسخ ✓');
+  };
+
+  window.__toggleLangsPanel = function(forceOpen) {
+    const sec = document.getElementById('termux-langs');
+    if (!sec) return;
+    const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : (sec.style.display === 'none');
+    sec.style.display = nextOpen ? 'block' : 'none';
+    if (nextOpen) {
+      window.__closeFullLangPage();
+      if (!loaded) {
+        fetch('languages.json')
+          .then(r => r.json())
+          .then(data => {
+            homeLanguages = Array.isArray(data) ? data : [];
+            loaded = true;
+            window.__filterLangs();
+          })
+          .catch(() => {
+            const grid = document.getElementById('homeLangGrid');
+            if (grid) grid.innerHTML = '<p style="color:#f87171;text-align:center;">تعذر تحميل languages.json</p>';
+          });
+      } else {
+        window.__filterLangs();
+      }
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  function bindLangCardButton() {
+    const cardHolder = document.getElementById('langs-card-holder');
+    if (!cardHolder) return;
+    const btn = cardHolder.querySelector('button');
+    if (btn) {
+      btn.setAttribute('type', 'button');
+      btn.setAttribute('onclick', 'window.__toggleLangsPanel && window.__toggleLangsPanel()');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', bindLangCardButton);
+  setTimeout(bindLangCardButton, 150);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subnet Calculator</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 16px; font-size: 22px; text-align: center; }
+    label { display: block; margin: 10px 0 6px; font-size: 14px; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 14px;
+      background: #2563eb;
+      color: #fff;
+    }
+    .result {
+      margin-top: 16px;
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .nav-link {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Subnet Calculator</h1>
+    <label for="ipInput">IPv4 Address</label>
+    <input id="ipInput" type="text" value="192.168.1.10" />
+
+    <label for="cidrSelect">CIDR (/Prefix)</label>
+    <select id="cidrSelect"></select>
+
+    <button id="calcBtn">Calculate</button>
+
+    <div id="resultBox" class="result"></div>
+    <a class="nav-link" href="index.html">Go to Password Generator</a>
+  </div>
+
+  <script>
+    const ipInput = document.getElementById("ipInput");
+    const cidrSelect = document.getElementById("cidrSelect");
+    const calcBtn = document.getElementById("calcBtn");
+    const resultBox = document.getElementById("resultBox");
+
+    for (let i = 8; i <= 30; i++) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = "/" + i;
+      if (i === 24) opt.selected = true;
+      cidrSelect.appendChild(opt);
+    }
+
+    function ipToInt(ip) {
+      const parts = ip.trim().split(".");
+      if (parts.length !== 4) return null;
+      let num = 0;
+      for (const p of parts) {
+        if (!/^\d+$/.test(p)) return null;
+        const v = Number(p);
+        if (v < 0 || v > 255) return null;
+        num = (num << 8) + v;
+      }
+      return num >>> 0;
+    }
+
+    function intToIp(num) {
+      return [
+        (num >>> 24) & 255,
+        (num >>> 16) & 255,
+        (num >>> 8) & 255,
+        num & 255
+      ].join(".");
+    }
+
+    function calculateSubnet() {
+      const ipInt = ipToInt(ipInput.value);
+      const cidr = Number(cidrSelect.value);
+      if (ipInt === null) {
+        resultBox.innerHTML = "Invalid IPv4 address.";
+        return;
+      }
+      const mask = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+      const network = (ipInt & mask) >>> 0;
+      const broadcast = (network | (~mask >>> 0)) >>> 0;
+      const totalHosts = Math.pow(2, 32 - cidr);
+      const usableHosts = cidr >= 31 ? totalHosts : Math.max(0, totalHosts - 2);
+      const firstHost = cidr >= 31 ? network : (network + 1) >>> 0;
+      const lastHost = cidr >= 31 ? broadcast : (broadcast - 1) >>> 0;
+
+      resultBox.innerHTML = `
+        <div><strong>Network:</strong> ${intToIp(network)}/${cidr}</div>
+        <div><strong>Subnet Mask:</strong> ${intToIp(mask)}</div>
+        <div><strong>First Host:</strong> ${intToIp(firstHost)}</div>
+        <div><strong>Last Host:</strong> ${intToIp(lastHost)}</div>
+        <div><strong>Broadcast:</strong> ${intToIp(broadcast)}</div>
+        <div><strong>Usable Hosts:</strong> ${usableHosts}</div>
+      `;
+    }
+
+    calcBtn.addEventListener("click", calculateSubnet);
+    calculateSubnet();
+  </script>
+</body>
+</html>
