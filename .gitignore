@@ -1,1 +1,6 @@
 business_data.json
+business_data*.json
+business_data*.lock
+business_data.backup.json
+business_data.corrupt-*.json
+business_report_*.txt
