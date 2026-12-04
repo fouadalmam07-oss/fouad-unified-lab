@@ -1920,5 +1920,28 @@ footer a{color:var(--accent)}
 })();
 </script>
 <!--FOUAD_OPS_PANEL_END-->
+<!--FOUAD_HIDE_FACES_CTRL_START-->
+<script>
+(function() {
+  function removeFacesSelector() {
+    var ctrl = document.getElementById("fouadFacesControls");
+    if (ctrl) ctrl.remove();
+    document.querySelectorAll("button, input").forEach(function(el) {
+      if (el.textContent && el.textContent.trim() === "تحديث الأوجه") {
+        var wrap = el.closest("div");
+        if (wrap && wrap.id !== "fouadFacesStrip" && wrap.id !== "fouadMatrixKeypadBox") {
+          wrap.remove();
+        } else {
+          el.remove();
+        }
+      }
+    });
+  }
+  removeFacesSelector();
+  new MutationObserver(removeFacesSelector).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(removeFacesSelector, 500);
+})();
+</script>
+<!--FOUAD_HIDE_FACES_CTRL_END-->
 </body>
 </html>
