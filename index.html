@@ -1552,6 +1552,105 @@ footer a{color:var(--accent)}
   setInterval(nukeSymbolStudioPro, 400);
 })();
 </script>
+
+<script id="fouadFacesBarScript">
+(function() {
+  function mountFacesUI() {
+    const box = document.getElementById("fouadMatrixKeypadBox");
+    if (!box || document.getElementById("fouadFacesControls")) return;
+
+    const topRow = box.querySelector(".fmk-top-row");
+    const matEl = document.getElementById("fmkMat");
+    if (!topRow || !matEl) return;
+
+    // 1) مربع صغير + شريط لتحديد عدد الأوجه (الدائرة الحمراء)
+    const ctrl = document.createElement("div");
+    ctrl.id = "fouadFacesControls";
+    ctrl.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;direction:rtl;";
+    ctrl.innerHTML = `
+      <span style="font-size:12px;color:#94a3b8;">الأوجه:</span>
+      <input id="fmkFacesCount" type="number" inputmode="numeric" min="1" max="12" value="6"
+        style="width:52px;background:#020617;color:#38bdf8;border:1px solid #38bdf8;border-radius:7px;padding:5px;font-size:14px;font-weight:700;text-align:center;" />
+      <input id="fmkFacesRange" type="range" min="1" max="12" value="6"
+        style="width:90px;accent-color:#14b8a6;cursor:pointer;" />
+      <button id="fmkFacesApply" type="button"
+        style="background:#0f766e;color:#fff;border:1px solid #14b8a6;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;">تحديث الأوجه</button>
+    `;
+    topRow.insertAdjacentElement("afterend", ctrl);
+
+    // 2) شريط عرض الأوجه (الدائرة الخضراء)
+    const strip = document.createElement("div");
+    strip.id = "fouadFacesStrip";
+    strip.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;padding:8px;background:#020617;border:1px solid #1e293b;border-radius:10px;direction:rtl;";
+    matEl.insertAdjacentElement("afterend", strip);
+
+    const countInp = document.getElementById("fmkFacesCount");
+    const rangeInp = document.getElementById("fmkFacesRange");
+    const applyBtn = document.getElementById("fmkFacesApply");
+    const outEl = document.getElementById("fmkOut");
+
+    let activeFace = 1;
+    const faceSnapshots = {};
+
+    function saveCurrentFace() {
+      const cells = Array.from(matEl.querySelectorAll(".fmk-cell")).map(c => c.value);
+      faceSnapshots[activeFace] = cells;
+    }
+
+    function loadFace(fNum) {
+      saveCurrentFace();
+      activeFace = fNum;
+      const cells = Array.from(matEl.querySelectorAll(".fmk-cell"));
+      if (faceSnapshots[fNum] && faceSnapshots[fNum].length === cells.length) {
+        cells.forEach((c, idx) => { c.value = faceSnapshots[fNum][idx]; });
+      }
+      renderFacesStrip(parseInt(countInp.value, 10) || 6);
+      if (outEl) {
+        outEl.textContent = "الوجه النشط: الوجه " + activeFace + " من " + (parseInt(countInp.value, 10) || 6);
+      }
+    }
+
+    function renderFacesStrip(total) {
+      const n = Math.max(1, Math.min(12, total || 6));
+      if (activeFace > n) activeFace = 1;
+      strip.innerHTML = "";
+      for (let i = 1; i <= n; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "الوجه " + i;
+        const isAct = (i === activeFace);
+        b.style.cssText = "padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid " +
+          (isAct ? "#14b8a6" : "#334155") + ";background:" + (isAct ? "#0d9488" : "#1e293b") + ";color:#f8fafc;";
+        b.onclick = () => loadFace(i);
+        strip.appendChild(b);
+      }
+    }
+
+    function syncFaces() {
+      const n = Math.max(1, Math.min(12, parseInt(countInp.value, 10) || 6));
+      countInp.value = n;
+      rangeInp.value = n;
+      renderFacesStrip(n);
+      if (outEl) {
+        outEl.textContent = "تم تحديد " + n + " أوجه (الوجه النشط: الوجه " + activeFace + ").";
+      }
+    }
+
+    countInp.addEventListener("change", syncFaces);
+    rangeInp.addEventListener("input", () => {
+      countInp.value = rangeInp.value;
+      syncFaces();
+    });
+    applyBtn.addEventListener("click", syncFaces);
+
+    syncFaces();
+  }
+
+  setTimeout(mountFacesUI, 400);
+  setTimeout(mountFacesUI, 1300);
+})();
+</script>
+
 <!--FOUAD_LAB_UPGRADE_END-->
 
 <script id="fouadHideMirrorOverlay">
