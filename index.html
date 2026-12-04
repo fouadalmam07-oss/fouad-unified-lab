@@ -1808,5 +1808,117 @@ footer a{color:var(--accent)}
 })();
 </script>
 
+<!--FOUAD_OPS_PANEL_START-->
+<script>
+(function() {
+  function initOps() {
+    var box = document.getElementById("fouadMatrixKeypadBox");
+    var matEl = document.getElementById("fmkMat");
+    var outEl = document.getElementById("fmkOut");
+    if (!box || !matEl) return;
+    if (document.getElementById("fouadOpsBtn")) return;
+
+    var btn = document.createElement("button");
+    btn.id = "fouadOpsBtn";
+    btn.type = "button";
+    btn.textContent = "العمليات (+ - * ÷ =)";
+    btn.style.cssText = "float:right;margin:0 0 8px 8px;background:#0f766e;color:#f8fafc;border:1px solid #14b8a6;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;";
+    box.insertBefore(btn, box.firstChild);
+
+    var panel = document.createElement("div");
+    panel.id = "fouadOpsPanel";
+    panel.style.cssText = "display:none;clear:both;background:#020617;border:1px solid #14b8a6;border-radius:10px;padding:10px;margin:8px 0 10px;direction:rtl;";
+    panel.innerHTML =
+      '<div style="font-size:12px;color:#5eead4;font-weight:700;margin-bottom:8px;">عمليات حسابية مستقلة للمصفوفات:</div>' +
+      '<div id="fmoOpRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;direction:ltr;"></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+        '<span style="font-size:12px;color:#cbd5e1;">العملية:</span>' +
+        '<span id="fmoCur" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:3px 9px;font-weight:700;direction:ltr;">+</span>' +
+        '<span style="font-size:12px;color:#cbd5e1;">الرقم:</span>' +
+        '<input id="fmoNum" type="number" step="any" value="2" style="width:64px;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:4px 6px;font-size:13px;text-align:center;" />' +
+        '<button id="fmoRun" type="button" style="background:#0284c7;color:#fff;border:1px solid #38bdf8;border-radius:7px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;">=</button>' +
+      '</div>';
+
+    matEl.insertAdjacentElement("beforebegin", panel);
+
+    btn.addEventListener("click", function() {
+      panel.style.display = (panel.style.display === "none") ? "block" : "none";
+    });
+
+    var symbols = ["+", "-", "*", "÷", "="];
+    var activeOp = "+";
+    var row = document.getElementById("fmoOpRow");
+    var cur = document.getElementById("fmoCur");
+    var numInp = document.getElementById("fmoNum");
+    var runBtn = document.getElementById("fmoRun");
+
+    function execOp() {
+      var cells = Array.from(matEl.querySelectorAll(".fmk-cell"));
+      var n = Math.round(Math.sqrt(cells.length)) || 1;
+      var k = parseFloat(numInp.value);
+      var val = isFinite(k) ? k : 0;
+      var grid = Array.from({ length: n }, function() { return Array(n).fill(0); });
+
+      cells.forEach(function(c) {
+        var r = parseInt(c.getAttribute("data-r"), 10) || 0;
+        var col = parseInt(c.getAttribute("data-c"), 10) || 0;
+        var v = parseFloat(c.value);
+        var x = isFinite(v) ? v : 0;
+        if (activeOp === "+") x = x + val;
+        else if (activeOp === "-") x = x - val;
+        else if (activeOp === "*") x = x * val;
+        else if (activeOp === "÷") x = (val === 0) ? x : (x / val);
+        var rounded = Number(x.toFixed(4));
+        c.value = String(rounded);
+        if (r < n && col < n) grid[r][col] = rounded;
+      });
+
+      if (outEl) {
+        if (activeOp === "÷" && val === 0) {
+          outEl.textContent = "Error: division by zero is not allowed.";
+          return;
+        }
+        var lines = ["Result (" + activeOp + " " + val + "):"];
+        grid.forEach(function(rArr) { lines.push(rArr.join("    ")); });
+        outEl.textContent = lines.join("
+");
+      }
+    }
+
+    symbols.forEach(function(sym) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = sym;
+      b.style.cssText = "min-width:40px;height:34px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid " +
+        (sym === "=" ? "#38bdf8" : (sym === activeOp ? "#14b8a6" : "#334155")) + ";background:" +
+        (sym === "=" ? "#0284c7" : (sym === activeOp ? "#0d9488" : "#1e293b")) + ";color:#f8fafc;";
+      b.onclick = function() {
+        if (sym === "=") {
+          execOp();
+        } else {
+          activeOp = sym;
+          cur.textContent = activeOp;
+          Array.from(row.children).forEach(function(ch, idx) {
+            var s = symbols[idx];
+            if (s !== "=") {
+              var on = (s === activeOp);
+              ch.style.background = on ? "#0d9488" : "#1e293b";
+              ch.style.borderColor = on ? "#14b8a6" : "#334155";
+            }
+          });
+        }
+      };
+      row.appendChild(b);
+    });
+
+    runBtn.addEventListener("click", execOp);
+  }
+
+  initOps();
+  new MutationObserver(initOps).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(initOps, 700);
+})();
+</script>
+<!--FOUAD_OPS_PANEL_END-->
 </body>
 </html>
