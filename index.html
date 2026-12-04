@@ -1,514 +1,571 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>اللغات البرمجية واستوديو الرموز والمصفوفات</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="Fouad Unified Lab — مختبر موحد للأدوات والمشاريع">
+<title>Fouad Unified Lab</title>
 <style>
-:root {
-  --bg: #0b1120;
-  --card: #162032;
-  --card-2: #0f172a;
-  --border: #2b3c58;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
+:root{
+  --bg:#0b0f14; --bg2:#111823; --panel:#131c29; --panel2:#1a2536;
+  --line:#243248; --txt:#e6edf6; --muted:#8ba0bd;
+  --accent:#4fd1c5; --accent2:#7c5cff; --danger:#ff6b6b; --ok:#3ddc97;
+  --radius:16px; --shadow:0 8px 24px rgba(0,0,0,.35);
+  --font:'Segoe UI',Tahoma,system-ui,sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 20px 0 40px;
-  font-family: system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-.container {
-  max-width: 960px;
-  width: 92%;
-  margin: 0 auto;
-  display: grid;
-  gap: 24px;
-}
-.panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-}
-.cat-btn {
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid #334155;
-  background: #0f172a;
-  color: #e2e8f0;
-  cursor: pointer;
-  font-size: 12.5px;
-}
-.cat-btn.active,
-.cat-btn:hover {
-  background: #0284c7;
-  border-color: #38bdf8;
-  color: #fff;
-}
-input[type="text"], input[type="number"] {
-  background: var(--card-2);
-  color: var(--text);
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 0.95rem;
-}
-button {
-  background: #1e293b;
-  color: var(--text);
-  border: 1px solid #334155;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-}
-button:hover { border-color: var(--accent); }
-.solve-btn {
-  background: #16a34a;
-  color: #fff;
-  border-color: #4ade80;
-}
-.quick-dims {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 10px;
-}
-.cipher-out {
-  margin-top: 12px;
-  padding: 10px;
-  background: var(--card-2);
-  border: 1px solid #334155;
-  border-radius: 8px;
-  font-family: monospace;
-  word-break: break-all;
-  direction: ltr;
-  text-align: left;
-}
-.matrix-grid {
-  display: grid;
-  gap: 6px;
-  margin-top: 12px;
-  direction: ltr;
-  justify-content: start;
-}
-.matrix-cell {
-  width: 64px;
-  text-align: center;
-  font-family: monospace;
-}
-.steps-box {
-  margin-top: 12px;
-  background: var(--card-2);
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 0.9rem;
-  line-height: 1.6;
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);min-height:100vh}
+body{padding:clamp(12px,3vw,28px);padding-bottom:160px;line-height:1.6}
+h1,h2,h3{margin:0 0 10px;font-weight:700}
+h1{font-size:clamp(1.3rem,3.5vw,2rem)}
+h2{font-size:clamp(1.1rem,2.5vw,1.4rem);color:var(--accent)}
+p{color:var(--muted);margin:6px 0}
+button{cursor:pointer;font-family:inherit;border:none;border-radius:12px;padding:10px 16px;font-weight:600;font-size:.92rem;transition:transform .15s,background .15s}
+button:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#06251f}
+.btn-primary:hover{background:#6ee7de}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt);margin:4px 4px 4px 0}
+.btn-ghost:hover{background:var(--panel2)}
+header.lab-header{max-width:1100px;margin:0 auto 24px;text-align:center}
+main.lab-main{max-width:1100px;margin:0 auto}
+footer.lab-footer{max-width:1100px;margin:40px auto 0;text-align:center;color:var(--muted);font-size:.85rem}
+footer a{color:var(--accent)}
+
+#center-three-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px}
+.hub-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+.hub-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.hub-card h3{color:var(--accent);font-size:1.05rem}
+.hub-card p{margin:0;font-size:.88rem;flex:1}
+.hub-card button{align-self:flex-start;margin-top:8px}
+
+.section-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,24px);margin-bottom:20px;box-shadow:var(--shadow);animation:fadeIn .25s ease-out}
+.section-panel.active{display:block}
+.section-panel:focus{outline:2px solid var(--accent);outline-offset:4px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.panel-head h2{margin:0}
+.panel-close{background:var(--panel2);color:var(--txt);padding:6px 12px;font-size:.85rem;border:1px solid var(--line)}
+
+#floor-mirror{position:fixed;left:16px;bottom:16px;width:180px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow);z-index:100;display:flex;flex-direction:column;gap:8px}
+#floor-mirror video,#floor-mirror .mirror-ph{width:100%;aspect-ratio:4/3;background:#000;border-radius:10px;object-fit:cover;display:none}
+#floor-mirror .mirror-ph{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.78rem;text-align:center;padding:8px}
+#floor-mirror.live video{display:block}
+#floor-mirror.live .mirror-ph{display:none}
+#floor-mirror .mirror-actions{display:flex;gap:6px}
+#floor-mirror button{flex:1;padding:8px;font-size:.78rem}
+
+.pw-display{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.pw-display input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-family:var(--mono);font-size:1rem}
+.pw-options{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:center}
+.pw-options label{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--muted);cursor:pointer}
+.pw-options input[type=range]{width:120px;accent-color:var(--accent)}
+.pw-options input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.pw-strength{height:6px;border-radius:3px;background:var(--bg2);overflow:hidden;margin-top:8px}
+.pw-strength > div{height:100%;width:0;background:var(--danger);transition:width .25s,background .25s}
+
+.net-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.net-item{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.net-item .label{color:var(--muted);font-size:.76rem}
+.net-item .value{font-family:var(--mono);font-size:1rem;margin-top:4px;color:var(--accent);word-break:break-all}
+
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.lang-chip{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-family:var(--mono);font-size:.9rem;color:var(--accent);cursor:pointer}
+.lang-chip:hover,.lang-chip:focus-visible{border-color:var(--accent);outline:none}
+.lang-chip small{display:block;color:var(--muted);font-size:.72rem;margin-top:4px;font-family:var(--font)}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.project-btn{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--txt);text-align:center;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;text-decoration:none}
+.project-btn:hover{background:var(--panel);border-color:var(--accent2)}
+
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:12px 0}
+.sym-cell{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:1.4rem;cursor:pointer;transition:background .15s,border-color .15s}
+.sym-cell:hover,.sym-cell:focus-visible{background:var(--panel2);border-color:var(--accent);outline:none}
+
+.mx-row{display:flex;gap:8px;margin-bottom:8px}
+.mx-row input{width:70px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;text-align:center;font-family:var(--mono)}
+.mx-out{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.85rem;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;margin-top:12px}
+
+#rubik-view{display:grid;grid-template-columns:repeat(3,60px);gap:4px;margin:12px 0;justify-content:center}
+#rubik-view .face{width:60px;height:60px;border-radius:6px;transition:background .2s;cursor:pointer}
+#rubik-view .face:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#06251f;padding:10px 20px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;font-size:.9rem}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:600px){
+  #floor-mirror{width:130px;left:10px;bottom:10px;padding:8px}
+  #floor-mirror button{font-size:.7rem;padding:6px}
+  body{padding-bottom:180px}
+  .mx-row input{width:56px;padding:6px}
 }
 </style>
 </head>
-<body id="top">
+<body>
+<header class="lab-header">
+  <h1>⚡ الأدوات الرئيسية</h1>
+  <p>Fouad Unified Lab — اختر القسم من الخيارات لفتحه</p>
+</header>
 
-<!-- 1. القائمة الجانبية وزر الرئيسية -->
-<div id="quick-drawer-wrap">
-  <button id="quickMenuBtn" type="button" onclick="window.__openQuickMenu(true)" style="position:fixed;top:14px;right:14px;z-index:9999;padding:8px 13px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:18px;cursor:pointer;">☰</button>
-  <div id="quickMenuBackdrop" onclick="window.__openQuickMenu(false)" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9990;"></div>
-  <aside id="quickMenuDrawer" style="display:none;position:fixed;top:0;right:0;height:100vh;width:275px;max-width:82vw;background:#0f172a;border-left:1px solid #334155;z-index:10000;padding:20px 16px;box-sizing:border-box;color:#f8fafc;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
-      <strong style="color:#38bdf8;font-size:16px;">الوصول السريع</strong>
-      <button type="button" onclick="window.__openQuickMenu(false)" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
+<main class="lab-main">
+  <section id="center-three-hub" aria-label="البطاقات الرئيسية">
+    <article class="hub-card">
+      <h3>🔑 كلمة المرور</h3>
+      <p>توليد كلمات المرور والتحقق من قوتها محلياً عبر Web Crypto.</p>
+      <button class="btn-primary" data-open="ctx-password">فتح المولّد</button>
+    </article>
+    <article class="hub-card">
+      <h3>🌐 الشبكة</h3>
+      <p>فحص حالة الاتصال وزمن الاستجابة ومعلومات المتصفح والجهاز.</p>
+      <button class="btn-primary" data-open="ctx-network">فحص الشبكة</button>
+    </article>
+    <article class="hub-card">
+      <h3>💻 اللغات البرمجية</h3>
+      <p>أوامر Termux للغات البرمجية جاهزة بنقرة نسخ.</p>
+      <button class="btn-primary" data-open="termux-langs">استعراض</button>
+    </article>
+  </section>
+
+  <div style="margin-bottom:24px;text-align:center">
+    <button class="btn-ghost" data-open="quick-projects">📁 المشاريع الأربعة</button>
+    <button class="btn-ghost" data-open="symbols-studio">✨ استوديو الرموز</button>
+    <button class="btn-ghost" data-open="matrix-builder">🔢 المصفوفات</button>
+    <button class="btn-ghost" data-open="rubik">🧊 روبيك</button>
+  </div>
+
+  <section class="section-panel" id="ctx-password">
+    <div class="panel-head"><h2>🔑 مولّد كلمة المرور</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="pw-display">
+      <input id="pw-out" type="text" readonly placeholder="اضغط توليد...">
+      <button class="btn-primary" id="pw-gen">توليد</button>
+      <button class="btn-ghost" id="pw-copy">نسخ</button>
     </div>
-    <nav style="display:flex;flex-direction:column;gap:10px;">
-      <a href="#top" onclick="window.__openQuickMenu(false); window.scrollTo({top:0,behavior:'smooth'});" style="padding:10px 12px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-size:14px;font-weight:bold;">🏠 الرئيسية (Home)</a>
-      <a href="#unified-projects" onclick="window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">🗂️ المشاريع الأربعة</a>
-      <a href="#rubik" onclick="window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">🔐 استوديو الرموز والتشفير</a>
-      <a href="#matrix-builder" onclick="window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">📐 منشئ المصفوفات</a>
-      <button type="button" onclick="window.__openQuickMenu(false); window.__toggleLangsPanel(true);" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#38bdf8;border:none;text-align:right;font-size:14px;font-weight:bold;cursor:pointer;">💻 اللغات البرمجية والمكتبات</button>
-    </nav>
-  </aside>
+    <div class="pw-options">
+      <label>الطول: <input type="range" id="pw-len" min="8" max="64" value="20"><span id="pw-len-v">20</span></label>
+      <label><input type="checkbox" id="pw-lower" checked>a-z</label>
+      <label><input type="checkbox" id="pw-upper" checked>A-Z</label>
+      <label><input type="checkbox" id="pw-digits" checked>0-9</label>
+      <label><input type="checkbox" id="pw-symbols" checked>!@#</label>
+    </div>
+    <div class="pw-strength" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="pw-bar"></div></div>
+  </section>
+
+  <section class="section-panel" id="ctx-network">
+    <div class="panel-head"><h2>🌐 فحص الشبكة</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="net-grid" id="net-grid"></div>
+    <button class="btn-primary" id="net-test">قياس زمن الاستجابة</button>
+  </section>
+
+  <section class="section-panel" id="termux-langs">
+    <div class="panel-head"><h2>💻 اللغات البرمجية وأوامر Termux</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="lang-grid" id="lang-grid"></div>
+  </section>
+
+  <section class="section-panel" id="quick-projects">
+    <div class="panel-head"><h2>📁 المشاريع الأربعة الموحدة</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="projects-grid">
+      <a class="project-btn" href="./projects/PPPP/">🧩 <span>PPPP</span></a>
+      <a class="project-btn" href="./projects/password-generator-Verification/">🔑 <span>Password Verification</span></a>
+      <a class="project-btn" href="./projects/Fouad-Triplet-Conjecture/">📐 <span>Fouad Triplet</span></a>
+      <a class="project-btn" href="./projects/interactive-code-lab/">🧪 <span>Interactive Code Lab</span></a>
+    </div>
+  </section>
+
+  <section class="section-panel" id="rubik">
+    <div class="panel-head"><h2>🧊 روبيك (3×3 تجريبي)</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <p>اضغط أي مربع لتدويره بين الألوان.</p>
+    <div id="rubik-view"></div>
+    <button class="btn-ghost" id="rubik-reset">إعادة تعيين</button>
+  </section>
+
+  <section class="section-panel" id="matrix-builder">
+    <div class="panel-head"><h2>🔢 منشئ مصفوفة 3×3</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <p>أدخل مصفوفة 3×3:</p>
+    <div id="mx-inputs"></div>
+    <button class="btn-primary" id="mx-transpose">نقل (Transpose)</button>
+    <button class="btn-ghost" id="mx-det">المحدد (Det)</button>
+    <div class="mx-out" id="mx-out">—</div>
+  </section>
+
+  <section class="section-panel" id="symbols-studio">
+    <div class="panel-head"><h2>✨ استوديو الرموز</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <p>اضغط أي رمز لنسخه.</p>
+    <div class="sym-grid" id="sym-grid"></div>
+  </section>
+</main>
+
+<footer class="lab-footer">
+  <p>Fouad Unified Lab — <a href="https://github.com/fouadalmam07-oss/fouad-unified-lab" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+
+<div id="floor-mirror">
+  <video id="mirror-video" autoplay playsinline muted></video>
+  <div class="mirror-ph">المرآة الأرضية<br>الكاميرا متوقفة</div>
+  <div class="mirror-actions"><button class="btn-primary" id="mirror-toggle" aria-pressed="false">تشغيل</button></div>
 </div>
 
-<div class="container">
-
-  <!-- البطاقات الثلاث في وسط الشاشة: كلمة المرور - الشبكة - اللغات البرمجية -->
-  <section class="panel" id="center-three-hub">
-    <h2 style="margin:0 0 14px;color:#38bdf8;text-align:center;">⚡ الأدوات الرئيسية</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
-      <a href="projects/password-generator-Verification/password.html" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
-        <strong style="color:#38bdf8;font-size:16px;">🔑 كلمة المرور</strong>
-        <span style="font-size:13px;color:#cbd5e1;">توليد كلمات المرور والتحقق من قوتها</span>
-      </a>
-      <a href="projects/password-generator-Verification/subnet.html" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
-        <strong style="color:#38bdf8;font-size:16px;">🌐 الشبكة</strong>
-        <span style="font-size:13px;color:#cbd5e1;">حساب الشبكات الفرعية وعناوين IP</span>
-      </a>
-      <a href="#termux-langs" onclick="window.__toggleLangsPanel(true)" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
-        <strong style="color:#38bdf8;font-size:16px;">💻 اللغات البرمجية</strong>
-        <span style="font-size:13px;color:#cbd5e1;">المترجمات والمكتبات ومحرر الأكواد</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 2. قسم اللغات والمترجمات والمكتبات -->
-  <section id="termux-langs" class="panel" style="display:block;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h2 style="margin:0;color:#38bdf8;font-size:20px;">اللغات البرمجية والمترجمات والمكتبات</h2>
-      <button type="button" onclick="window.__toggleLangsPanel(false)" style="padding:6px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;cursor:pointer;font-size:12.5px;">إغلاق</button>
-    </div>
-
-    <div style="position:relative;max-width:620px;margin:0 auto 14px;">
-      <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;">🔍</span>
-      <input type="text" id="homeLangSearch" oninput="window.__filterLangs()" placeholder="ابحث (C++, ++C, Python, Termux, SQL, C#, Java, Oracle, AI, Android, iOS, Mac, Linux, HTML, JS)..." style="width:100%;padding:12px 44px 12px 14px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px;box-sizing:border-box;outline:none;">
-    </div>
-
-    <div id="langCatBar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px;">
-      <button type="button" class="cat-btn active" data-cat="all" onclick="window.__setLangCat('all', this)">الكل</button>
-      <button type="button" class="cat-btn" data-cat="cpp" onclick="window.__setLangCat('cpp', this)">C++</button>
-      <button type="button" class="cat-btn" data-cat="python" onclick="window.__setLangCat('python', this)">Python</button>
-      <button type="button" class="cat-btn" data-cat="termux" onclick="window.__setLangCat('termux', this)">Termux</button>
-      <button type="button" class="cat-btn" data-cat="sql" onclick="window.__setLangCat('sql', this)">SQL</button>
-      <button type="button" class="cat-btn" data-cat="csharp" onclick="window.__setLangCat('csharp', this)">C#</button>
-      <button type="button" class="cat-btn" data-cat="java" onclick="window.__setLangCat('java', this)">Java</button>
-      <button type="button" class="cat-btn" data-cat="oracle" onclick="window.__setLangCat('oracle', this)">Oracle</button>
-      <button type="button" class="cat-btn" data-cat="ai" onclick="window.__setLangCat('ai', this)">AI</button>
-      <button type="button" class="cat-btn" data-cat="mobile" onclick="window.__setLangCat('mobile', this)">Mobile (Android / iOS / Mac)</button>
-      <button type="button" class="cat-btn" data-cat="desktop" onclick="window.__setLangCat('desktop', this)">Computer (Microsoft / Linux / Unix)</button>
-      <button type="button" class="cat-btn" data-cat="web" onclick="window.__setLangCat('web', this)">تصاميم ويب (HTML / JS / ASP)</button>
-    </div>
-
-    <div id="fullLangPage" style="display:none;max-width:960px;width:100%;margin:0 auto 24px;padding:22px;background:#0b1120;border:1px solid #38bdf8;border-radius:14px;box-sizing:border-box;color:#f8fafc;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #1e293b;">
-        <div>
-          <h3 id="flpTitle" style="margin:0;color:#38bdf8;font-size:22px;direction:ltr;text-align:left;"></h3>
-          <div id="flpVersion" style="color:#94a3b8;font-size:13px;margin-top:4px;direction:ltr;text-align:left;"></div>
-        </div>
-        <button type="button" onclick="window.__closeFullLangPage()" style="padding:8px 14px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;cursor:pointer;font-size:13px;font-weight:bold;">← العودة إلى اللغات</button>
-      </div>
-
-      <p id="flpDesc" style="margin:0 0 14px;color:#e2e8f0;font-size:14px;line-height:1.6;"></p>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
-        <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:12px;">
-          <div style="color:#7dd3fc;font-size:12.5px;margin-bottom:6px;font-weight:bold;">المترجم / المفسر / التشغيل</div>
-          <div id="flpCompiler" dir="ltr" style="color:#f8fafc;font-family:monospace;font-size:13px;margin-bottom:10px;word-break:break-word;"></div>
-          <button type="button" id="flpCopyCompiler" style="padding:7px 12px;border:none;border-radius:7px;background:#0284c7;color:#fff;cursor:pointer;font-size:12.5px;">نسخ أمر التشغيل</button>
-        </div>
-
-        <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:12px;">
-          <div style="color:#7dd3fc;font-size:12.5px;margin-bottom:6px;font-weight:bold;">المكتبات والحزم</div>
-          <div id="flpLibraries" style="color:#cbd5e1;font-size:13px;line-height:1.5;margin-bottom:10px;"></div>
-          <button type="button" id="flpCopyInstall" style="padding:7px 12px;border:none;border-radius:7px;background:#1d4ed8;color:#fff;cursor:pointer;font-size:12.5px;">نسخ أمر التثبيت</button>
-        </div>
-      </div>
-
-      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <strong style="color:#4ade80;font-size:15px;">✍️ صفحة كتابة الكود الخاصة باللغة</strong>
-          <div style="display:flex;gap:8px;">
-            <button type="button" onclick="window.__copyFlpCode(this)" style="padding:7px 13px;border:none;border-radius:7px;background:#16a34a;color:#fff;cursor:pointer;font-size:12.5px;font-weight:bold;">نسخ الكود</button>
-            <button type="button" onclick="window.__resetFlpCode()" style="padding:7px 12px;border:1px solid #334155;border-radius:7px;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:12.5px;">استعادة المثال</button>
-          </div>
-        </div>
-        <textarea id="flpCodeArea" rows="12" dir="ltr" style="width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#020617;color:#f1f5f9;font-family:monospace;font-size:13.5px;line-height:1.55;box-sizing:border-box;resize:vertical;"></textarea>
-      </div>
-    </div>
-
-    <div id="langCatalogView">
-      <p style="text-align:center;color:#94a3b8;font-size:13.5px;margin:0 0 16px;">العدد المعروض: <strong id="homeLangCount">0</strong></p>
-      <div id="homeLangGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;"></div>
-    </div>
-  </section>
-
-  
-  <section class="panel" id="unified-projects">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-      <h2 style="margin:0;color:#38bdf8;">🗂️ المشاريع الأربعة الموحدة (fouad-unified-lab)</h2>
-      <a href="UNIFIED_MAP.md" style="padding:7px 12px;border-radius:8px;background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;text-decoration:none;font-size:13px;font-weight:bold;">🗺️ فتح UNIFIED_MAP.md</a>
-    </div>
-    <p style="margin:0 0 14px;color:#cbd5e1;font-size:13.5px;line-height:1.6;">جميع المشاريع مجمعة داخل <code>projects/</code> ومربوطة بفرع <code>main</code>:</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;">
-      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">Fouad-Triplet-Conjecture</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">أبحاث وصيغ نظرية الأعداد والحدسيات الرياضية.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/Fouad-Triplet-Conjecture" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/Fouad-Triplet-Conjecture', this)">نسخ Clone</button></div></div>
-      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">password-generator-Verification</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">توليد كلمات المرور والتحقق من قوتها وصلاحيتها.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/password-generator-Verification" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/password-generator-Verification', this)">نسخ Clone</button></div></div>
-      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">PPPP</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">مختبر وتجارب برمجية وخوارزمية ضمن المنظومة.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/PPPP" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/PPPP', this)">نسخ Clone</button></div></div>
-      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">interactive-code-lab</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">منصة تشغيل وتجربة الأكواد التفاعلية (C++ وPython).</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/interactive-code-lab" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/interactive-code-lab', this)">نسخ Clone</button></div></div>
-    </div>
-  </section>
-
-  <!-- 3. استوديو الرموز والتشفير -->
-  <section class="panel" id="rubik">
-    <h2 style="margin-top:0;color:#38bdf8;">🔐 استوديو الرموز والتشفير</h2>
-    <label for="rubikInput" style="display:block;margin:10px 0 6px;font-weight:bold;">النص أو الرمز المراد تشفيره:</label>
-    <input type="text" id="rubikInput" value="FOUAD2026" oninput="runRubikCipher()" style="width:100%;max-width:420px;" />
-
-    <div class="quick-dims">
-      <button type="button" onclick="setCubeDim('3×3')">3×3</button>
-      <button type="button" onclick="setCubeDim('4×4')">4×4</button>
-      <button type="button" onclick="setCubeDim('5×5')">5×5</button>
-      <button type="button" onclick="setCubeDim('6×6')">6×6</button>
-    </div>
-
-    <div class="cipher-out" id="cipherOutput">CIPHER: -</div>
-  </section>
-
-  <!-- 4. منشئ مصفوفة R×C -->
-  <section class="panel" id="matrix-builder">
-    <h2 style="margin-top:0;color:#38bdf8;">📐 منشئ مصفوفة R×C والحل الخطوة بخطوة</h2>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-      <label style="margin:0;">الصفوف (R): <input type="number" id="matRows" min="1" max="6" value="3" style="width:70px;" onchange="buildMatrixGrid()" /></label>
-      <label style="margin:0;">الأعمدة (C): <input type="number" id="matCols" min="1" max="6" value="3" style="width:70px;" onchange="buildMatrixGrid()" /></label>
-      <button type="button" onclick="fillSampleMatrix()">تعبئة قيم تجريبية</button>
-      <button type="button" class="solve-btn" onclick="solveMatrixSteps()">عرض خطوات الحل</button>
-    </div>
-    <div id="matrixInputs" class="matrix-grid"></div>
-    <div id="matrixSteps" class="steps-box">اضغط "عرض خطوات الحل" لعرض تحليل المصفوفة والمجاميع خطوة بخطوة.</div>
-  </section>
-</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-let homeLanguages = [];
-let loaded = false;
-let activeCat = 'all';
-let currentLangItem = null;
-let cubeDimLabel = '3×3';
+'use strict';
+(() => {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function copyWithFeedback(text, btn, okLabel) {
-  if (navigator.clipboard && text) navigator.clipboard.writeText(text);
-  if (!btn) return;
-  const prev = btn.textContent;
-  btn.textContent = okLabel || 'تم النسخ ✓';
-  setTimeout(() => { btn.textContent = prev; }, 1400);
-}
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+  }
 
-function normQuery(str) {
-  return (str || '').toLowerCase().replace(/\+\+/g, 'cpp').replace(/c\+\+/g, 'cpp').trim();
-}
+  const panels = $$('.section-panel');
+  const LAST_KEY = 'lab:lastSection';
 
-window.__openQuickMenu = function(open) {
-  const drawer = document.getElementById('quickMenuDrawer');
-  const backdrop = document.getElementById('quickMenuBackdrop');
-  if (drawer) drawer.style.display = open ? 'block' : 'none';
-  if (backdrop) backdrop.style.display = open ? 'block' : 'none';
-};
+  function safeReplaceHash(hash) {
+    try { history.replaceState(null, '', hash); } catch (_) {}
+  }
 
-window.__toggleLangsPanel = function(show) {
-  const panel = document.getElementById('termux-langs');
-  if (!panel) return;
-  panel.style.display = show ? 'block' : 'none';
-  if (show && !loaded) window.__filterLangs();
-};
-
-window.__setLangCat = function(cat, btn) {
-  activeCat = cat;
-  document.querySelectorAll('#langCatBar .cat-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  window.__closeFullLangPage();
-};
-
-window.__copyCmd = function(cmd, btn) {
-  copyWithFeedback(cmd, btn, 'تم النسخ ✓');
-};
-
-window.__openFullLangPage = function(index) {
-  const item = homeLanguages[index];
-  if (!item) return;
-  currentLangItem = item;
-
-  const catalog = document.getElementById('langCatalogView');
-  const catBar = document.getElementById('langCatBar');
-  const searchWrap = document.getElementById('homeLangSearch') ? document.getElementById('homeLangSearch').parentElement : null;
-  const page = document.getElementById('fullLangPage');
-  if (!page) return;
-
-  if (catalog) catalog.style.display = 'none';
-  if (catBar) catBar.style.display = 'none';
-  if (searchWrap) searchWrap.style.display = 'none';
-  page.style.display = 'block';
-
-  document.getElementById('flpTitle').textContent = item.name || '';
-  document.getElementById('flpVersion').textContent = item.version ? ('الإصدار / البيئة: ' + item.version) : '';
-  document.getElementById('flpDesc').textContent = item.description || '';
-  document.getElementById('flpCompiler').textContent = item.compiler || item.install_cmd || '';
-  document.getElementById('flpLibraries').textContent = item.libraries || '';
-  document.getElementById('flpCodeArea').value = item.sample_code || '';
-
-  const cBtn = document.getElementById('flpCopyCompiler');
-  const iBtn = document.getElementById('flpCopyInstall');
-  if (cBtn) cBtn.onclick = function() { copyWithFeedback(item.compiler || item.install_cmd || '', cBtn, 'تم نسخ الأمر ✓'); };
-  if (iBtn) iBtn.onclick = function() { copyWithFeedback(item.install_cmd || ('pkg install ' + (item.name || '')), iBtn, 'تم نسخ التثبيت ✓'); };
-
-  const sec = document.getElementById('termux-langs');
-  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
-
-window.__closeFullLangPage = function() {
-  const page = document.getElementById('fullLangPage');
-  const catalog = document.getElementById('langCatalogView');
-  const catBar = document.getElementById('langCatBar');
-  const searchWrap = document.getElementById('homeLangSearch') ? document.getElementById('homeLangSearch').parentElement : null;
-  if (page) page.style.display = 'none';
-  if (catalog) catalog.style.display = 'block';
-  if (catBar) catBar.style.display = 'flex';
-  if (searchWrap) searchWrap.style.display = 'block';
-  window.__filterLangs();
-};
-
-window.__copyFlpCode = function(btn) {
-  const area = document.getElementById('flpCodeArea');
-  copyWithFeedback(area ? area.value : '', btn, 'تم نسخ الكود ✓');
-};
-
-window.__resetFlpCode = function() {
-  const area = document.getElementById('flpCodeArea');
-  if (area && currentLangItem) area.value = currentLangItem.sample_code || '';
-};
-
-function renderList(list) {
-  const countEl = document.getElementById('homeLangCount');
-  const grid = document.getElementById('homeLangGrid');
-  if (countEl) countEl.textContent = list.length;
-  if (!grid) return;
-
-  grid.innerHTML = list.map(lang => {
-    const realIdx = homeLanguages.indexOf(lang);
-    const cmd = lang.install_cmd || ('pkg install ' + (lang.name || ''));
-    const safeCmd = cmd.replace(/'/g, "\\'");
-
-    return `
-      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-        <div>
-          <div style="font-weight:bold;color:#38bdf8;font-size:15.5px;direction:ltr;text-align:left;">${lang.name || ''}</div>
-          <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px;direction:ltr;text-align:left;">${lang.version ? 'v' + lang.version : ''}</div>
-          <div style="font-size:13px;color:#cbd5e1;margin-bottom:6px;line-height:1.5;">${lang.description || ''}</div>
-          <div style="font-size:12px;color:#7dd3fc;line-height:1.45;"><strong>المكتبات:</strong> ${lang.libraries || ''}</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:7px;">
-          <button type="button" onclick="window.__openFullLangPage(${realIdx})" style="padding:8px 10px;border:none;border-radius:7px;background:#16a34a;color:#fff;cursor:pointer;font-size:13px;font-weight:bold;">📄 فتح صفحة اللغة والمحرر</button>
-          <button type="button" onclick="window.__copyCmd('${safeCmd}', this)" style="padding:7px 10px;border:none;border-radius:7px;background:#0284c7;color:#fff;cursor:pointer;font-size:12.5px;">نسخ: ${cmd}</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-window.__filterLangs = function() {
-  const inp = document.getElementById('homeLangSearch');
-  const q = normQuery(inp ? inp.value : '');
-  const filtered = homeLanguages.filter(l => {
-    const catOk = (activeCat === 'all') || (l.category === activeCat);
-    const hay = normQuery(`${l.name || ''} ${l.libraries || ''} ${l.category || ''} ${l.description || ''}`);
-    return catOk && (!q || hay.includes(q));
-  });
-  renderList(filtered);
-};
-
-function setCubeDim(dim) {
-  cubeDimLabel = dim;
-  runRubikCipher();
-}
-
-function runRubikCipher() {
-  const inp = document.getElementById('rubikInput');
-  const out = document.getElementById('cipherOutput');
-  if (!inp || !out) return;
-  const text = inp.value || '';
-  const encoded = Array.from(text).map(ch => ch.charCodeAt(0).toString(16).toUpperCase()).join('-');
-  out.textContent = `CIPHER [${cubeDimLabel}]: ${encoded || '-'}`;
-}
-
-function buildMatrixGrid() {
-  const r = Math.max(1, Math.min(6, parseInt(document.getElementById('matRows').value, 10) || 1));
-  const c = Math.max(1, Math.min(6, parseInt(document.getElementById('matCols').value, 10) || 1));
-  const grid = document.getElementById('matrixInputs');
-  if (!grid) return;
-  grid.style.gridTemplateColumns = `repeat(${c}, 64px)`;
-  grid.innerHTML = '';
-  for (let i = 0; i < r; i++) {
-    for (let j = 0; j < c; j++) {
-      const input = document.createElement('input');
-      input.type = 'number';
-      input.className = 'matrix-cell';
-      input.dataset.r = i;
-      input.dataset.c = j;
-      input.value = '0';
-      grid.appendChild(input);
+  function openSection(id, opts = {}) {
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target || !panels.includes(target)) return;
+    panels.forEach(p => p.classList.toggle('active', p === target));
+    if (!opts.noScroll) target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    try { localStorage.setItem(LAST_KEY, id); } catch (_) {}
+    if (location.hash !== '#' + id) safeReplaceHash('#' + id);
+    if (!opts.noFocus) {
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
     }
   }
-}
 
-function fillSampleMatrix() {
-  document.querySelectorAll('.matrix-cell').forEach(cell => {
-    const i = parseInt(cell.dataset.r, 10);
-    const j = parseInt(cell.dataset.c, 10);
-    cell.value = (i + 1) * (j + 1);
-  });
-}
+  function closeAll() {
+    panels.forEach(p => p.classList.remove('active'));
+    if (location.hash) safeReplaceHash(location.pathname + location.search);
+    try { localStorage.removeItem(LAST_KEY); } catch (_) {}
+  }
 
-function solveMatrixSteps() {
-  const r = Math.max(1, Math.min(6, parseInt(document.getElementById('matRows').value, 10) || 1));
-  const c = Math.max(1, Math.min(6, parseInt(document.getElementById('matCols').value, 10) || 1));
-  const cells = Array.from(document.querySelectorAll('.matrix-cell'));
-  const matrix = Array.from({ length: r }, (_, i) =>
-    Array.from({ length: c }, (_, j) => {
-      const el = cells.find(x => parseInt(x.dataset.r, 10) === i && parseInt(x.dataset.c, 10) === j);
-      return parseFloat(el ? el.value : 0) || 0;
-    })
-  );
-
-  let total = 0;
-  const rowSums = matrix.map((row, idx) => {
-    const sum = row.reduce((a, b) => a + b, 0);
-    total += sum;
-    return `• مجموع الصف ${idx + 1}: ${sum}`;
+  document.addEventListener('click', e => {
+    const openBtn = e.target.closest('[data-open]');
+    if (openBtn) { openSection(openBtn.dataset.open); return; }
+    if (e.target.closest('[data-close]')) closeAll();
   });
 
-  document.getElementById('matrixSteps').innerHTML = `
-    <div><strong>الخطوة 1:</strong> أبعاد المصفوفة (${r} × ${c}).</div>
-    <div><strong>الخطوة 2:</strong> ${rowSums.join(' | ')}</div>
-    <div><strong>الخطوة 3:</strong> المجموع الكلي للعناصر = <strong>${total}</strong>.</div>
-  `;
-}
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeAll();
+  });
 
-fetch('languages.json')
-  .then(r => r.json())
-  .then(data => {
-    homeLanguages = Array.isArray(data) ? data : [];
-    loaded = true;
-    window.__filterLangs();
-  })
-  .catch(() => {
-    homeLanguages = [
-      {
-        name: 'C++',
-        version: '17 / 20',
-        description: 'لغة برمجة عالية الأداء للأنظمة والخوارزميات والحوسبة.',
-        category: 'cpp',
-        compiler: 'g++ / clang++',
-        libraries: 'iostream, vector, algorithm, string',
-        install_cmd: 'pkg install clang',
-        sample_code: '#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "Hello C++!" << endl;\n  return 0;\n}'
-      }
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (id) openSection(id); else closeAll();
+  });
+
+  const initial = location.hash.slice(1) || (() => {
+    try { return localStorage.getItem(LAST_KEY) || ''; } catch (_) { return ''; }
+  })();
+  if (initial) openSection(initial, { noFocus: true, noScroll: true });
+
+  const mirror    = $('#floor-mirror');
+  const video     = $('#mirror-video');
+  const toggleBtn = $('#mirror-toggle');
+  let stream = null;
+
+  async function startMirror() {
+    if (!navigator.mediaDevices?.getUserMedia) { toast('الكاميرا غير مدعومة'); return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 } },
+        audio: false
+      });
+      video.srcObject = stream;
+      await video.play().catch(() => {});
+      mirror.classList.add('live');
+      toggleBtn.textContent = 'إيقاف';
+      toggleBtn.setAttribute('aria-pressed', 'true');
+    } catch (err) {
+      toast('تعذّر الوصول للكاميرا');
+      console.warn('mirror:', err);
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    }
+  }
+
+  function stopMirror() {
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    video.srcObject = null;
+    mirror.classList.remove('live');
+    toggleBtn.textContent = 'تشغيل';
+    toggleBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  toggleBtn.addEventListener('click', () => stream ? stopMirror() : startMirror());
+  window.addEventListener('pagehide', stopMirror);
+  window.addEventListener('beforeunload', stopMirror);
+
+  const pwOut  = $('#pw-out');
+  const pwLen  = $('#pw-len');
+  const pwLenV = $('#pw-len-v');
+  const pwBar  = $('#pw-bar');
+
+  function secureRandom(max) {
+    if (!Number.isInteger(max) || max <= 0 || max > 0x100000000) throw new RangeError('bad max');
+    const limit = Math.floor(0x100000000 / max) * max;
+    const buf = new Uint32Array(1);
+    let v;
+    do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+    return v % max;
+  }
+
+  const CHAR_SETS = {
+    lower:   'abcdefghijklmnopqrstuvwxyz',
+    upper:   'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    digits:  '0123456789',
+    symbols: '!@#$%^&*()-_=+[]{};:,.?/'
+  };
+
+  function generatePassword(len, opts) {
+    const required = [];
+    let pool = '';
+    for (const [k, set] of Object.entries(CHAR_SETS)) {
+      if (opts[k]) { pool += set; required.push(set); }
+    }
+    if (!pool) return '';
+    const actualLen = Math.max(len, required.length);
+    const out = required.map(set => set[secureRandom(set.length)]);
+    while (out.length < actualLen) out.push(pool[secureRandom(pool.length)]);
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = secureRandom(i + 1);
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out.join('');
+  }
+
+  function estimateEntropy(pw) {
+    let pool = 0;
+    if (/[a-z]/.test(pw)) pool += 26;
+    if (/[A-Z]/.test(pw)) pool += 26;
+    if (/\d/.test(pw))    pool += 10;
+    if (/[^A-Za-z0-9]/.test(pw)) pool += 32;
+    return pw.length * Math.log2(Math.max(pool, 2));
+  }
+
+  function updateStrength(pw) {
+    const bits = estimateEntropy(pw);
+    const pct  = Math.min(100, (bits / 100) * 100);
+    const color = bits < 40 ? 'var(--danger)'
+                : bits < 60 ? '#f5a623'
+                : bits < 80 ? 'var(--ok)'
+                : 'var(--accent)';
+    pwBar.style.width = pct + '%';
+    pwBar.style.background = color;
+    pwBar.parentElement.setAttribute('aria-valuenow', Math.round(bits));
+    pwBar.parentElement.title = `Entropy: ${bits.toFixed(1)} bits`;
+  }
+
+  pwLen.addEventListener('input', () => { pwLenV.textContent = pwLen.value; });
+
+  $('#pw-gen').addEventListener('click', () => {
+    const pw = generatePassword(parseInt(pwLen.value, 10), {
+      lower:   $('#pw-lower').checked,
+      upper:   $('#pw-upper').checked,
+      digits:  $('#pw-digits').checked,
+      symbols: $('#pw-symbols').checked
+    });
+    if (!pw) { toast('اختر نوعاً واحداً على الأقل'); return; }
+    pwOut.value = pw;
+    updateStrength(pw);
+  });
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (_) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) { return false; }
+    }
+  }
+
+  $('#pw-copy').addEventListener('click', async () => {
+    if (!pwOut.value) return;
+    toast(await copyText(pwOut.value) ? 'تم النسخ' : 'فشل النسخ');
+  });
+
+  const netGrid = $('#net-grid');
+  function renderNet(extra = {}) {
+    const items = [
+      ['الحالة',       navigator.onLine ? 'متصل ✓' : 'غير متصل ✕'],
+      ['المتصفح',      navigator.userAgent.split(' ').slice(-2).join(' ') || '—'],
+      ['اللغة',        navigator.language || '—'],
+      ['المنصة',       navigator.platform || '—'],
+      ['النواة',       navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' cores' : '—'],
+      ['الذاكرة',      navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '—'],
+      ['نوع الاتصال',  navigator.connection?.effectiveType || '—'],
+      ['زمن الاستجابة', extra.latency != null ? extra.latency + ' ms' : '—']
     ];
-    loaded = true;
-    window.__filterLangs();
+    netGrid.replaceChildren(...items.map(([l, v]) => {
+      const div = document.createElement('div');
+      div.className = 'net-item';
+      const label = document.createElement('div');
+      label.className = 'label'; label.textContent = l;
+      const val = document.createElement('div');
+      val.className = 'value'; val.textContent = v;
+      div.append(label, val);
+      return div;
+    }));
+  }
+  renderNet();
+  window.addEventListener('online',  () => { toast('عاد الاتصال');  renderNet(); });
+  window.addEventListener('offline', () => { toast('انقطع الاتصال'); renderNet(); });
+
+  $('#net-test').addEventListener('click', async () => {
+    renderNet({ latency: null });
+    const ctrl = new AbortController();
+    const tmo  = setTimeout(() => ctrl.abort(), 5000);
+    const t0   = performance.now();
+    try {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      url.searchParams.set('_', Date.now().toString());
+      await fetch(url.toString(), { cache: 'no-store', method: 'HEAD', signal: ctrl.signal });
+      renderNet({ latency: Math.round(performance.now() - t0) });
+    } catch (_) {
+      renderNet({ latency: 'فشل' });
+    } finally {
+      clearTimeout(tmo);
+    }
   });
 
-runRubikCipher();
-buildMatrixGrid();
+  const langs = [
+    ['Python',  'pkg install python'],
+    ['Node.js', 'pkg install nodejs'],
+    ['Bash',    'pkg install bash'],
+    ['C/C++',   'pkg install clang'],
+    ['Rust',    'pkg install rust'],
+    ['Go',      'pkg install golang'],
+    ['PHP',     'pkg install php'],
+    ['Ruby',    'pkg install ruby']
+  ];
+  const langGrid = $('#lang-grid');
+  langGrid.replaceChildren(...langs.map(([name, cmd]) => {
+    const chip = document.createElement('div');
+    chip.className = 'lang-chip';
+    chip.dataset.cmd = cmd;
+    chip.setAttribute('role', 'button');
+    chip.setAttribute('tabindex', '0');
+    chip.textContent = name;
+    const small = document.createElement('small');
+    small.textContent = cmd;
+    chip.appendChild(small);
+    return chip;
+  }));
+
+  async function handleChip(e) {
+    const chip = e.target.closest('.lang-chip');
+    if (!chip) return;
+    toast(await copyText(chip.dataset.cmd) ? 'تم نسخ الأمر' : chip.dataset.cmd);
+  }
+  langGrid.addEventListener('click', handleChip);
+  langGrid.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const chip = e.target.closest('.lang-chip');
+      if (chip) { e.preventDefault(); handleChip({ target: chip }); }
+    }
+  });
+
+  const symbols = ['★','☆','✦','✧','❖','✺','✹','✷','✶','✵','✴','✳','✲','✱','✰','♥','♦','♣','♠','♤','♡','♢','♧','⚡','☀','☁','☂','☃','❄','☄','→','←','↑','↓','↔','↕','⇒','⇐','⇑','⇓','⟶','⟵','✓','✗','✘','①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','ⓐ','ⓑ','ⓒ','ⓓ','ⓔ','█','▓','▒','░','▀','▄','▌','▐','●','○','◉','◎','◈','◊','◌'];
+  const symGrid = $('#sym-grid');
+  symGrid.replaceChildren(...symbols.map(sym => {
+    const cell = document.createElement('div');
+    cell.className = 'sym-cell';
+    cell.dataset.sym = sym;
+    cell.textContent = sym;
+    cell.setAttribute('role', 'button');
+    cell.setAttribute('tabindex', '0');
+    return cell;
+  }));
+  symGrid.addEventListener('click', async e => {
+    const cell = e.target.closest('.sym-cell');
+    if (!cell) return;
+    toast(await copyText(cell.dataset.sym) ? 'نسخ: ' + cell.dataset.sym : cell.dataset.sym);
+  });
+
+  const COLORS = ['#ff6b6b', '#3ddc97', '#4fd1c5', '#f5a623', '#7c5cff', '#e6edf6'];
+  const rubikView = $('#rubik-view');
+  let rubikState = [];
+  function renderRubik() {
+    rubikView.replaceChildren(...rubikState.map((color, i) => {
+      const div = document.createElement('div');
+      div.className = 'face';
+      div.dataset.i = i;
+      div.style.background = color;
+      div.setAttribute('role', 'button');
+      div.setAttribute('tabindex', '0');
+      div.setAttribute('aria-label', 'مربع ' + (i + 1));
+      return div;
+    }));
+  }
+  function resetRubik() {
+    rubikState = Array.from({ length: 9 }, () => COLORS[Math.floor(Math.random() * COLORS.length)]);
+    renderRubik();
+  }
+  rubikView.addEventListener('click', e => {
+    const face = e.target.closest('.face');
+    if (!face) return;
+    const i = +face.dataset.i;
+    rubikState[i] = COLORS[(COLORS.indexOf(rubikState[i]) + 1) % COLORS.length];
+    renderRubik();
+  });
+  $('#rubik-reset').addEventListener('click', resetRubik);
+  resetRubik();
+
+  const mxInputs = $('#mx-inputs');
+  const mxOut    = $('#mx-out');
+  mxInputs.replaceChildren(...[0, 1, 2].map(() => {
+    const row = document.createElement('div');
+    row.className = 'mx-row';
+    for (let c = 0; c < 3; c++) {
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.className = 'mx-cell';
+      input.value = '0';
+      input.inputMode = 'decimal';
+      row.appendChild(input);
+    }
+    return row;
+  }));
+
+  function readMatrix() {
+    const cells = $$('.mx-cell', mxInputs), m = [[], [], []];
+    for (let i = 0; i < 9; i++) m[Math.floor(i / 3)][i % 3] = parseFloat(cells[i].value) || 0;
+    return m;
+  }
+  function printMatrix(m) {
+    return m.map(row => row.map(v => String(v).padStart(8)).join(' ')).join('\n');
+  }
+  $('#mx-transpose').addEventListener('click', () => {
+    const m = readMatrix(), t = [0, 1, 2].map(j => [0, 1, 2].map(i => m[i][j]));
+    mxOut.textContent = 'Transpose:\n' + printMatrix(t);
+  });
+  $('#mx-det').addEventListener('click', () => {
+    const m = readMatrix();
+    const det = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+              - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+              + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    mxOut.textContent = 'Determinant: ' + det;
+  });
+})();
 </script>
-
-<!-- المرآة الأرضية في الزاوية السفلية اليسرى -->
-<div id="floor-mirror" style="position:fixed;bottom:14px;left:14px;z-index:9995;background:rgba(15,23,42,0.92);border:1px solid #38bdf8;border-radius:12px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;backdrop-filter:blur(6px);">
-  <video id="floorMirrorVideo" autoplay playsinline muted style="width:76px;height:54px;border-radius:8px;object-fit:cover;transform:scaleX(-1);background:#020617;display:none;"></video>
-  <div id="floorMirrorPlaceholder" style="font-size:12px;color:#cbd5e1;">🪞 المرآة الأرضية</div>
-  <button type="button" id="floorMirrorBtn" onclick="window.__toggleFloorMirror()" style="padding:5px 9px;font-size:11.5px;border-radius:7px;background:#0284c7;color:#fff;border:none;">تشغيل</button>
-</div>
-
 </body>
 </html>
