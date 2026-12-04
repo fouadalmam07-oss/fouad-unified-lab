@@ -149,6 +149,145 @@ footer a{color:var(--accent)}
   .mx-row input{width:56px;padding:6px}
 }
 </style>
+<style>
+/* === Upgraded Symbol Studio & N×N Matrix Builder === */
+.lab-studio-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 12px;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lab-tab-btn {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lab-tab-btn.active {
+  background: #0d9488;
+  color: #ffffff;
+  border-color: #14b8a6;
+  font-weight: 600;
+}
+.lab-builder-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.lab-builder-input {
+  flex: 1;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 15px;
+}
+.lab-action-btn {
+  background: #0d9488;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lab-action-btn.secondary {
+  background: #334155;
+}
+.lab-symbols-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.lab-sym-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  height: 40px;
+  font-size: 17px;
+  cursor: pointer;
+}
+.lab-sym-btn:active {
+  transform: scale(0.95);
+  background: #0d9488;
+}
+.lab-toast {
+  font-size: 12px;
+  color: #5eead4;
+  min-height: 18px;
+  margin-top: 6px;
+}
+.lab-matrix-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.lab-matrix-controls input[type="number"] {
+  width: 72px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 15px;
+  text-align: center;
+}
+.lab-matrix-grid {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  direction: ltr;
+}
+.lab-cell-input {
+  width: 100%;
+  min-width: 0;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 15px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.lab-cell-input:focus {
+  outline: none;
+  border-color: #14b8a6;
+}
+.lab-matrix-output {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px;
+  font-family: monospace;
+  white-space: pre-wrap;
+  direction: ltr;
+  text-align: left;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+</style>
 </head>
 <body>
 <!-- Corner Controls -->
@@ -790,6 +929,206 @@ footer a{color:var(--accent)}
   });
 
   applyLanguage(currentLang);
+})();
+</script>
+<script>
+// === Upgraded Symbol Studio & N×N Matrix Builder ===
+(function() {
+  const SYMBOL_CATEGORIES = {
+    "رياضيات ومنطق": ["∑","∏","∫","√","∛","∞","≈","≠","≤","≥","±","∓","×","÷","∂","∇","∈","∉","⊂","∪","∩","∀","∃","∴","∵","⊕","⊗","⊥","∠","△"],
+    "أسهم واتجاهات": ["←","↑","→","↓","↔","↕","↖","↗","↘","↙","⇐","⇑","⇒","⇓","⇔","⇕","➔","➜","➝","➞","➤","➥","↩","↪","↻","↺"],
+    "أرقام وشارات": ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","⓪","⑴","⑵","⑶","⑷","⑸","★","☆","✦","✧","❖","◆","◇","●","○","■","□","✓","✔","✕"],
+    "فواصل وزخارف": ["•","·","▪","▫","‣","⁃","—","–","―","¦","‖","§","¶","※","†","‡","«","»","‹","›","【","】","〔","〕","『","』","⟨","⟩"]
+  };
+
+  let activeCat = Object.keys(SYMBOL_CATEGORIES)[0];
+
+  function copyText(text, toastEl) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+    if (toastEl) {
+      toastEl.textContent = "تم النسخ: " + text.slice(0, 40) + (text.length > 40 ? "..." : "");
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+
+  function renderSymbolStudio(container) {
+    container.innerHTML = `
+      <div class="lab-studio-box">
+        <div class="lab-tabs" id="labSymTabs"></div>
+        <div class="lab-builder-bar">
+          <input type="text" id="labSymBuilder" class="lab-builder-input" placeholder="اجمع الرموز أو اكتب نصاً هنا..." />
+          <button type="button" id="labSymCopyBuilder" class="lab-action-btn">نسخ السطر</button>
+          <button type="button" id="labSymClear" class="lab-action-btn secondary">مسح</button>
+        </div>
+        <div class="lab-symbols-grid" id="labSymGrid"></div>
+        <div class="lab-toast" id="labSymToast">انقر على رمز لإضافته ونسخه مباشرة</div>
+      </div>
+    `;
+
+    const tabsEl = container.querySelector("#labSymTabs");
+    const gridEl = container.querySelector("#labSymGrid");
+    const builderEl = container.querySelector("#labSymBuilder");
+    const toastEl = container.querySelector("#labSymToast");
+
+    Object.keys(SYMBOL_CATEGORIES).forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lab-tab-btn" + (cat === activeCat ? " active" : "");
+      btn.textContent = cat;
+      btn.onclick = () => {
+        activeCat = cat;
+        renderSymbolStudio(container);
+      };
+      tabsEl.appendChild(btn);
+    });
+
+    (SYMBOL_CATEGORIES[activeCat] || []).forEach(sym => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lab-sym-btn";
+      b.textContent = sym;
+      b.title = "نسخ " + sym;
+      b.onclick = () => {
+        builderEl.value += sym;
+        copyText(sym, toastEl);
+      };
+      gridEl.appendChild(b);
+    });
+
+    container.querySelector("#labSymCopyBuilder").onclick = () => {
+      copyText(builderEl.value, toastEl);
+    };
+    container.querySelector("#labSymClear").onclick = () => {
+      builderEl.value = "";
+      toastEl.textContent = "تم مسح شريط التركيب";
+    };
+  }
+
+  function determinant(mat) {
+    const n = mat.length;
+    if (n === 1) return mat[0][0];
+    if (n === 2) return mat[0][0] * mat[1][1] - mat[0][1] * mat[1][0];
+    let det = 0;
+    for (let col = 0; col < n; col++) {
+      const sub = mat.slice(1).map(row => row.filter((_, cIdx) => cIdx !== col));
+      const sign = (col % 2 === 0 ? 1 : -1);
+      det += sign * mat[0][col] * determinant(sub);
+    }
+    return det;
+  }
+
+  function renderMatrixBuilder(container) {
+    let n = 3;
+    container.innerHTML = `
+      <div class="lab-studio-box">
+        <div class="lab-matrix-controls">
+          <label for="labMatrixN">حجم المصفوفة (N×N):</label>
+          <input type="number" id="labMatrixN" inputmode="numeric" min="1" max="8" value="3" />
+          <button type="button" id="labMatrixBuild" class="lab-action-btn">توليد الشبكة</button>
+          <button type="button" id="labMatrixZero" class="lab-action-btn secondary">تصفير</button>
+        </div>
+        <div id="labMatrixGrid" class="lab-matrix-grid"></div>
+        <div class="lab-matrix-controls">
+          <button type="button" id="labMatrixTranspose" class="lab-action-btn">نقل (Transpose)</button>
+          <button type="button" id="labMatrixDet" class="lab-action-btn">المحدد (Det)</button>
+        </div>
+        <div id="labMatrixOut" class="lab-matrix-output">أدخل الأرقام ثم اختر عملية (Transpose أو Det).</div>
+      </div>
+    `;
+
+    const nInput = container.querySelector("#labMatrixN");
+    const gridEl = container.querySelector("#labMatrixGrid");
+    const outEl = container.querySelector("#labMatrixOut");
+
+    function buildGrid(size) {
+      n = Math.max(1, Math.min(8, parseInt(size, 10) || 3));
+      nInput.value = n;
+      gridEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+      gridEl.innerHTML = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.inputMode = "decimal";
+          inp.className = "lab-cell-input";
+          inp.value = "0";
+          inp.dataset.r = r;
+          inp.dataset.c = c;
+          gridEl.appendChild(inp);
+        }
+      }
+    }
+
+    function readMatrix() {
+      const mat = Array.from({ length: n }, () => Array(n).fill(0));
+      gridEl.querySelectorAll("input.lab-cell-input").forEach(inp => {
+        const r = parseInt(inp.dataset.r, 10);
+        const c = parseInt(inp.dataset.c, 10);
+        const val = parseFloat(inp.value);
+        mat[r][c] = Number.isFinite(val) ? val : 0;
+      });
+      return mat;
+    }
+
+    container.querySelector("#labMatrixBuild").onclick = () => buildGrid(nInput.value);
+    nInput.onchange = () => buildGrid(nInput.value);
+
+    container.querySelector("#labMatrixZero").onclick = () => {
+      gridEl.querySelectorAll("input.lab-cell-input").forEach(inp => inp.value = "0");
+      outEl.textContent = "تم تصفير جميع الخلايا.";
+    };
+
+    container.querySelector("#labMatrixTranspose").onclick = () => {
+      const mat = readMatrix();
+      const tr = Array.from({ length: n }, (_, r) =>
+        Array.from({ length: n }, (_, c) => mat[c][r])
+      );
+      outEl.textContent = `Transpose (${n}×${n}):
+` + tr.map(row => "[ " + row.join(" , ") + " ]").join("
+");
+    };
+
+    container.querySelector("#labMatrixDet").onclick = () => {
+      const mat = readMatrix();
+      const d = determinant(mat);
+      outEl.textContent = `Determinant (${n}×${n}) = ${d}`;
+    };
+
+    buildGrid(3);
+  }
+
+  function autoUpgrade() {
+    document.querySelectorAll("*").forEach(el => {
+      const txt = (el.textContent || "").trim();
+      if (txt.includes("استوديو الرموز") && el.children.length <= 2 && el.offsetHeight > 120 && !el.dataset.upgraded) {
+        el.dataset.upgraded = "1";
+        renderSymbolStudio(el);
+      }
+      if ((txt.includes("منشئ مصفوفة") || txt.includes("المصفوفات")) && el.children.length <= 3 && el.offsetHeight > 100 && !el.dataset.upgraded) {
+        el.dataset.upgraded = "1";
+        renderMatrixBuilder(el);
+      }
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(autoUpgrade, 250);
+    const obs = new MutationObserver(() => autoUpgrade());
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,537 @@
+nano business_hub.py
+
+# 3) حدّث .gitignore (آمن، لا يكرر الأسطر)
+grep -qxF 'business_data*.json'     .gitignore 2>/dev/null || echo 'business_data*.json'     >> .gitignore
+grep -qxF 'business_data*.lock'     .gitignore 2>/dev/null || echo 'business_data*.lock'     >> .gitignore
+grep -qxF 'business_data.backup.json' .gitignore 2>/dev/null || echo 'business_data.backup.json' >> .gitignore
+grep -qxF 'business_data.corrupt-*.json' .gitignore 2>/dev/null || echo 'business_data.corrupt-*.json' >> .gitignore
+grep -qxF 'business_report_*.txt'   .gitignore 2>/dev/null || echo 'business_report_*.txt'   >> .gitignore
+
+# 4) رفع سريع
+git add index.html business_hub.py .gitignore
+git commit -m "v3: unified lab + business hub — mirror, contextual sections, 4 projects, atomic storage"
+git push origin mainpython business_hub.py task-add "Test" --client "Me" --due 2026-12-31
+python business_hub.py income-add 100 --source "Pocket"
+python business_hub.py summary
+python business_hub.py report
+python business_hub.py task-list
+
+rm -f index.html business_hub.py
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>اللغات البرمجية واستوديو الرموز والمصفوفات</title>
+<style>
+:root {
+  --bg: #0b1120;
+  --card: #162032;
+  --card-2: #0f172a;
+  --border: #2b3c58;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 0 40px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.container {
+  max-width: 960px;
+  width: 92%;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+.cat-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.cat-btn.active,
+.cat-btn:hover {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #fff;
+}
+input[type="text"], input[type="number"] {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+}
+button {
+  background: #1e293b;
+  color: var(--text);
+  border: 1px solid #334155;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { border-color: var(--accent); }
+.solve-btn {
+  background: #16a34a;
+  color: #fff;
+  border-color: #4ade80;
+}
+.quick-dims {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+.cipher-out {
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--card-2);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-family: monospace;
+  word-break: break-all;
+  direction: ltr;
+  text-align: left;
+}
+.matrix-grid {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  direction: ltr;
+  justify-content: start;
+}
+.matrix-cell {
+  width: 64px;
+  text-align: center;
+  font-family: monospace;
+}
+.steps-box {
+  margin-top: 12px;
+  background: var(--card-2);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body id="top">
+
+<!-- 1. القائمة الجانبية وزر الرئيسية -->
+<div id="quick-drawer-wrap">
+  <button id="quickMenuBtn" type="button" onclick="window.__openQuickMenu(true)" style="position:fixed;top:14px;right:14px;z-index:9999;padding:8px 13px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:18px;cursor:pointer;">☰</button>
+  <div id="quickMenuBackdrop" onclick="window.__openQuickMenu(false)" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9990;"></div>
+  <aside id="quickMenuDrawer" style="display:none;position:fixed;top:0;right:0;height:100vh;width:275px;max-width:82vw;background:#0f172a;border-left:1px solid #334155;z-index:10000;padding:20px 16px;box-sizing:border-box;color:#f8fafc;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
+      <strong style="color:#38bdf8;font-size:16px;">الوصول السريع</strong>
+      <button type="button" onclick="window.__openQuickMenu(false)" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:10px;">
+      <a href="#top" onclick="window.__openQuickMenu(false); window.scrollTo({top:0,behavior:'smooth'});" style="padding:10px 12px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-size:14px;font-weight:bold;">🏠 الرئيسية (Home)</a>
+      <a href="#unified-projects" onclick="window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">🗂️ المشاريع الأربعة</a>
+      <a href="#rubik" onclick="window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">🔐 استوديو الرموز والتشفير</a>
+      <a href="#matrix-builder" onclick="window.__openQuickMenu(false)" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;text-decoration:none;font-size:14px;">📐 منشئ المصفوفات</a>
+      <button type="button" onclick="window.__openQuickMenu(false); window.__toggleLangsPanel(true);" style="padding:10px 12px;border-radius:8px;background:#1e293b;color:#38bdf8;border:none;text-align:right;font-size:14px;font-weight:bold;cursor:pointer;">💻 اللغات البرمجية والمكتبات</button>
+    </nav>
+  </aside>
+</div>
+
+<div class="container">
+
+  <!-- البطاقات الثلاث في وسط الشاشة: كلمة المرور - الشبكة - اللغات البرمجية -->
+  <section class="panel" id="center-three-hub">
+    <h2 style="margin:0 0 14px;color:#38bdf8;text-align:center;">⚡ الأدوات الرئيسية</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+      <a href="projects/password-generator-Verification/password.html" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
+        <strong style="color:#38bdf8;font-size:16px;">🔑 كلمة المرور</strong>
+        <span style="font-size:13px;color:#cbd5e1;">توليد كلمات المرور والتحقق من قوتها</span>
+      </a>
+      <a href="projects/password-generator-Verification/subnet.html" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
+        <strong style="color:#38bdf8;font-size:16px;">🌐 الشبكة</strong>
+        <span style="font-size:13px;color:#cbd5e1;">حساب الشبكات الفرعية وعناوين IP</span>
+      </a>
+      <a href="#termux-langs" onclick="window.__toggleLangsPanel(true)" style="text-decoration:none;background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:16px;color:#f8fafc;display:flex;flex-direction:column;gap:6px;">
+        <strong style="color:#38bdf8;font-size:16px;">💻 اللغات البرمجية</strong>
+        <span style="font-size:13px;color:#cbd5e1;">المترجمات والمكتبات ومحرر الأكواد</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. قسم اللغات والمترجمات والمكتبات -->
+  <section id="termux-langs" class="panel" style="display:block;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h2 style="margin:0;color:#38bdf8;font-size:20px;">اللغات البرمجية والمترجمات والمكتبات</h2>
+      <button type="button" onclick="window.__toggleLangsPanel(false)" style="padding:6px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;cursor:pointer;font-size:12.5px;">إغلاق</button>
+    </div>
+
+    <div style="position:relative;max-width:620px;margin:0 auto 14px;">
+      <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;">🔍</span>
+      <input type="text" id="homeLangSearch" oninput="window.__filterLangs()" placeholder="ابحث (C++, ++C, Python, Termux, SQL, C#, Java, Oracle, AI, Android, iOS, Mac, Linux, HTML, JS)..." style="width:100%;padding:12px 44px 12px 14px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px;box-sizing:border-box;outline:none;">
+    </div>
+
+    <div id="langCatBar" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px;">
+      <button type="button" class="cat-btn active" data-cat="all" onclick="window.__setLangCat('all', this)">الكل</button>
+      <button type="button" class="cat-btn" data-cat="cpp" onclick="window.__setLangCat('cpp', this)">C++</button>
+      <button type="button" class="cat-btn" data-cat="python" onclick="window.__setLangCat('python', this)">Python</button>
+      <button type="button" class="cat-btn" data-cat="termux" onclick="window.__setLangCat('termux', this)">Termux</button>
+      <button type="button" class="cat-btn" data-cat="sql" onclick="window.__setLangCat('sql', this)">SQL</button>
+      <button type="button" class="cat-btn" data-cat="csharp" onclick="window.__setLangCat('csharp', this)">C#</button>
+      <button type="button" class="cat-btn" data-cat="java" onclick="window.__setLangCat('java', this)">Java</button>
+      <button type="button" class="cat-btn" data-cat="oracle" onclick="window.__setLangCat('oracle', this)">Oracle</button>
+      <button type="button" class="cat-btn" data-cat="ai" onclick="window.__setLangCat('ai', this)">AI</button>
+      <button type="button" class="cat-btn" data-cat="mobile" onclick="window.__setLangCat('mobile', this)">Mobile (Android / iOS / Mac)</button>
+      <button type="button" class="cat-btn" data-cat="desktop" onclick="window.__setLangCat('desktop', this)">Computer (Microsoft / Linux / Unix)</button>
+      <button type="button" class="cat-btn" data-cat="web" onclick="window.__setLangCat('web', this)">تصاميم ويب (HTML / JS / ASP)</button>
+    </div>
+
+    <div id="fullLangPage" style="display:none;max-width:960px;width:100%;margin:0 auto 24px;padding:22px;background:#0b1120;border:1px solid #38bdf8;border-radius:14px;box-sizing:border-box;color:#f8fafc;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #1e293b;">
+        <div>
+          <h3 id="flpTitle" style="margin:0;color:#38bdf8;font-size:22px;direction:ltr;text-align:left;"></h3>
+          <div id="flpVersion" style="color:#94a3b8;font-size:13px;margin-top:4px;direction:ltr;text-align:left;"></div>
+        </div>
+        <button type="button" onclick="window.__closeFullLangPage()" style="padding:8px 14px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;cursor:pointer;font-size:13px;font-weight:bold;">← العودة إلى اللغات</button>
+      </div>
+
+      <p id="flpDesc" style="margin:0 0 14px;color:#e2e8f0;font-size:14px;line-height:1.6;"></p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
+        <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:12px;">
+          <div style="color:#7dd3fc;font-size:12.5px;margin-bottom:6px;font-weight:bold;">المترجم / المفسر / التشغيل</div>
+          <div id="flpCompiler" dir="ltr" style="color:#f8fafc;font-family:monospace;font-size:13px;margin-bottom:10px;word-break:break-word;"></div>
+          <button type="button" id="flpCopyCompiler" style="padding:7px 12px;border:none;border-radius:7px;background:#0284c7;color:#fff;cursor:pointer;font-size:12.5px;">نسخ أمر التشغيل</button>
+        </div>
+
+        <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:12px;">
+          <div style="color:#7dd3fc;font-size:12.5px;margin-bottom:6px;font-weight:bold;">المكتبات والحزم</div>
+          <div id="flpLibraries" style="color:#cbd5e1;font-size:13px;line-height:1.5;margin-bottom:10px;"></div>
+          <button type="button" id="flpCopyInstall" style="padding:7px 12px;border:none;border-radius:7px;background:#1d4ed8;color:#fff;cursor:pointer;font-size:12.5px;">نسخ أمر التثبيت</button>
+        </div>
+      </div>
+
+      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:12px;padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="color:#4ade80;font-size:15px;">✍️ صفحة كتابة الكود الخاصة باللغة</strong>
+          <div style="display:flex;gap:8px;">
+            <button type="button" onclick="window.__copyFlpCode(this)" style="padding:7px 13px;border:none;border-radius:7px;background:#16a34a;color:#fff;cursor:pointer;font-size:12.5px;font-weight:bold;">نسخ الكود</button>
+            <button type="button" onclick="window.__resetFlpCode()" style="padding:7px 12px;border:1px solid #334155;border-radius:7px;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:12.5px;">استعادة المثال</button>
+          </div>
+        </div>
+        <textarea id="flpCodeArea" rows="12" dir="ltr" style="width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#020617;color:#f1f5f9;font-family:monospace;font-size:13.5px;line-height:1.55;box-sizing:border-box;resize:vertical;"></textarea>
+      </div>
+    </div>
+
+    <div id="langCatalogView">
+      <p style="text-align:center;color:#94a3b8;font-size:13.5px;margin:0 0 16px;">العدد المعروض: <strong id="homeLangCount">0</strong></p>
+      <div id="homeLangGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;"></div>
+    </div>
+  </section>
+
+  
+  <section class="panel" id="unified-projects">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <h2 style="margin:0;color:#38bdf8;">🗂️ المشاريع الأربعة الموحدة (fouad-unified-lab)</h2>
+      <a href="UNIFIED_MAP.md" style="padding:7px 12px;border-radius:8px;background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;text-decoration:none;font-size:13px;font-weight:bold;">🗺️ فتح UNIFIED_MAP.md</a>
+    </div>
+    <p style="margin:0 0 14px;color:#cbd5e1;font-size:13.5px;line-height:1.6;">جميع المشاريع مجمعة داخل <code>projects/</code> ومربوطة بفرع <code>main</code>:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;">
+      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">Fouad-Triplet-Conjecture</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">أبحاث وصيغ نظرية الأعداد والحدسيات الرياضية.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/Fouad-Triplet-Conjecture" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/Fouad-Triplet-Conjecture', this)">نسخ Clone</button></div></div>
+      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">password-generator-Verification</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">توليد كلمات المرور والتحقق من قوتها وصلاحيتها.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/password-generator-Verification" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/password-generator-Verification', this)">نسخ Clone</button></div></div>
+      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">PPPP</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">مختبر وتجارب برمجية وخوارزمية ضمن المنظومة.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/PPPP" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/PPPP', this)">نسخ Clone</button></div></div>
+      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;"><div><div style="font-weight:bold;color:#38bdf8;font-size:15px;direction:ltr;text-align:left;">interactive-code-lab</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">منصة تشغيل وتجربة الأكواد التفاعلية (C++ وPython).</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://github.com/fouadalmam07-oss/interactive-code-lab" target="_blank" style="padding:7px 10px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-size:12.5px;font-weight:bold;">فتح المستودع</a><button type="button" onclick="window.__copyCmd('gh repo clone fouadalmam07-oss/interactive-code-lab', this)">نسخ Clone</button></div></div>
+    </div>
+  </section>
+
+  <!-- 3. استوديو الرموز والتشفير -->
+  <section class="panel" id="rubik">
+    <h2 style="margin-top:0;color:#38bdf8;">🔐 استوديو الرموز والتشفير</h2>
+    <label for="rubikInput" style="display:block;margin:10px 0 6px;font-weight:bold;">النص أو الرمز المراد تشفيره:</label>
+    <input type="text" id="rubikInput" value="FOUAD2026" oninput="runRubikCipher()" style="width:100%;max-width:420px;" />
+
+    <div class="quick-dims">
+      <button type="button" onclick="setCubeDim('3×3')">3×3</button>
+      <button type="button" onclick="setCubeDim('4×4')">4×4</button>
+      <button type="button" onclick="setCubeDim('5×5')">5×5</button>
+      <button type="button" onclick="setCubeDim('6×6')">6×6</button>
+    </div>
+
+    <div class="cipher-out" id="cipherOutput">CIPHER: -</div>
+  </section>
+
+  <!-- 4. منشئ مصفوفة R×C -->
+  <section class="panel" id="matrix-builder">
+    <h2 style="margin-top:0;color:#38bdf8;">📐 منشئ مصفوفة R×C والحل الخطوة بخطوة</h2>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <label style="margin:0;">الصفوف (R): <input type="number" id="matRows" min="1" max="6" value="3" style="width:70px;" onchange="buildMatrixGrid()" /></label>
+      <label style="margin:0;">الأعمدة (C): <input type="number" id="matCols" min="1" max="6" value="3" style="width:70px;" onchange="buildMatrixGrid()" /></label>
+      <button type="button" onclick="fillSampleMatrix()">تعبئة قيم تجريبية</button>
+      <button type="button" class="solve-btn" onclick="solveMatrixSteps()">عرض خطوات الحل</button>
+    </div>
+    <div id="matrixInputs" class="matrix-grid"></div>
+    <div id="matrixSteps" class="steps-box">اضغط "عرض خطوات الحل" لعرض تحليل المصفوفة والمجاميع خطوة بخطوة.</div>
+  </section>
+</div>
+
+<script>
+let homeLanguages = [];
+let loaded = false;
+let activeCat = 'all';
+let currentLangItem = null;
+let cubeDimLabel = '3×3';
+
+function copyWithFeedback(text, btn, okLabel) {
+  if (navigator.clipboard && text) navigator.clipboard.writeText(text);
+  if (!btn) return;
+  const prev = btn.textContent;
+  btn.textContent = okLabel || 'تم النسخ ✓';
+  setTimeout(() => { btn.textContent = prev; }, 1400);
+}
+
+function normQuery(str) {
+  return (str || '').toLowerCase().replace(/\+\+/g, 'cpp').replace(/c\+\+/g, 'cpp').trim();
+}
+
+window.__openQuickMenu = function(open) {
+  const drawer = document.getElementById('quickMenuDrawer');
+  const backdrop = document.getElementById('quickMenuBackdrop');
+  if (drawer) drawer.style.display = open ? 'block' : 'none';
+  if (backdrop) backdrop.style.display = open ? 'block' : 'none';
+};
+
+window.__toggleLangsPanel = function(show) {
+  const panel = document.getElementById('termux-langs');
+  if (!panel) return;
+  panel.style.display = show ? 'block' : 'none';
+  if (show && !loaded) window.__filterLangs();
+};
+
+window.__setLangCat = function(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('#langCatBar .cat-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.__closeFullLangPage();
+};
+
+window.__copyCmd = function(cmd, btn) {
+  copyWithFeedback(cmd, btn, 'تم النسخ ✓');
+};
+
+window.__openFullLangPage = function(index) {
+  const item = homeLanguages[index];
+  if (!item) return;
+  currentLangItem = item;
+
+  const catalog = document.getElementById('langCatalogView');
+  const catBar = document.getElementById('langCatBar');
+  const searchWrap = document.getElementById('homeLangSearch') ? document.getElementById('homeLangSearch').parentElement : null;
+  const page = document.getElementById('fullLangPage');
+  if (!page) return;
+
+  if (catalog) catalog.style.display = 'none';
+  if (catBar) catBar.style.display = 'none';
+  if (searchWrap) searchWrap.style.display = 'none';
+  page.style.display = 'block';
+
+  document.getElementById('flpTitle').textContent = item.name || '';
+  document.getElementById('flpVersion').textContent = item.version ? ('الإصدار / البيئة: ' + item.version) : '';
+  document.getElementById('flpDesc').textContent = item.description || '';
+  document.getElementById('flpCompiler').textContent = item.compiler || item.install_cmd || '';
+  document.getElementById('flpLibraries').textContent = item.libraries || '';
+  document.getElementById('flpCodeArea').value = item.sample_code || '';
+
+  const cBtn = document.getElementById('flpCopyCompiler');
+  const iBtn = document.getElementById('flpCopyInstall');
+  if (cBtn) cBtn.onclick = function() { copyWithFeedback(item.compiler || item.install_cmd || '', cBtn, 'تم نسخ الأمر ✓'); };
+  if (iBtn) iBtn.onclick = function() { copyWithFeedback(item.install_cmd || ('pkg install ' + (item.name || '')), iBtn, 'تم نسخ التثبيت ✓'); };
+
+  const sec = document.getElementById('termux-langs');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+window.__closeFullLangPage = function() {
+  const page = document.getElementById('fullLangPage');
+  const catalog = document.getElementById('langCatalogView');
+  const catBar = document.getElementById('langCatBar');
+  const searchWrap = document.getElementById('homeLangSearch') ? document.getElementById('homeLangSearch').parentElement : null;
+  if (page) page.style.display = 'none';
+  if (catalog) catalog.style.display = 'block';
+  if (catBar) catBar.style.display = 'flex';
+  if (searchWrap) searchWrap.style.display = 'block';
+  window.__filterLangs();
+};
+
+window.__copyFlpCode = function(btn) {
+  const area = document.getElementById('flpCodeArea');
+  copyWithFeedback(area ? area.value : '', btn, 'تم نسخ الكود ✓');
+};
+
+window.__resetFlpCode = function() {
+  const area = document.getElementById('flpCodeArea');
+  if (area && currentLangItem) area.value = currentLangItem.sample_code || '';
+};
+
+function renderList(list) {
+  const countEl = document.getElementById('homeLangCount');
+  const grid = document.getElementById('homeLangGrid');
+  if (countEl) countEl.textContent = list.length;
+  if (!grid) return;
+
+  grid.innerHTML = list.map(lang => {
+    const realIdx = homeLanguages.indexOf(lang);
+    const cmd = lang.install_cmd || ('pkg install ' + (lang.name || ''));
+    const safeCmd = cmd.replace(/'/g, "\\'");
+
+    return `
+      <div style="background:#0f172a;border:1px solid #2b3c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-weight:bold;color:#38bdf8;font-size:15.5px;direction:ltr;text-align:left;">${lang.name || ''}</div>
+          <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px;direction:ltr;text-align:left;">${lang.version ? 'v' + lang.version : ''}</div>
+          <div style="font-size:13px;color:#cbd5e1;margin-bottom:6px;line-height:1.5;">${lang.description || ''}</div>
+          <div style="font-size:12px;color:#7dd3fc;line-height:1.45;"><strong>المكتبات:</strong> ${lang.libraries || ''}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <button type="button" onclick="window.__openFullLangPage(${realIdx})" style="padding:8px 10px;border:none;border-radius:7px;background:#16a34a;color:#fff;cursor:pointer;font-size:13px;font-weight:bold;">📄 فتح صفحة اللغة والمحرر</button>
+          <button type="button" onclick="window.__copyCmd('${safeCmd}', this)" style="padding:7px 10px;border:none;border-radius:7px;background:#0284c7;color:#fff;cursor:pointer;font-size:12.5px;">نسخ: ${cmd}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.__filterLangs = function() {
+  const inp = document.getElementById('homeLangSearch');
+  const q = normQuery(inp ? inp.value : '');
+  const filtered = homeLanguages.filter(l => {
+    const catOk = (activeCat === 'all') || (l.category === activeCat);
+    const hay = normQuery(`${l.name || ''} ${l.libraries || ''} ${l.category || ''} ${l.description || ''}`);
+    return catOk && (!q || hay.includes(q));
+  });
+  renderList(filtered);
+};
+
+function setCubeDim(dim) {
+  cubeDimLabel = dim;
+  runRubikCipher();
+}
+
+function runRubikCipher() {
+  const inp = document.getElementById('rubikInput');
+  const out = document.getElementById('cipherOutput');
+  if (!inp || !out) return;
+  const text = inp.value || '';
+  const encoded = Array.from(text).map(ch => ch.charCodeAt(0).toString(16).toUpperCase()).join('-');
+  out.textContent = `CIPHER [${cubeDimLabel}]: ${encoded || '-'}`;
+}
+
+function buildMatrixGrid() {
+  const r = Math.max(1, Math.min(6, parseInt(document.getElementById('matRows').value, 10) || 1));
+  const c = Math.max(1, Math.min(6, parseInt(document.getElementById('matCols').value, 10) || 1));
+  const grid = document.getElementById('matrixInputs');
+  if (!grid) return;
+  grid.style.gridTemplateColumns = `repeat(${c}, 64px)`;
+  grid.innerHTML = '';
+  for (let i = 0; i < r; i++) {
+    for (let j = 0; j < c; j++) {
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.className = 'matrix-cell';
+      input.dataset.r = i;
+      input.dataset.c = j;
+      input.value = '0';
+      grid.appendChild(input);
+    }
+  }
+}
+
+function fillSampleMatrix() {
+  document.querySelectorAll('.matrix-cell').forEach(cell => {
+    const i = parseInt(cell.dataset.r, 10);
+    const j = parseInt(cell.dataset.c, 10);
+    cell.value = (i + 1) * (j + 1);
+  });
+}
+
+function solveMatrixSteps() {
+  const r = Math.max(1, Math.min(6, parseInt(document.getElementById('matRows').value, 10) || 1));
+  const c = Math.max(1, Math.min(6, parseInt(document.getElementById('matCols').value, 10) || 1));
+  const cells = Array.from(document.querySelectorAll('.matrix-cell'));
+  const matrix = Array.from({ length: r }, (_, i) =>
+    Array.from({ length: c }, (_, j) => {
+      const el = cells.find(x => parseInt(x.dataset.r, 10) === i && parseInt(x.dataset.c, 10) === j);
+      return parseFloat(el ? el.value : 0) || 0;
+    })
+  );
+
+  let total = 0;
+  const rowSums = matrix.map((row, idx) => {
+    const sum = row.reduce((a, b) => a + b, 0);
+    total += sum;
+    return `• مجموع الصف ${idx + 1}: ${sum}`;
+  });
+
+  document.getElementById('matrixSteps').innerHTML = `
+    <div><strong>الخطوة 1:</strong> أبعاد المصفوفة (${r} × ${c}).</div>
+    <div><strong>الخطوة 2:</strong> ${rowSums.join(' | ')}</div>
+    <div><strong>الخطوة 3:</strong> المجموع الكلي للعناصر = <strong>${total}</strong>.</div>
+  `;
+}
+
+fetch('languages.json')
+  .then(r => r.json())
+  .then(data => {
+    homeLanguages = Array.isArray(data) ? data : [];
+    loaded = true;
+    window.__filterLangs();
+  })
+  .catch(() => {
+    homeLanguages = [
+      {
+        name: 'C++',
+        version: '17 / 20',
+        description: 'لغة برمجة عالية الأداء للأنظمة والخوارزميات والحوسبة.',
+        category: 'cpp',
+        compiler: 'g++ / clang++',
+        libraries: 'iostream, vector, algorithm, string',
+        install_cmd: 'pkg install clang',
+        sample_code: '#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "Hello C++!" << endl;\n  return 0;\n}'
+      }
+    ];
+    loaded = true;
+    window.__filterLangs();
+  });
+
+runRubikCipher();
+buildMatrixGrid();
+</script>
+
+<!-- المرآة الأرضية في الزاوية السفلية اليسرى -->
+<div id="floor-mirror" style="position:fixed;bottom:14px;left:14px;z-index:9995;background:rgba(15,23,42,0.92);border:1px solid #38bdf8;border-radius:12px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;backdrop-filter:blur(6px);">
+  <video id="floorMirrorVideo" autoplay playsinline muted style="width:76px;height:54px;border-radius:8px;object-fit:cover;transform:scaleX(-1);background:#020617;display:none;"></video>
+  <div id="floorMirrorPlaceholder" style="font-size:12px;color:#cbd5e1;">🪞 المرآة الأرضية</div>
+  <button type="button" id="floorMirrorBtn" onclick="window.__toggleFloorMirror()" style="padding:5px 9px;font-size:11.5px;border-radius:7px;background:#0284c7;color:#fff;border:none;">تشغيل</button>
+</div>
+
+</body>
+</html>
+rm -f index.html business_hub.py
+
+
+
