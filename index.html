@@ -1866,18 +1866,18 @@ footer a{color:var(--accent)}
 <!--FOUAD_KILL_FACES_BAR_END-->
 
 
-<!--FOUAD_V8_FACES_OPS_START-->
+
+<!--FOUAD_V9_FIX_START-->
 <script>
 (function() {
-  var MAX_FACES = 6;
+  var MAX_F = 6;
   var curFace = 1;
-  var store = {}; // { faceNum: { n: 3, vals: ["0", ...] } }
-  var chainLen = 2; // عدد الأوجه في السلسلة (2 افتراضياً: وجه1 عملية وجه2 =)
-  var chainFaces = [1, 2];
-  var chainOps = ["+"];
-  var activeOpIdx = 0;
+  var faceData = {}; // { faceNum: { n: 3, vals: [...] } }
+  var opSym = "+";
+  var faceA = 1;
+  var faceB = 2;
 
-  function gridInfo() {
+  function getGrid() {
     var mat = document.getElementById("fmkMat");
     if (!mat) return null;
     var cells = Array.from(mat.querySelectorAll(".fmk-cell"));
@@ -1886,50 +1886,47 @@ footer a{color:var(--accent)}
     return { mat: mat, cells: cells, n: n };
   }
 
-  function saveFace(fNum) {
-    var g = gridInfo();
+  function saveCurrent(fNum) {
+    var g = getGrid();
     if (!g) return;
-    store[fNum] = {
+    faceData[fNum] = {
       n: g.n,
-      vals: g.cells.map(function(c) { return (c.value === "" ? "0" : c.value); })
+      vals: g.cells.map(function(c) { return c.value === "" ? "0" : c.value; })
     };
   }
 
-  function applyFaceToGrid(fNum, resetIfEmpty) {
-    var g = gridInfo();
+  function switchToFace(fNum, clearNew) {
+    var g = getGrid();
     if (!g) return;
-    fNum = Math.max(1, Math.min(MAX_FACES, parseInt(fNum, 10) || 1));
+    fNum = Math.max(1, Math.min(MAX_F, parseInt(fNum, 10) || 1));
     curFace = fNum;
-    var saved = store[fNum];
+    var saved = faceData[fNum];
     g.cells.forEach(function(c, idx) {
       if (saved && saved.n === g.n && idx < saved.vals.length) {
         c.value = saved.vals[idx];
-      } else if (resetIfEmpty) {
+      } else if (clearNew) {
         c.value = "0";
       }
       c.dispatchEvent(new Event("input", { bubbles: true }));
       c.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    paintFaceButtons();
+    var strip = document.getElementById("fouadFacesStrip");
+    if (strip) {
+      Array.from(strip.children).forEach(function(btn, idx) {
+        var active = ((idx + 1) === curFace);
+        btn.style.background = active ? "#0d9488" : "#1e293b";
+        btn.style.borderColor = active ? "#14b8a6" : "#334155";
+      });
+    }
     var out = document.getElementById("fmkOut");
-    if (out && !out.getAttribute("data-show-result")) {
-      out.textContent = "الوجه النشط: الوجه " + curFace + " من " + MAX_FACES;
+    if (out && !out.getAttribute("data-res")) {
+      out.textContent = "الوجه النشط: الوجه " + curFace + " من " + MAX_F;
     }
   }
 
-  function paintFaceButtons() {
-    var strip = document.getElementById("fouadFacesStrip");
-    if (!strip) return;
-    Array.from(strip.children).forEach(function(btn, idx) {
-      var on = ((idx + 1) === curFace);
-      btn.style.background = on ? "#0d9488" : "#1e293b";
-      btn.style.borderColor = on ? "#14b8a6" : "#334155";
-    });
-  }
-
-  function getMatrix(fNum, n) {
+  function readMat(fNum, n) {
     var m = Array.from({ length: n }, function() { return Array(n).fill(0); });
-    var saved = store[fNum];
+    var saved = faceData[fNum];
     if (!saved || saved.n !== n) return m;
     for (var i = 0; i < n * n && i < saved.vals.length; i++) {
       var v = parseFloat(saved.vals[i]);
@@ -1938,159 +1935,68 @@ footer a{color:var(--accent)}
     return m;
   }
 
-  function matAdd(A, B) {
-    return A.map(function(r, i) { return r.map(function(x, j) { return x + B[i][j]; }); });
-  }
-  function matSub(A, B) {
-    return A.map(function(r, i) { return r.map(function(x, j) { return x - B[i][j]; }); });
-  }
-  function matMul(A, B) {
-    var n = A.length;
-    var R = Array.from({ length: n }, function() { return Array(n).fill(0); });
-    for (var i = 0; i < n; i++) {
-      for (var j = 0; j < n; j++) {
-        var s = 0;
-        for (var k = 0; k < n; k++) s += A[i][k] * B[k][j];
-        R[i][j] = s;
-      }
-    }
-    return R;
-  }
-  function matInv(M) {
-    var n = M.length;
-    var A = M.map(function(r, i) {
-      return r.slice().concat(Array.from({ length: n }, function(_, j) { return i === j ? 1 : 0; }));
-    });
-    for (var c = 0; c < n; c++) {
-      var piv = c;
-      for (var r = c + 1; r < n; r++) {
-        if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
-      }
-      if (Math.abs(A[piv][c]) < 1e-10) return null;
-      var tmp = A[c]; A[c] = A[piv]; A[piv] = tmp;
-      var div = A[c][c];
-      for (var j = 0; j < 2 * n; j++) A[c][j] /= div;
-      for (var r2 = 0; r2 < n; r2++) {
-        if (r2 !== c) {
-          var f = A[r2][c];
-          for (var j2 = 0; j2 < 2 * n; j2++) A[r2][j2] -= f * A[c][j2];
-        }
-      }
-    }
-    return A.map(function(r) { return r.slice(n); });
-  }
-
-  function runChainEq() {
-    saveFace(curFace);
-    var g = gridInfo();
+  function calcTwoFaces() {
+    saveCurrent(curFace);
+    var g = getGrid();
     var n = g ? g.n : 3;
+    var A = readMat(faceA, n);
+    var B = readMat(faceB, n);
     var out = document.getElementById("fmkOut");
-    var acc = getMatrix(chainFaces[0] || 1, n);
-    var exprText = ["Face " + (chainFaces[0] || 1)];
+    var R = Array.from({ length: n }, function() { return Array(n).fill(0); });
 
-    for (var i = 0; i < chainOps.length; i++) {
-      var op = chainOps[i];
-      var nextF = chainFaces[i + 1] || 1;
-      var B = getMatrix(nextF, n);
-      exprText.push(op, "Face " + nextF);
-
-      if (op === "+") acc = matAdd(acc, B);
-      else if (op === "-") acc = matSub(acc, B);
-      else if (op === "*") acc = matMul(acc, B);
-      else if (op === "÷") {
-        var inv = matInv(B);
-        if (!inv) {
-          if (out) {
-            out.setAttribute("data-show-result", "1");
-            out.textContent = "Error: Face " + nextF + " is singular (cannot divide).";
-          }
-          return;
+    if (opSym === "+") {
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) R[i][j] = A[i][j] + B[i][j];
+    } else if (opSym === "-") {
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) R[i][j] = A[i][j] - B[i][j];
+    } else if (opSym === "*") {
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) {
+          var s = 0;
+          for (var k = 0; k < n; k++) s += A[i][k] * B[k][j];
+          R[i][j] = s;
         }
-        acc = matMul(acc, inv);
+      }
+    } else if (opSym === "÷") {
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) {
+          if (B[i][j] === 0) {
+            if (out) {
+              out.setAttribute("data-res", "1");
+              out.textContent = "Error: division by zero at row " + (i + 1) + ", col " + (j + 1);
+            }
+            return;
+          }
+          R[i][j] = A[i][j] / B[i][j];
+        }
       }
     }
 
     if (out) {
-      out.setAttribute("data-show-result", "1");
-      var lines = [exprText.join(" ") + " = [" + n + "×" + n + "]:"];
-      acc.forEach(function(row) {
-        lines.push(row.map(function(v) { return Number(v.toFixed(4)); }).join("    "));
+      out.setAttribute("data-res", "1");
+      var lines = ["Face " + faceA + " " + opSym + " Face " + faceB + " = [" + n + "×" + n + "]:"];
+      R.forEach(function(row) {
+        lines.push(row.map(function(x) { return Number(x.toFixed(4)); }).join("    "));
       });
       out.textContent = lines.join("
 ");
     }
   }
 
-  function renderGreenZoneRow(host) {
-    if (!host) return;
-    while (chainFaces.length < chainLen) {
-      chainFaces.push(Math.min(MAX_FACES, chainFaces.length + 1));
-    }
-    chainFaces = chainFaces.slice(0, chainLen);
-    while (chainOps.length < Math.max(0, chainLen - 1)) {
-      chainOps.push("+");
-    }
-    chainOps = chainOps.slice(0, Math.max(0, chainLen - 1));
-    if (activeOpIdx >= chainOps.length) activeOpIdx = 0;
-
-    host.innerHTML = "";
-    host.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#0f172a;border:1px solid #14b8a6;border-radius:8px;direction:ltr;";
-
-    for (var i = 0; i < chainLen; i++) {
-      (function(idx) {
-        var faceBox = document.createElement("input");
-        faceBox.type = "number";
-        faceBox.min = "1";
-        faceBox.max = String(MAX_FACES);
-        faceBox.value = String(chainFaces[idx]);
-        faceBox.title = "رقم الوجه " + (idx + 1);
-        faceBox.style.cssText = "width:46px;height:36px;background:#020617;color:#38bdf8;border:1px solid #38bdf8;border-radius:7px;font-size:14px;font-weight:700;text-align:center;";
-        faceBox.onchange = function() {
-          var v = Math.max(1, Math.min(MAX_FACES, parseInt(faceBox.value, 10) || 1));
-          chainFaces[idx] = v;
-          faceBox.value = String(v);
-          saveFace(curFace);
-          applyFaceToGrid(v, true);
-        };
-        host.appendChild(faceBox);
-
-        if (idx < chainOps.length) {
-          (function(oIdx) {
-            var opBox = document.createElement("button");
-            opBox.type = "button";
-            opBox.textContent = chainOps[oIdx];
-            var sel = (oIdx === activeOpIdx);
-            opBox.style.cssText = "min-width:40px;height:36px;border-radius:7px;font-size:16px;font-weight:700;cursor:pointer;background:" +
-              (sel ? "#0d9488" : "#1e293b") + ";color:#f8fafc;border:1px solid " + (sel ? "#5eead4" : "#475569") + ";";
-            opBox.title = "اضغط لتحديد هذا المربع ثم اختر العملية من لوحة العمليات";
-            opBox.onclick = function() {
-              activeOpIdx = oIdx;
-              renderGreenZoneRow(host);
-            };
-            host.appendChild(opBox);
-          })(idx);
-        }
-      })(i);
-    }
-
-    var eqBtn = document.createElement("button");
-    eqBtn.type = "button";
-    eqBtn.textContent = "=";
-    eqBtn.style.cssText = "min-width:44px;height:36px;border-radius:7px;font-size:17px;font-weight:700;cursor:pointer;background:#0284c7;color:#fff;border:1px solid #38bdf8;";
-    eqBtn.onclick = runChainEq;
-    host.appendChild(eqBtn);
-  }
-
-  function syncUI() {
+  function cleanAndMount() {
     var box = document.getElementById("fouadMatrixKeypadBox");
-    var g = gridInfo();
+    var g = getGrid();
     if (!box || !g) return;
 
-    // إزالة أي أشرطة أوجه مكررة والإبقاء على شريط واحد للأوجه الستة
-    var allStrips = Array.from(document.querySelectorAll('[id="fouadFacesStrip"]'));
-    if (allStrips.length > 1) {
-      allStrips.slice(1).forEach(function(s) { s.remove(); });
+    // إزالة أي لوحة عمليات قديمة أو مكررة وأشرطة أوجه زائدة
+    document.querySelectorAll("#fouadMatrixOpsPanel, #fouadOpsPanel, #fouadOpsToggleBtn, #fouadOpsBtn").forEach(function(el) {
+      el.remove();
+    });
+    var strips = Array.from(document.querySelectorAll("#fouadFacesStrip"));
+    if (strips.length > 1) {
+      strips.slice(1).forEach(function(s) { s.remove(); });
     }
+
+    // شريط الأوجه الستة (1 إلى 6)
     var strip = document.getElementById("fouadFacesStrip");
     if (!strip) {
       strip = document.createElement("div");
@@ -2098,97 +2004,111 @@ footer a{color:var(--accent)}
       g.mat.insertAdjacentElement("afterend", strip);
     }
     strip.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;padding:8px;background:#020617;border:1px solid #1e293b;border-radius:10px;direction:rtl;";
-    if (!strip.getAttribute("data-v8-built")) {
-      strip.setAttribute("data-v8-built", "1");
+    if (!strip.getAttribute("data-f6")) {
+      strip.setAttribute("data-f6", "1");
       strip.innerHTML = "";
-      for (var f = 1; f <= MAX_FACES; f++) {
-        (function(faceNum) {
+      for (var f = 1; f <= MAX_F; f++) {
+        (function(num) {
           var b = document.createElement("button");
           b.type = "button";
-          b.textContent = "الوجه " + faceNum;
+          b.textContent = "الوجه " + num;
           b.style.cssText = "padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #334155;background:#1e293b;color:#f8fafc;";
           b.onclick = function() {
             var out = document.getElementById("fmkOut");
-            if (out) out.removeAttribute("data-show-result");
-            saveFace(curFace);
-            applyFaceToGrid(faceNum, true);
+            if (out) out.removeAttribute("data-res");
+            saveCurrent(curFace);
+            switchToFace(num, true);
           };
           strip.appendChild(b);
         })(f);
       }
-      paintFaceButtons();
+      switchToFace(curFace, false);
     }
 
-    if (!g.mat.getAttribute("data-v8-listen")) {
-      g.mat.setAttribute("data-v8-listen", "1");
-      g.mat.addEventListener("input", function() { saveFace(curFace); });
-      g.mat.addEventListener("change", function() { saveFace(curFace); });
+    if (!g.mat.getAttribute("data-ftrack")) {
+      g.mat.setAttribute("data-ftrack", "1");
+      g.mat.addEventListener("input", function() { saveCurrent(curFace); });
+      g.mat.addEventListener("change", function() { saveCurrent(curFace); });
     }
 
-    // زر العمليات ولوحة العمليات
-    if (!document.getElementById("fouadOpsBtn")) {
-      var btn = document.createElement("button");
-      btn.id = "fouadOpsBtn";
-      btn.type = "button";
-      btn.textContent = "العمليات (+ - * ÷ =)";
-      btn.style.cssText = "float:right;margin:0 0 8px 8px;background:#0f766e;color:#f8fafc;border:1px solid #14b8a6;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;";
-      box.insertBefore(btn, box.firstChild);
+    // زر العمليات ولوحته بالمربع المطلوب في مكان الدائرة الحمراء
+    var btn = document.createElement("button");
+    btn.id = "fouadOpsBtn";
+    btn.type = "button";
+    btn.textContent = "العمليات (+ - * ÷ =)";
+    btn.style.cssText = "float:right;margin:0 0 8px 8px;background:#0f766e;color:#f8fafc;border:1px solid #14b8a6;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;";
+    box.insertBefore(btn, box.firstChild);
 
-      var panel = document.createElement("div");
-      panel.id = "fouadOpsPanel";
-      panel.style.cssText = "display:none;clear:both;background:#020617;border:1px solid #14b8a6;border-radius:10px;padding:10px;margin:8px 0 10px;direction:rtl;";
-      panel.innerHTML =
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">' +
-          '<span style="font-size:12px;color:#5eead4;font-weight:700;">العمليات الحسابية:</span>' +
-          '<div id="fmoOpRow" style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;"></div>' +
-          '<span style="font-size:12px;color:#cbd5e1;margin-right:auto;">عدد الأوجه:</span>' +
-          '<input id="fmoChainCount" type="number" min="2" max="6" value="2" style="width:46px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:4px;font-size:13px;font-weight:700;text-align:center;" />' +
-        '</div>' +
-        '<div id="fmoGreenRow"></div>';
+    var panel = document.createElement("div");
+    panel.id = "fouadOpsPanel";
+    panel.style.cssText = "display:none;clear:both;background:#020617;border:1px solid #14b8a6;border-radius:10px;padding:10px;margin:8px 0 10px;direction:rtl;";
+    panel.innerHTML =
+      '<div style="font-size:12px;color:#5eead4;font-weight:700;margin-bottom:8px;">العمليات الحسابية:</div>' +
+      '<div id="v9OpButtons" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;direction:ltr;"></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:ltr;">' +
+        '<input id="v9FaceA" type="number" min="1" max="6" value="1" title="الوجه الأول" style="width:44px;height:34px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:7px;font-size:13px;font-weight:700;text-align:center;" />' +
+        '<button id="v9MidOp" type="button" title="اضغط لتحديد العملية" style="min-width:38px;height:34px;background:#0d9488;color:#fff;border:1px solid #5eead4;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer;">+</button>' +
+        '<input id="v9BoxRed" type="number" step="any" value="2" title="مربع الإدخال" style="width:48px;height:34px;background:#0f172a;color:#f8fafc;border:1px solid #f87171;border-radius:7px;font-size:13px;font-weight:700;text-align:center;" />' +
+        '<input id="v9FaceB" type="number" min="1" max="6" value="2" title="الوجه الثاني" style="width:44px;height:34px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:7px;font-size:13px;font-weight:700;text-align:center;" />' +
+        '<button id="v9EqBtn" type="button" style="min-width:42px;height:34px;background:#0284c7;color:#fff;border:1px solid #38bdf8;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer;">=</button>' +
+      '</div>';
 
-      g.mat.insertAdjacentElement("beforebegin", panel);
+    g.mat.insertAdjacentElement("beforebegin", panel);
 
-      btn.onclick = function() {
-        panel.style.display = (panel.style.display === "none") ? "block" : "none";
-        renderGreenZoneRow(document.getElementById("fmoGreenRow"));
+    btn.onclick = function() {
+      panel.style.display = (panel.style.display === "none") ? "block" : "none";
+    };
+
+    var midOp = document.getElementById("v9MidOp");
+    var fAInp = document.getElementById("v9FaceA");
+    var fBInp = document.getElementById("v9FaceB");
+    var eqBtn = document.getElementById("v9EqBtn");
+    var opRow = document.getElementById("v9OpButtons");
+
+    fAInp.onchange = function() {
+      faceA = Math.max(1, Math.min(MAX_F, parseInt(fAInp.value, 10) || 1));
+      fAInp.value = String(faceA);
+      saveCurrent(curFace);
+      switchToFace(faceA, true);
+    };
+    fBInp.onchange = function() {
+      faceB = Math.max(1, Math.min(MAX_F, parseInt(fBInp.value, 10) || 2));
+      fBInp.value = String(faceB);
+      saveCurrent(curFace);
+      switchToFace(faceB, true);
+    };
+
+    ["+", "-", "*", "÷", "="].forEach(function(sym) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = sym;
+      b.style.cssText = "min-width:38px;height:32px;border-radius:7px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid " +
+        (sym === "=" ? "#38bdf8" : "#334155") + ";background:" +
+        (sym === "=" ? "#0284c7" : "#1e293b") + ";color:#f8fafc;";
+      b.onclick = function() {
+        if (sym === "=") {
+          calcTwoFaces();
+        } else {
+          opSym = sym;
+          midOp.textContent = opSym;
+        }
       };
+      opRow.appendChild(b);
+    });
 
-      var row = document.getElementById("fmoOpRow");
-      ["+", "-", "*", "÷", "="].forEach(function(sym) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.textContent = sym;
-        b.style.cssText = "min-width:38px;height:32px;border-radius:7px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid " +
-          (sym === "=" ? "#38bdf8" : "#334155") + ";background:" +
-          (sym === "=" ? "#0284c7" : "#1e293b") + ";color:#f8fafc;";
-        b.onclick = function() {
-          if (sym === "=") {
-            runChainEq();
-          } else if (chainOps.length > 0) {
-            chainOps[activeOpIdx] = sym;
-            activeOpIdx = (activeOpIdx + 1) % chainOps.length;
-            renderGreenZoneRow(document.getElementById("fmoGreenRow"));
-          }
-        };
-        row.appendChild(b);
-      });
-
-      var cntInp = document.getElementById("fmoChainCount");
-      cntInp.onchange = function() {
-        chainLen = Math.max(2, Math.min(MAX_FACES, parseInt(cntInp.value, 10) || 2));
-        cntInp.value = String(chainLen);
-        renderGreenZoneRow(document.getElementById("fmoGreenRow"));
-      };
-
-      renderGreenZoneRow(document.getElementById("fmoGreenRow"));
-    }
+    midOp.onclick = function() {
+      var order = ["+", "-", "*", "÷"];
+      opSym = order[(order.indexOf(opSym) + 1) % order.length];
+      midOp.textContent = opSym;
+    };
+    eqBtn.onclick = calcTwoFaces;
   }
 
-  syncUI();
-  new MutationObserver(syncUI).observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(syncUI, 700);
+  cleanAndMount();
+  new MutationObserver(cleanAndMount).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(cleanAndMount, 800);
 })();
 </script>
-<!--FOUAD_V8_FACES_OPS_END-->
+<!--FOUAD_V9_FIX_END-->
 </body>
 </html>
