@@ -1808,118 +1808,7 @@ footer a{color:var(--accent)}
 })();
 </script>
 
-<!--FOUAD_OPS_PANEL_START-->
-<script>
-(function() {
-  function initOps() {
-    var box = document.getElementById("fouadMatrixKeypadBox");
-    var matEl = document.getElementById("fmkMat");
-    var outEl = document.getElementById("fmkOut");
-    if (!box || !matEl) return;
-    if (document.getElementById("fouadOpsBtn")) return;
 
-    var btn = document.createElement("button");
-    btn.id = "fouadOpsBtn";
-    btn.type = "button";
-    btn.textContent = "العمليات (+ - * ÷ =)";
-    btn.style.cssText = "float:right;margin:0 0 8px 8px;background:#0f766e;color:#f8fafc;border:1px solid #14b8a6;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;";
-    box.insertBefore(btn, box.firstChild);
-
-    var panel = document.createElement("div");
-    panel.id = "fouadOpsPanel";
-    panel.style.cssText = "display:none;clear:both;background:#020617;border:1px solid #14b8a6;border-radius:10px;padding:10px;margin:8px 0 10px;direction:rtl;";
-    panel.innerHTML =
-      '<div style="font-size:12px;color:#5eead4;font-weight:700;margin-bottom:8px;">عمليات حسابية مستقلة للمصفوفات:</div>' +
-      '<div id="fmoOpRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;direction:ltr;"></div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
-        '<span style="font-size:12px;color:#cbd5e1;">العملية:</span>' +
-        '<span id="fmoCur" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:3px 9px;font-weight:700;direction:ltr;">+</span>' +
-        '<span style="font-size:12px;color:#cbd5e1;">الرقم:</span>' +
-        '<input id="fmoNum" type="number" step="any" value="2" style="width:64px;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:4px 6px;font-size:13px;text-align:center;" />' +
-        '<button id="fmoRun" type="button" style="background:#0284c7;color:#fff;border:1px solid #38bdf8;border-radius:7px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;">=</button>' +
-      '</div>';
-
-    matEl.insertAdjacentElement("beforebegin", panel);
-
-    btn.addEventListener("click", function() {
-      panel.style.display = (panel.style.display === "none") ? "block" : "none";
-    });
-
-    var symbols = ["+", "-", "*", "÷", "="];
-    var activeOp = "+";
-    var row = document.getElementById("fmoOpRow");
-    var cur = document.getElementById("fmoCur");
-    var numInp = document.getElementById("fmoNum");
-    var runBtn = document.getElementById("fmoRun");
-
-    function execOp() {
-      var cells = Array.from(matEl.querySelectorAll(".fmk-cell"));
-      var n = Math.round(Math.sqrt(cells.length)) || 1;
-      var k = parseFloat(numInp.value);
-      var val = isFinite(k) ? k : 0;
-      var grid = Array.from({ length: n }, function() { return Array(n).fill(0); });
-
-      cells.forEach(function(c) {
-        var r = parseInt(c.getAttribute("data-r"), 10) || 0;
-        var col = parseInt(c.getAttribute("data-c"), 10) || 0;
-        var v = parseFloat(c.value);
-        var x = isFinite(v) ? v : 0;
-        if (activeOp === "+") x = x + val;
-        else if (activeOp === "-") x = x - val;
-        else if (activeOp === "*") x = x * val;
-        else if (activeOp === "÷") x = (val === 0) ? x : (x / val);
-        var rounded = Number(x.toFixed(4));
-        c.value = String(rounded);
-        if (r < n && col < n) grid[r][col] = rounded;
-      });
-
-      if (outEl) {
-        if (activeOp === "÷" && val === 0) {
-          outEl.textContent = "Error: division by zero is not allowed.";
-          return;
-        }
-        var lines = ["Result (" + activeOp + " " + val + "):"];
-        grid.forEach(function(rArr) { lines.push(rArr.join("    ")); });
-        outEl.textContent = lines.join("
-");
-      }
-    }
-
-    symbols.forEach(function(sym) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = sym;
-      b.style.cssText = "min-width:40px;height:34px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid " +
-        (sym === "=" ? "#38bdf8" : (sym === activeOp ? "#14b8a6" : "#334155")) + ";background:" +
-        (sym === "=" ? "#0284c7" : (sym === activeOp ? "#0d9488" : "#1e293b")) + ";color:#f8fafc;";
-      b.onclick = function() {
-        if (sym === "=") {
-          execOp();
-        } else {
-          activeOp = sym;
-          cur.textContent = activeOp;
-          Array.from(row.children).forEach(function(ch, idx) {
-            var s = symbols[idx];
-            if (s !== "=") {
-              var on = (s === activeOp);
-              ch.style.background = on ? "#0d9488" : "#1e293b";
-              ch.style.borderColor = on ? "#14b8a6" : "#334155";
-            }
-          });
-        }
-      };
-      row.appendChild(b);
-    });
-
-    runBtn.addEventListener("click", execOp);
-  }
-
-  initOps();
-  new MutationObserver(initOps).observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(initOps, 700);
-})();
-</script>
-<!--FOUAD_OPS_PANEL_END-->
 <!--FOUAD_HIDE_FACES_CTRL_START-->
 <script>
 (function() {
@@ -1975,67 +1864,356 @@ footer a{color:var(--accent)}
 })();
 </script>
 <!--FOUAD_KILL_FACES_BAR_END-->
+
 <!--FOUAD_SINGLE_6FACES_START-->
+<!--FOUAD_OPS_PANEL_START-->
 <script>
 (function() {
-  function ensureSingleSixFaces() {
-    var matEl = document.getElementById("fmkMat");
-    if (!matEl) return;
+  var MAX_FACES = 6;
+  var activeFace = 1;
+  var faceStore = {}; // { faceNum: { n: 3, cells: ["6","8",...] } }
+  var exprFaceCount = 2;
+  var exprFaces = [1, 2];
+  var exprOps = ["+"];
+  var selectedOpSlot = 0;
 
-    // إزالة أي أشرطة أوجه مكررة والإبقاء على شريط واحد فقط
+  function getMatrixInfo() {
+    var matEl = document.getElementById("fmkMat");
+    if (!matEl) return null;
+    var cells = Array.from(matEl.querySelectorAll(".fmk-cell"));
+    if (!cells.length) return null;
+    var n = Math.round(Math.sqrt(cells.length)) || 3;
+    return { matEl: matEl, cells: cells, n: n };
+  }
+
+  function snapshotCurrentFace() {
+    var info = getMatrixInfo();
+    if (!info) return;
+    faceStore[activeFace] = {
+      n: info.n,
+      values: info.cells.map(function(c) { return c.value; })
+    };
+  }
+
+  function loadFaceIntoGrid(faceNum) {
+    var info = getMatrixInfo();
+    if (!info) return;
+    faceNum = Math.max(1, Math.min(MAX_FACES, parseInt(faceNum, 10) || 1));
+    activeFace = faceNum;
+    var saved = faceStore[faceNum];
+    info.cells.forEach(function(c, idx) {
+      if (saved && saved.n === info.n && idx < saved.values.length) {
+        c.value = saved.values[idx];
+      } else {
+        c.value = "0";
+      }
+    });
+    highlightActiveFaceBtn();
+    var outEl = document.getElementById("fmkOut");
+    if (outEl && !outEl.getAttribute("data-keep-result")) {
+      outEl.textContent = "الوجه النشط: الوجه " + activeFace + " من " + MAX_FACES;
+    }
+  }
+
+  function highlightActiveFaceBtn() {
+    var strip = document.getElementById("fouadFacesStrip");
+    if (!strip) return;
+    Array.from(strip.children).forEach(function(btn, idx) {
+      var isAct = ((idx + 1) === activeFace);
+      btn.style.background = isAct ? "#0d9488" : "#1e293b";
+      btn.style.borderColor = isAct ? "#14b8a6" : "#334155";
+    });
+  }
+
+  function buildMatrixFromFace(faceNum, targetN) {
+    var info = getMatrixInfo();
+    var n = targetN || (info ? info.n : 3);
+    var saved = faceStore[faceNum];
+    var m = Array.from({ length: n }, function() { return Array(n).fill(0); });
+    if (saved && saved.n === n && saved.values.length === n * n) {
+      for (var i = 0; i < n * n; i++) {
+        var r = Math.floor(i / n);
+        var c = i % n;
+        var v = parseFloat(saved.values[i]);
+        m[r][c] = isFinite(v) ? v : 0;
+      }
+    }
+    return m;
+  }
+
+  function addMat(A, B) {
+    var n = A.length;
+    return A.map(function(row, r) {
+      return row.map(function(val, c) { return val + B[r][c]; });
+    });
+  }
+
+  function subMat(A, B) {
+    var n = A.length;
+    return A.map(function(row, r) {
+      return row.map(function(val, c) { return val - B[r][c]; });
+    });
+  }
+
+  function mulMat(A, B) {
+    var n = A.length;
+    var res = Array.from({ length: n }, function() { return Array(n).fill(0); });
+    for (var i = 0; i < n; i++) {
+      for (var j = 0; j < n; j++) {
+        var sum = 0;
+        for (var k = 0; k < n; k++) sum += A[i][k] * B[k][j];
+        res[i][j] = sum;
+      }
+    }
+    return res;
+  }
+
+  function invertMat(M) {
+    var n = M.length;
+    var aug = M.map(function(row, i) {
+      var idRow = Array.from({ length: n }, function(_, j) { return i === j ? 1 : 0; });
+      return row.slice().concat(idRow);
+    });
+    for (var col = 0; col < n; col++) {
+      var pivot = col;
+      for (var r = col + 1; r < n; r++) {
+        if (Math.abs(aug[r][col]) > Math.abs(aug[pivot][col])) pivot = r;
+      }
+      if (Math.abs(aug[pivot][col]) < 1e-10) return null;
+      var tmp = aug[col]; aug[col] = aug[pivot]; aug[pivot] = tmp;
+      var div = aug[col][col];
+      for (var j = 0; j < 2 * n; j++) aug[col][j] /= div;
+      for (var r2 = 0; r2 < n; r2++) {
+        if (r2 !== col) {
+          var factor = aug[r2][col];
+          for (var j2 = 0; j2 < 2 * n; j2++) aug[r2][j2] -= factor * aug[col][j2];
+        }
+      }
+    }
+    return aug.map(function(row) { return row.slice(n); });
+  }
+
+  function evaluateChain() {
+    snapshotCurrentFace();
+    var info = getMatrixInfo();
+    var n = info ? info.n : 3;
+    var outEl = document.getElementById("fmkOut");
+    var acc = buildMatrixFromFace(exprFaces[0] || 1, n);
+    var labelParts = ["Face " + (exprFaces[0] || 1)];
+
+    for (var i = 0; i < exprOps.length; i++) {
+      var op = exprOps[i];
+      var nextFaceNum = exprFaces[i + 1] || 1;
+      var nextM = buildMatrixFromFace(nextFaceNum, n);
+      labelParts.push(op, "Face " + nextFaceNum);
+
+      if (op === "+") {
+        acc = addMat(acc, nextM);
+      } else if (op === "-") {
+        acc = subMat(acc, nextM);
+      } else if (op === "*") {
+        acc = mulMat(acc, nextM);
+      } else if (op === "÷") {
+        var invB = invertMat(nextM);
+        if (!invB) {
+          if (outEl) {
+            outEl.setAttribute("data-keep-result", "1");
+            outEl.textContent = "Error: Face " + nextFaceNum + " matrix is singular (cannot divide).";
+          }
+          return;
+        }
+        acc = mulMat(acc, invB);
+      }
+    }
+
+    if (outEl) {
+      outEl.setAttribute("data-keep-result", "1");
+      var lines = [labelParts.join(" ") + " = [" + n + "×" + n + "]:"];
+      acc.forEach(function(row) {
+        lines.push(row.map(function(x) { return Number(x.toFixed(4)); }).join("    "));
+      });
+      outEl.textContent = lines.join("
+");
+    }
+  }
+
+  function renderChainBuilder(container) {
+    if (!container) return;
+    while (exprFaces.length < exprFaceCount) {
+      exprFaces.push(((exprFaces.length) % MAX_FACES) + 1);
+    }
+    exprFaces = exprFaces.slice(0, exprFaceCount);
+    while (exprOps.length < Math.max(0, exprFaceCount - 1)) {
+      exprOps.push("+");
+    }
+    exprOps = exprOps.slice(0, Math.max(0, exprFaceCount - 1));
+    if (selectedOpSlot >= exprOps.length) selectedOpSlot = 0;
+
+    container.innerHTML = "";
+    container.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:8px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;direction:ltr;";
+
+    for (var i = 0; i < exprFaceCount; i++) {
+      (function(fIdx) {
+        var fInp = document.createElement("input");
+        fInp.type = "number";
+        fInp.min = "1";
+        fInp.max = String(MAX_FACES);
+        fInp.value = String(exprFaces[fIdx]);
+        fInp.title = "رقم الوجه " + (fIdx + 1);
+        fInp.style.cssText = "width:46px;height:34px;background:#020617;color:#38bdf8;border:1px solid #38bdf8;border-radius:7px;font-size:14px;font-weight:700;text-align:center;";
+        fInp.addEventListener("change", function() {
+          var v = Math.max(1, Math.min(MAX_FACES, parseInt(fInp.value, 10) || 1));
+          exprFaces[fIdx] = v;
+          fInp.value = String(v);
+          snapshotCurrentFace();
+          loadFaceIntoGrid(v);
+        });
+        fInp.addEventListener("focus", function() {
+          var v = Math.max(1, Math.min(MAX_FACES, parseInt(fInp.value, 10) || 1));
+          snapshotCurrentFace();
+          loadFaceIntoGrid(v);
+        });
+        container.appendChild(fInp);
+
+        if (i < exprOps.length) {
+          (function(oIdx) {
+            var opBtn = document.createElement("button");
+            opBtn.type = "button";
+            opBtn.textContent = exprOps[oIdx];
+            var isSel = (oIdx === selectedOpSlot);
+            opBtn.style.cssText = "min-width:36px;height:34px;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer;background:" +
+              (isSel ? "#0d9488" : "#1e293b") + ";color:#f8fafc;border:1px solid " + (isSel ? "#5eead4" : "#475569") + ";";
+            opBtn.title = "اضغط لتحديد هذا المربع ثم اختر العملية من لوحة العمليات";
+            opBtn.onclick = function() {
+              selectedOpSlot = oIdx;
+              renderChainBuilder(container);
+            };
+            container.appendChild(opBtn);
+          })(i);
+        }
+      })(i);
+    }
+
+    var eqBtn = document.createElement("button");
+    eqBtn.type = "button";
+    eqBtn.textContent = "=";
+    eqBtn.style.cssText = "min-width:40px;height:34px;border-radius:7px;font-size:16px;font-weight:700;cursor:pointer;background:#0284c7;color:#fff;border:1px solid #38bdf8;";
+    eqBtn.onclick = evaluateChain;
+    container.appendChild(eqBtn);
+  }
+
+  function mountAll() {
+    var box = document.getElementById("fouadMatrixKeypadBox");
+    var info = getMatrixInfo();
+    if (!box || !info) return;
+
+    // 1) إزالة أي تكرار لشريط الأوجه والإبقاء على شريط واحد للأوجه الستة
     var strips = Array.from(document.querySelectorAll('[id="fouadFacesStrip"]'));
     if (strips.length > 1) {
       strips.slice(1).forEach(function(s) { s.remove(); });
     }
-
     var strip = document.getElementById("fouadFacesStrip");
     if (!strip) {
       strip = document.createElement("div");
       strip.id = "fouadFacesStrip";
-      strip.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;padding:8px;background:#020617;border:1px solid #1e293b;border-radius:10px;direction:rtl;";
-      matEl.insertAdjacentElement("afterend", strip);
+      info.matEl.insertAdjacentElement("afterend", strip);
     }
-
-    if (!strip.getAttribute("data-built-6")) {
-      strip.setAttribute("data-built-6", "1");
+    strip.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;padding:8px;background:#020617;border:1px solid #1e293b;border-radius:10px;direction:rtl;";
+    if (!strip.getAttribute("data-ready")) {
+      strip.setAttribute("data-ready", "1");
       strip.innerHTML = "";
-      var activeFace = 1;
-      var snapshots = {};
-
-      for (var i = 1; i <= 6; i++) {
-        (function(faceNum) {
+      for (var i = 1; i <= MAX_FACES; i++) {
+        (function(fNum) {
           var b = document.createElement("button");
           b.type = "button";
-          b.textContent = "الوجه " + faceNum;
-          b.style.cssText = "padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid " +
-            (faceNum === activeFace ? "#14b8a6" : "#334155") + ";background:" +
-            (faceNum === activeFace ? "#0d9488" : "#1e293b") + ";color:#f8fafc;";
+          b.textContent = "الوجه " + fNum;
+          b.style.cssText = "padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #334155;background:#1e293b;color:#f8fafc;";
           b.onclick = function() {
-            var cells = Array.from(matEl.querySelectorAll(".fmk-cell"));
-            snapshots[activeFace] = cells.map(function(c) { return c.value; });
-            activeFace = faceNum;
-            if (snapshots[faceNum] && snapshots[faceNum].length === cells.length) {
-              cells.forEach(function(c, idx) { c.value = snapshots[faceNum][idx]; });
-            }
-            Array.from(strip.children).forEach(function(btn, idx) {
-              var on = ((idx + 1) === activeFace);
-              btn.style.background = on ? "#0d9488" : "#1e293b";
-              btn.style.borderColor = on ? "#14b8a6" : "#334155";
-            });
             var outEl = document.getElementById("fmkOut");
-            if (outEl) outEl.textContent = "الوجه النشط: الوجه " + activeFace + " من 6";
+            if (outEl) outEl.removeAttribute("data-keep-result");
+            snapshotCurrentFace();
+            loadFaceIntoGrid(fNum);
           };
           strip.appendChild(b);
         })(i);
       }
+      highlightActiveFaceBtn();
+    }
+
+    // حفظ تلقائي عند الكتابة في أي خلية
+    if (!info.matEl.getAttribute("data-track-input")) {
+      info.matEl.setAttribute("data-track-input", "1");
+      info.matEl.addEventListener("input", snapshotCurrentFace);
+      info.matEl.addEventListener("change", snapshotCurrentFace);
+    }
+
+    // 2) زر العمليات ولوحة العمليات الديناميكية للأوجه
+    if (!document.getElementById("fouadOpsBtn")) {
+      var btn = document.createElement("button");
+      btn.id = "fouadOpsBtn";
+      btn.type = "button";
+      btn.textContent = "العمليات (+ - * ÷ =)";
+      btn.style.cssText = "float:right;margin:0 0 8px 8px;background:#0f766e;color:#f8fafc;border:1px solid #14b8a6;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;";
+      box.insertBefore(btn, box.firstChild);
+
+      var panel = document.createElement("div");
+      panel.id = "fouadOpsPanel";
+      panel.style.cssText = "display:none;clear:both;background:#020617;border:1px solid #14b8a6;border-radius:10px;padding:10px;margin:8px 0 10px;direction:rtl;";
+      panel.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">' +
+          '<span style="font-size:12px;color:#5eead4;font-weight:700;">العمليات الحسابية:</span>' +
+          '<div id="fmoOpRow" style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;"></div>' +
+          '<span style="font-size:12px;color:#cbd5e1;margin-right:auto;">عدد الأوجه في المعادلة:</span>' +
+          '<input id="fmoChainCount" type="number" min="2" max="6" value="2" style="width:48px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:4px;font-size:13px;font-weight:700;text-align:center;" />' +
+        '</div>' +
+        '<div id="fmoChainBox"></div>';
+
+      info.matEl.insertAdjacentElement("beforebegin", panel);
+
+      btn.addEventListener("click", function() {
+        panel.style.display = (panel.style.display === "none") ? "block" : "none";
+        renderChainBuilder(document.getElementById("fmoChainBox"));
+      });
+
+      var symbols = ["+", "-", "*", "÷", "="];
+      var row = document.getElementById("fmoOpRow");
+      symbols.forEach(function(sym) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = sym;
+        b.style.cssText = "min-width:38px;height:32px;border-radius:7px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid " +
+          (sym === "=" ? "#38bdf8" : "#334155") + ";background:" +
+          (sym === "=" ? "#0284c7" : "#1e293b") + ";color:#f8fafc;";
+        b.onclick = function() {
+          if (sym === "=") {
+            evaluateChain();
+          } else {
+            exprOps[selectedOpSlot] = sym;
+            if (selectedOpSlot < exprOps.length - 1) selectedOpSlot++;
+            else selectedOpSlot = 0;
+            renderChainBuilder(document.getElementById("fmoChainBox"));
+          }
+        };
+        row.appendChild(b);
+      });
+
+      var cntInp = document.getElementById("fmoChainCount");
+      cntInp.addEventListener("change", function() {
+        exprFaceCount = Math.max(2, Math.min(MAX_FACES, parseInt(cntInp.value, 10) || 2));
+        cntInp.value = String(exprFaceCount);
+        renderChainBuilder(document.getElementById("fmoChainBox"));
+      });
+
+      renderChainBuilder(document.getElementById("fmoChainBox"));
     }
   }
 
-  ensureSingleSixFaces();
-  new MutationObserver(ensureSingleSixFaces).observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(ensureSingleSixFaces, 600);
+  mountAll();
+  new MutationObserver(mountAll).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(mountAll, 700);
 })();
 </script>
+<!--FOUAD_OPS_PANEL_END-->
 <!--FOUAD_SINGLE_6FACES_END-->
 </body>
 </html>
