@@ -1133,9 +1133,9 @@ footer a{color:var(--accent)}
 </script>
 
 
+
 <!--FOUAD_LAB_UPGRADE_START-->
 <style>
-  /* إخفاء زر استوديو الرموز القديم (الدائرة الحمراء) */
   button[aria-label*="الرموز"],
   a[aria-label*="الرموز"],
   .old-symbol-studio-btn {
@@ -1150,78 +1150,135 @@ footer a{color:var(--accent)}
     margin: 12px 0;
     color: #f8fafc;
     font-family: system-ui, -apple-system, sans-serif;
+    direction: ltr;
+    text-align: left;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
   }
-  .fmk-bar {
+  .fmk-title-ar {
+    direction: rtl;
+    text-align: right;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+  }
+  .fmk-top-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
     margin-bottom: 10px;
+    direction: ltr;
   }
   .fmk-screen {
     background: #020617;
     border: 1px solid #38bdf8;
     color: #e0f2fe;
     border-radius: 8px;
-    padding: 8px 14px;
+    padding: 8px 12px;
     font-size: 17px;
     font-weight: 700;
-    min-width: 105px;
+    min-width: 82px;
     text-align: center;
-    direction: ltr;
   }
-  .fmk-keypad {
+  /* كيبورد عمودي منظم 3 أعمدة: 1-9 ثم × 0 ⌫ */
+  .fmk-pad {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    max-width: 340px;
+    grid-template-columns: repeat(3, minmax(0, 68px));
+    gap: 7px;
     direction: ltr;
+    justify-content: start;
     margin-bottom: 12px;
   }
-  .fmk-btn {
+  .fmk-key {
     background: #1e293b;
     color: #f8fafc;
     border: 1px solid #334155;
     border-radius: 10px;
-    padding: 11px 0;
-    font-size: 18px;
+    height: 42px;
+    font-size: 17px;
     font-weight: 700;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .fmk-btn:active {
+  .fmk-key:active {
     background: #0d9488;
   }
-  .fmk-btn.mul {
+  .fmk-key.mul {
     background: #0f766e;
     border-color: #14b8a6;
+    font-size: 19px;
   }
-  .fmk-btn.apply {
-    background: #0284c7;
-    border-color: #38bdf8;
-    grid-column: span 2;
-    font-size: 15px;
-  }
-  .fmk-btn.clr {
+  .fmk-key.clr {
     background: #334155;
     font-size: 15px;
   }
-  .fmk-grid {
+  .fmk-apply {
+    background: #0284c7;
+    border: 1px solid #38bdf8;
+    color: #fff;
+    border-radius: 8px;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fmk-clear-top {
+    background: #334155;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .fmk-mat {
     display: grid;
-    gap: 8px;
-    margin: 12px 0;
+    gap: 6px;
+    margin: 10px 0 12px;
     direction: ltr;
+    max-width: 340px;
   }
   .fmk-cell {
     width: 100%;
     min-width: 0;
+    height: 36px;
     box-sizing: border-box;
     background: #020617;
     color: #f8fafc;
     border: 1px solid #475569;
     border-radius: 8px;
-    padding: 8px 4px;
-    font-size: 16px;
+    padding: 4px;
+    font-size: 15px;
     text-align: center;
+  }
+  .fmk-cell:focus {
+    outline: none;
+    border-color: #14b8a6;
+  }
+  .fmk-ops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    direction: ltr;
+  }
+  .fmk-act {
+    background: #0d9488;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fmk-act.gray {
+    background: #334155;
   }
   .fmk-out {
     background: #020617;
@@ -1234,6 +1291,8 @@ footer a{color:var(--accent)}
     text-align: left;
     font-size: 13px;
     margin-top: 10px;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   #fouadSymbolStudioPro {
@@ -1284,22 +1343,6 @@ footer a{color:var(--accent)}
     font-size: 17px;
     cursor: pointer;
   }
-  .fss-sym:active {
-    background: #0d9488;
-  }
-  .fmk-act {
-    background: #0d9488;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .fmk-act.gray {
-    background: #334155;
-  }
 </style>
 
 <section id="fouadSymbolStudioPro">
@@ -1318,7 +1361,6 @@ footer a{color:var(--accent)}
 
 <script>
 (function() {
-  // إخفاء زر استوديو الرموز القديم بنص دقيق
   function hideOldSymbolBtn() {
     const nodes = document.querySelectorAll("button, a, div, span");
     for (let i = 0; i < nodes.length; i++) {
@@ -1332,7 +1374,6 @@ footer a{color:var(--accent)}
     }
   }
 
-  // تركيب لوحة الأرقام (0-9) وزر الضرب (×) داخل صندوق المصفوفات
   function injectMatrixKeypad() {
     if (document.getElementById("fouadMatrixKeypadBox")) return;
     const all = document.querySelectorAll("div, section");
@@ -1353,15 +1394,15 @@ footer a{color:var(--accent)}
     const box = document.createElement("div");
     box.id = "fouadMatrixKeypadBox";
     box.innerHTML = `
-      <div style="font-size:13px;color:#94a3b8;margin-bottom:6px;">لوحة أرقام و × لتحديد حجم المصفوفة N×N (مثال: 4×4 أو 6×6):</div>
-      <div class="fmk-bar">
+      <div class="fmk-title-ar">لوحة أرقام و × لتحديد حجم المصفوفة N×N (مثال: 4×4 أو 6×6):</div>
+      <div class="fmk-top-row">
         <div id="fmkScreen" class="fmk-screen">3×3</div>
-        <button id="fmkApply" type="button" class="fmk-btn apply">تطبيق الحجم N×N</button>
-        <button id="fmkClr" type="button" class="fmk-btn clr">مسح</button>
+        <button id="fmkApply" type="button" class="fmk-apply">تطبيق N×N</button>
+        <button id="fmkClrTop" type="button" class="fmk-clear-top">مسح</button>
       </div>
-      <div id="fmkKeypad" class="fmk-keypad"></div>
-      <div id="fmkGrid" class="fmk-grid"></div>
-      <div class="fmk-bar">
+      <div id="fmkPad" class="fmk-pad"></div>
+      <div id="fmkMat" class="fmk-mat"></div>
+      <div class="fmk-ops">
         <button id="fmkTr" type="button" class="fmk-act">نقل (Transpose)</button>
         <button id="fmkDet" type="button" class="fmk-act">المحدد (Det)</button>
         <button id="fmkZero" type="button" class="fmk-act gray">تصفير</button>
@@ -1369,7 +1410,6 @@ footer a{color:var(--accent)}
       <div id="fmkOut" class="fmk-out">الحجم الحالي: 3×3 — أدخل الأرقام من لوحة الأرقام.</div>
     `;
 
-    // إخفاء الشبكة القديمة داخل نفس الصندوق
     for (let c = 0; c < targetBox.children.length; c++) {
       const child = targetBox.children[c];
       const cTxt = child.textContent || "";
@@ -1382,16 +1422,16 @@ footer a{color:var(--accent)}
     let expr = "3×3";
     let nCur = 3;
     const screenEl = document.getElementById("fmkScreen");
-    const kpEl = document.getElementById("fmkKeypad");
-    const gridEl = document.getElementById("fmkGrid");
+    const padEl = document.getElementById("fmkPad");
+    const matEl = document.getElementById("fmkMat");
     const outEl = document.getElementById("fmkOut");
 
-    const keys = ["1","2","3","×","4","5","6","7","8","9","0","⌫"];
+    const keys = ["1","2","3","4","5","6","7","8","9","×","0","⌫"];
     keys.forEach(k => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = k;
-      b.className = "fmk-btn" + (k === "×" ? " mul" : (k === "⌫" ? " clr" : ""));
+      b.className = "fmk-key" + (k === "×" ? " mul" : (k === "⌫" ? " clr" : ""));
       b.onclick = () => {
         if (k === "⌫") {
           expr = expr.slice(0, -1);
@@ -1402,7 +1442,7 @@ footer a{color:var(--accent)}
         }
         screenEl.textContent = expr || "0";
       };
-      kpEl.appendChild(b);
+      padEl.appendChild(b);
     });
 
     function extractN(str) {
@@ -1420,8 +1460,8 @@ footer a{color:var(--accent)}
 
     function makeMatrix(size) {
       nCur = size;
-      gridEl.style.gridTemplateColumns = "repeat(" + nCur + ", minmax(0, 1fr))";
-      gridEl.innerHTML = "";
+      matEl.style.gridTemplateColumns = "repeat(" + nCur + ", minmax(0, 1fr))";
+      matEl.innerHTML = "";
       for (let r = 0; r < nCur; r++) {
         for (let c = 0; c < nCur; c++) {
           const inp = document.createElement("input");
@@ -1431,7 +1471,7 @@ footer a{color:var(--accent)}
           inp.value = "0";
           inp.setAttribute("data-r", String(r));
           inp.setAttribute("data-c", String(c));
-          gridEl.appendChild(inp);
+          matEl.appendChild(inp);
         }
       }
     }
@@ -1444,19 +1484,19 @@ footer a{color:var(--accent)}
       outEl.textContent = "تم إنشاء مصفوفة " + n + "×" + n + ".";
     };
 
-    document.getElementById("fmkClr").onclick = () => {
+    document.getElementById("fmkClrTop").onclick = () => {
       expr = "";
       screenEl.textContent = "0";
     };
 
     document.getElementById("fmkZero").onclick = () => {
-      gridEl.querySelectorAll(".fmk-cell").forEach(el => { el.value = "0"; });
+      matEl.querySelectorAll(".fmk-cell").forEach(el => { el.value = "0"; });
       outEl.textContent = "تم تصفير الخلايا.";
     };
 
     function getVals() {
       const m = Array.from({ length: nCur }, () => Array(nCur).fill(0));
-      gridEl.querySelectorAll(".fmk-cell").forEach(el => {
+      matEl.querySelectorAll(".fmk-cell").forEach(el => {
         const r = parseInt(el.getAttribute("data-r"), 10);
         const c = parseInt(el.getAttribute("data-c"), 10);
         const v = parseFloat(el.value);
@@ -1492,7 +1532,6 @@ footer a{color:var(--accent)}
     makeMatrix(3);
   }
 
-  // استوديو الرموز المطوّر
   const SYM_CATS = {
     "رياضيات": ["∑","∏","∫","√","∞","≈","≠","≤","≥","±","×","÷","∂","∇","∈","⊂","∪","∩","∀","∃","∴"],
     "أسهم": ["←","↑","→","↓","↔","↕","↖","↗","↘","↙","⇐","⇒","⇔","➜","➤","↩","↪"],
