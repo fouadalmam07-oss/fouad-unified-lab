@@ -1553,5 +1553,23 @@ footer a{color:var(--accent)}
 })();
 </script>
 <!--FOUAD_LAB_UPGRADE_END-->
+
+<script id="fouadHideMirrorOverlay">
+(function() {
+  function hideMirror() {
+    document.querySelectorAll("div, section, aside, span, button").forEach(el => {
+      if (el.id === "fouadMatrixKeypadBox" || el.closest("#fouadMatrixKeypadBox")) return;
+      const txt = (el.textContent || "");
+      if ((txt.includes("المرآة الأرضية") || txt.includes("الكاميرا متوقفة")) && el.offsetHeight < 300) {
+        const box = el.closest("div, section, aside") || el;
+        box.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+  hideMirror();
+  setInterval(hideMirror, 400);
+})();
+</script>
+
 </body>
 </html>
