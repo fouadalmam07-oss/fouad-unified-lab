@@ -1865,231 +1865,210 @@ footer a{color:var(--accent)}
 </script>
 <!--FOUAD_KILL_FACES_BAR_END-->
 
-<!--FOUAD_SINGLE_6FACES_START-->
-<!--FOUAD_OPS_PANEL_START-->
+
+<!--FOUAD_V8_FACES_OPS_START-->
 <script>
 (function() {
   var MAX_FACES = 6;
-  var activeFace = 1;
-  var faceStore = {}; // { faceNum: { n: 3, cells: ["6","8",...] } }
-  var exprFaceCount = 2;
-  var exprFaces = [1, 2];
-  var exprOps = ["+"];
-  var selectedOpSlot = 0;
+  var curFace = 1;
+  var store = {}; // { faceNum: { n: 3, vals: ["0", ...] } }
+  var chainLen = 2; // عدد الأوجه في السلسلة (2 افتراضياً: وجه1 عملية وجه2 =)
+  var chainFaces = [1, 2];
+  var chainOps = ["+"];
+  var activeOpIdx = 0;
 
-  function getMatrixInfo() {
-    var matEl = document.getElementById("fmkMat");
-    if (!matEl) return null;
-    var cells = Array.from(matEl.querySelectorAll(".fmk-cell"));
+  function gridInfo() {
+    var mat = document.getElementById("fmkMat");
+    if (!mat) return null;
+    var cells = Array.from(mat.querySelectorAll(".fmk-cell"));
     if (!cells.length) return null;
     var n = Math.round(Math.sqrt(cells.length)) || 3;
-    return { matEl: matEl, cells: cells, n: n };
+    return { mat: mat, cells: cells, n: n };
   }
 
-  function snapshotCurrentFace() {
-    var info = getMatrixInfo();
-    if (!info) return;
-    faceStore[activeFace] = {
-      n: info.n,
-      values: info.cells.map(function(c) { return c.value; })
+  function saveFace(fNum) {
+    var g = gridInfo();
+    if (!g) return;
+    store[fNum] = {
+      n: g.n,
+      vals: g.cells.map(function(c) { return (c.value === "" ? "0" : c.value); })
     };
   }
 
-  function loadFaceIntoGrid(faceNum) {
-    var info = getMatrixInfo();
-    if (!info) return;
-    faceNum = Math.max(1, Math.min(MAX_FACES, parseInt(faceNum, 10) || 1));
-    activeFace = faceNum;
-    var saved = faceStore[faceNum];
-    info.cells.forEach(function(c, idx) {
-      if (saved && saved.n === info.n && idx < saved.values.length) {
-        c.value = saved.values[idx];
-      } else {
+  function applyFaceToGrid(fNum, resetIfEmpty) {
+    var g = gridInfo();
+    if (!g) return;
+    fNum = Math.max(1, Math.min(MAX_FACES, parseInt(fNum, 10) || 1));
+    curFace = fNum;
+    var saved = store[fNum];
+    g.cells.forEach(function(c, idx) {
+      if (saved && saved.n === g.n && idx < saved.vals.length) {
+        c.value = saved.vals[idx];
+      } else if (resetIfEmpty) {
         c.value = "0";
       }
+      c.dispatchEvent(new Event("input", { bubbles: true }));
+      c.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    highlightActiveFaceBtn();
-    var outEl = document.getElementById("fmkOut");
-    if (outEl && !outEl.getAttribute("data-keep-result")) {
-      outEl.textContent = "الوجه النشط: الوجه " + activeFace + " من " + MAX_FACES;
+    paintFaceButtons();
+    var out = document.getElementById("fmkOut");
+    if (out && !out.getAttribute("data-show-result")) {
+      out.textContent = "الوجه النشط: الوجه " + curFace + " من " + MAX_FACES;
     }
   }
 
-  function highlightActiveFaceBtn() {
+  function paintFaceButtons() {
     var strip = document.getElementById("fouadFacesStrip");
     if (!strip) return;
     Array.from(strip.children).forEach(function(btn, idx) {
-      var isAct = ((idx + 1) === activeFace);
-      btn.style.background = isAct ? "#0d9488" : "#1e293b";
-      btn.style.borderColor = isAct ? "#14b8a6" : "#334155";
+      var on = ((idx + 1) === curFace);
+      btn.style.background = on ? "#0d9488" : "#1e293b";
+      btn.style.borderColor = on ? "#14b8a6" : "#334155";
     });
   }
 
-  function buildMatrixFromFace(faceNum, targetN) {
-    var info = getMatrixInfo();
-    var n = targetN || (info ? info.n : 3);
-    var saved = faceStore[faceNum];
+  function getMatrix(fNum, n) {
     var m = Array.from({ length: n }, function() { return Array(n).fill(0); });
-    if (saved && saved.n === n && saved.values.length === n * n) {
-      for (var i = 0; i < n * n; i++) {
-        var r = Math.floor(i / n);
-        var c = i % n;
-        var v = parseFloat(saved.values[i]);
-        m[r][c] = isFinite(v) ? v : 0;
-      }
+    var saved = store[fNum];
+    if (!saved || saved.n !== n) return m;
+    for (var i = 0; i < n * n && i < saved.vals.length; i++) {
+      var v = parseFloat(saved.vals[i]);
+      m[Math.floor(i / n)][i % n] = isFinite(v) ? v : 0;
     }
     return m;
   }
 
-  function addMat(A, B) {
-    var n = A.length;
-    return A.map(function(row, r) {
-      return row.map(function(val, c) { return val + B[r][c]; });
-    });
+  function matAdd(A, B) {
+    return A.map(function(r, i) { return r.map(function(x, j) { return x + B[i][j]; }); });
   }
-
-  function subMat(A, B) {
-    var n = A.length;
-    return A.map(function(row, r) {
-      return row.map(function(val, c) { return val - B[r][c]; });
-    });
+  function matSub(A, B) {
+    return A.map(function(r, i) { return r.map(function(x, j) { return x - B[i][j]; }); });
   }
-
-  function mulMat(A, B) {
+  function matMul(A, B) {
     var n = A.length;
-    var res = Array.from({ length: n }, function() { return Array(n).fill(0); });
+    var R = Array.from({ length: n }, function() { return Array(n).fill(0); });
     for (var i = 0; i < n; i++) {
       for (var j = 0; j < n; j++) {
-        var sum = 0;
-        for (var k = 0; k < n; k++) sum += A[i][k] * B[k][j];
-        res[i][j] = sum;
+        var s = 0;
+        for (var k = 0; k < n; k++) s += A[i][k] * B[k][j];
+        R[i][j] = s;
       }
     }
-    return res;
+    return R;
   }
-
-  function invertMat(M) {
+  function matInv(M) {
     var n = M.length;
-    var aug = M.map(function(row, i) {
-      var idRow = Array.from({ length: n }, function(_, j) { return i === j ? 1 : 0; });
-      return row.slice().concat(idRow);
+    var A = M.map(function(r, i) {
+      return r.slice().concat(Array.from({ length: n }, function(_, j) { return i === j ? 1 : 0; }));
     });
-    for (var col = 0; col < n; col++) {
-      var pivot = col;
-      for (var r = col + 1; r < n; r++) {
-        if (Math.abs(aug[r][col]) > Math.abs(aug[pivot][col])) pivot = r;
+    for (var c = 0; c < n; c++) {
+      var piv = c;
+      for (var r = c + 1; r < n; r++) {
+        if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
       }
-      if (Math.abs(aug[pivot][col]) < 1e-10) return null;
-      var tmp = aug[col]; aug[col] = aug[pivot]; aug[pivot] = tmp;
-      var div = aug[col][col];
-      for (var j = 0; j < 2 * n; j++) aug[col][j] /= div;
+      if (Math.abs(A[piv][c]) < 1e-10) return null;
+      var tmp = A[c]; A[c] = A[piv]; A[piv] = tmp;
+      var div = A[c][c];
+      for (var j = 0; j < 2 * n; j++) A[c][j] /= div;
       for (var r2 = 0; r2 < n; r2++) {
-        if (r2 !== col) {
-          var factor = aug[r2][col];
-          for (var j2 = 0; j2 < 2 * n; j2++) aug[r2][j2] -= factor * aug[col][j2];
+        if (r2 !== c) {
+          var f = A[r2][c];
+          for (var j2 = 0; j2 < 2 * n; j2++) A[r2][j2] -= f * A[c][j2];
         }
       }
     }
-    return aug.map(function(row) { return row.slice(n); });
+    return A.map(function(r) { return r.slice(n); });
   }
 
-  function evaluateChain() {
-    snapshotCurrentFace();
-    var info = getMatrixInfo();
-    var n = info ? info.n : 3;
-    var outEl = document.getElementById("fmkOut");
-    var acc = buildMatrixFromFace(exprFaces[0] || 1, n);
-    var labelParts = ["Face " + (exprFaces[0] || 1)];
+  function runChainEq() {
+    saveFace(curFace);
+    var g = gridInfo();
+    var n = g ? g.n : 3;
+    var out = document.getElementById("fmkOut");
+    var acc = getMatrix(chainFaces[0] || 1, n);
+    var exprText = ["Face " + (chainFaces[0] || 1)];
 
-    for (var i = 0; i < exprOps.length; i++) {
-      var op = exprOps[i];
-      var nextFaceNum = exprFaces[i + 1] || 1;
-      var nextM = buildMatrixFromFace(nextFaceNum, n);
-      labelParts.push(op, "Face " + nextFaceNum);
+    for (var i = 0; i < chainOps.length; i++) {
+      var op = chainOps[i];
+      var nextF = chainFaces[i + 1] || 1;
+      var B = getMatrix(nextF, n);
+      exprText.push(op, "Face " + nextF);
 
-      if (op === "+") {
-        acc = addMat(acc, nextM);
-      } else if (op === "-") {
-        acc = subMat(acc, nextM);
-      } else if (op === "*") {
-        acc = mulMat(acc, nextM);
-      } else if (op === "÷") {
-        var invB = invertMat(nextM);
-        if (!invB) {
-          if (outEl) {
-            outEl.setAttribute("data-keep-result", "1");
-            outEl.textContent = "Error: Face " + nextFaceNum + " matrix is singular (cannot divide).";
+      if (op === "+") acc = matAdd(acc, B);
+      else if (op === "-") acc = matSub(acc, B);
+      else if (op === "*") acc = matMul(acc, B);
+      else if (op === "÷") {
+        var inv = matInv(B);
+        if (!inv) {
+          if (out) {
+            out.setAttribute("data-show-result", "1");
+            out.textContent = "Error: Face " + nextF + " is singular (cannot divide).";
           }
           return;
         }
-        acc = mulMat(acc, invB);
+        acc = matMul(acc, inv);
       }
     }
 
-    if (outEl) {
-      outEl.setAttribute("data-keep-result", "1");
-      var lines = [labelParts.join(" ") + " = [" + n + "×" + n + "]:"];
+    if (out) {
+      out.setAttribute("data-show-result", "1");
+      var lines = [exprText.join(" ") + " = [" + n + "×" + n + "]:"];
       acc.forEach(function(row) {
-        lines.push(row.map(function(x) { return Number(x.toFixed(4)); }).join("    "));
+        lines.push(row.map(function(v) { return Number(v.toFixed(4)); }).join("    "));
       });
-      outEl.textContent = lines.join("
+      out.textContent = lines.join("
 ");
     }
   }
 
-  function renderChainBuilder(container) {
-    if (!container) return;
-    while (exprFaces.length < exprFaceCount) {
-      exprFaces.push(((exprFaces.length) % MAX_FACES) + 1);
+  function renderGreenZoneRow(host) {
+    if (!host) return;
+    while (chainFaces.length < chainLen) {
+      chainFaces.push(Math.min(MAX_FACES, chainFaces.length + 1));
     }
-    exprFaces = exprFaces.slice(0, exprFaceCount);
-    while (exprOps.length < Math.max(0, exprFaceCount - 1)) {
-      exprOps.push("+");
+    chainFaces = chainFaces.slice(0, chainLen);
+    while (chainOps.length < Math.max(0, chainLen - 1)) {
+      chainOps.push("+");
     }
-    exprOps = exprOps.slice(0, Math.max(0, exprFaceCount - 1));
-    if (selectedOpSlot >= exprOps.length) selectedOpSlot = 0;
+    chainOps = chainOps.slice(0, Math.max(0, chainLen - 1));
+    if (activeOpIdx >= chainOps.length) activeOpIdx = 0;
 
-    container.innerHTML = "";
-    container.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:8px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;direction:ltr;";
+    host.innerHTML = "";
+    host.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#0f172a;border:1px solid #14b8a6;border-radius:8px;direction:ltr;";
 
-    for (var i = 0; i < exprFaceCount; i++) {
-      (function(fIdx) {
-        var fInp = document.createElement("input");
-        fInp.type = "number";
-        fInp.min = "1";
-        fInp.max = String(MAX_FACES);
-        fInp.value = String(exprFaces[fIdx]);
-        fInp.title = "رقم الوجه " + (fIdx + 1);
-        fInp.style.cssText = "width:46px;height:34px;background:#020617;color:#38bdf8;border:1px solid #38bdf8;border-radius:7px;font-size:14px;font-weight:700;text-align:center;";
-        fInp.addEventListener("change", function() {
-          var v = Math.max(1, Math.min(MAX_FACES, parseInt(fInp.value, 10) || 1));
-          exprFaces[fIdx] = v;
-          fInp.value = String(v);
-          snapshotCurrentFace();
-          loadFaceIntoGrid(v);
-        });
-        fInp.addEventListener("focus", function() {
-          var v = Math.max(1, Math.min(MAX_FACES, parseInt(fInp.value, 10) || 1));
-          snapshotCurrentFace();
-          loadFaceIntoGrid(v);
-        });
-        container.appendChild(fInp);
+    for (var i = 0; i < chainLen; i++) {
+      (function(idx) {
+        var faceBox = document.createElement("input");
+        faceBox.type = "number";
+        faceBox.min = "1";
+        faceBox.max = String(MAX_FACES);
+        faceBox.value = String(chainFaces[idx]);
+        faceBox.title = "رقم الوجه " + (idx + 1);
+        faceBox.style.cssText = "width:46px;height:36px;background:#020617;color:#38bdf8;border:1px solid #38bdf8;border-radius:7px;font-size:14px;font-weight:700;text-align:center;";
+        faceBox.onchange = function() {
+          var v = Math.max(1, Math.min(MAX_FACES, parseInt(faceBox.value, 10) || 1));
+          chainFaces[idx] = v;
+          faceBox.value = String(v);
+          saveFace(curFace);
+          applyFaceToGrid(v, true);
+        };
+        host.appendChild(faceBox);
 
-        if (i < exprOps.length) {
+        if (idx < chainOps.length) {
           (function(oIdx) {
-            var opBtn = document.createElement("button");
-            opBtn.type = "button";
-            opBtn.textContent = exprOps[oIdx];
-            var isSel = (oIdx === selectedOpSlot);
-            opBtn.style.cssText = "min-width:36px;height:34px;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer;background:" +
-              (isSel ? "#0d9488" : "#1e293b") + ";color:#f8fafc;border:1px solid " + (isSel ? "#5eead4" : "#475569") + ";";
-            opBtn.title = "اضغط لتحديد هذا المربع ثم اختر العملية من لوحة العمليات";
-            opBtn.onclick = function() {
-              selectedOpSlot = oIdx;
-              renderChainBuilder(container);
+            var opBox = document.createElement("button");
+            opBox.type = "button";
+            opBox.textContent = chainOps[oIdx];
+            var sel = (oIdx === activeOpIdx);
+            opBox.style.cssText = "min-width:40px;height:36px;border-radius:7px;font-size:16px;font-weight:700;cursor:pointer;background:" +
+              (sel ? "#0d9488" : "#1e293b") + ";color:#f8fafc;border:1px solid " + (sel ? "#5eead4" : "#475569") + ";";
+            opBox.title = "اضغط لتحديد هذا المربع ثم اختر العملية من لوحة العمليات";
+            opBox.onclick = function() {
+              activeOpIdx = oIdx;
+              renderGreenZoneRow(host);
             };
-            container.appendChild(opBtn);
-          })(i);
+            host.appendChild(opBox);
+          })(idx);
         }
       })(i);
     }
@@ -2097,57 +2076,56 @@ footer a{color:var(--accent)}
     var eqBtn = document.createElement("button");
     eqBtn.type = "button";
     eqBtn.textContent = "=";
-    eqBtn.style.cssText = "min-width:40px;height:34px;border-radius:7px;font-size:16px;font-weight:700;cursor:pointer;background:#0284c7;color:#fff;border:1px solid #38bdf8;";
-    eqBtn.onclick = evaluateChain;
-    container.appendChild(eqBtn);
+    eqBtn.style.cssText = "min-width:44px;height:36px;border-radius:7px;font-size:17px;font-weight:700;cursor:pointer;background:#0284c7;color:#fff;border:1px solid #38bdf8;";
+    eqBtn.onclick = runChainEq;
+    host.appendChild(eqBtn);
   }
 
-  function mountAll() {
+  function syncUI() {
     var box = document.getElementById("fouadMatrixKeypadBox");
-    var info = getMatrixInfo();
-    if (!box || !info) return;
+    var g = gridInfo();
+    if (!box || !g) return;
 
-    // 1) إزالة أي تكرار لشريط الأوجه والإبقاء على شريط واحد للأوجه الستة
-    var strips = Array.from(document.querySelectorAll('[id="fouadFacesStrip"]'));
-    if (strips.length > 1) {
-      strips.slice(1).forEach(function(s) { s.remove(); });
+    // إزالة أي أشرطة أوجه مكررة والإبقاء على شريط واحد للأوجه الستة
+    var allStrips = Array.from(document.querySelectorAll('[id="fouadFacesStrip"]'));
+    if (allStrips.length > 1) {
+      allStrips.slice(1).forEach(function(s) { s.remove(); });
     }
     var strip = document.getElementById("fouadFacesStrip");
     if (!strip) {
       strip = document.createElement("div");
       strip.id = "fouadFacesStrip";
-      info.matEl.insertAdjacentElement("afterend", strip);
+      g.mat.insertAdjacentElement("afterend", strip);
     }
     strip.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;padding:8px;background:#020617;border:1px solid #1e293b;border-radius:10px;direction:rtl;";
-    if (!strip.getAttribute("data-ready")) {
-      strip.setAttribute("data-ready", "1");
+    if (!strip.getAttribute("data-v8-built")) {
+      strip.setAttribute("data-v8-built", "1");
       strip.innerHTML = "";
-      for (var i = 1; i <= MAX_FACES; i++) {
-        (function(fNum) {
+      for (var f = 1; f <= MAX_FACES; f++) {
+        (function(faceNum) {
           var b = document.createElement("button");
           b.type = "button";
-          b.textContent = "الوجه " + fNum;
+          b.textContent = "الوجه " + faceNum;
           b.style.cssText = "padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #334155;background:#1e293b;color:#f8fafc;";
           b.onclick = function() {
-            var outEl = document.getElementById("fmkOut");
-            if (outEl) outEl.removeAttribute("data-keep-result");
-            snapshotCurrentFace();
-            loadFaceIntoGrid(fNum);
+            var out = document.getElementById("fmkOut");
+            if (out) out.removeAttribute("data-show-result");
+            saveFace(curFace);
+            applyFaceToGrid(faceNum, true);
           };
           strip.appendChild(b);
-        })(i);
+        })(f);
       }
-      highlightActiveFaceBtn();
+      paintFaceButtons();
     }
 
-    // حفظ تلقائي عند الكتابة في أي خلية
-    if (!info.matEl.getAttribute("data-track-input")) {
-      info.matEl.setAttribute("data-track-input", "1");
-      info.matEl.addEventListener("input", snapshotCurrentFace);
-      info.matEl.addEventListener("change", snapshotCurrentFace);
+    if (!g.mat.getAttribute("data-v8-listen")) {
+      g.mat.setAttribute("data-v8-listen", "1");
+      g.mat.addEventListener("input", function() { saveFace(curFace); });
+      g.mat.addEventListener("change", function() { saveFace(curFace); });
     }
 
-    // 2) زر العمليات ولوحة العمليات الديناميكية للأوجه
+    // زر العمليات ولوحة العمليات
     if (!document.getElementById("fouadOpsBtn")) {
       var btn = document.createElement("button");
       btn.id = "fouadOpsBtn";
@@ -2163,21 +2141,20 @@ footer a{color:var(--accent)}
         '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">' +
           '<span style="font-size:12px;color:#5eead4;font-weight:700;">العمليات الحسابية:</span>' +
           '<div id="fmoOpRow" style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;"></div>' +
-          '<span style="font-size:12px;color:#cbd5e1;margin-right:auto;">عدد الأوجه في المعادلة:</span>' +
-          '<input id="fmoChainCount" type="number" min="2" max="6" value="2" style="width:48px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:4px;font-size:13px;font-weight:700;text-align:center;" />' +
+          '<span style="font-size:12px;color:#cbd5e1;margin-right:auto;">عدد الأوجه:</span>' +
+          '<input id="fmoChainCount" type="number" min="2" max="6" value="2" style="width:46px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;padding:4px;font-size:13px;font-weight:700;text-align:center;" />' +
         '</div>' +
-        '<div id="fmoChainBox"></div>';
+        '<div id="fmoGreenRow"></div>';
 
-      info.matEl.insertAdjacentElement("beforebegin", panel);
+      g.mat.insertAdjacentElement("beforebegin", panel);
 
-      btn.addEventListener("click", function() {
+      btn.onclick = function() {
         panel.style.display = (panel.style.display === "none") ? "block" : "none";
-        renderChainBuilder(document.getElementById("fmoChainBox"));
-      });
+        renderGreenZoneRow(document.getElementById("fmoGreenRow"));
+      };
 
-      var symbols = ["+", "-", "*", "÷", "="];
       var row = document.getElementById("fmoOpRow");
-      symbols.forEach(function(sym) {
+      ["+", "-", "*", "÷", "="].forEach(function(sym) {
         var b = document.createElement("button");
         b.type = "button";
         b.textContent = sym;
@@ -2186,34 +2163,32 @@ footer a{color:var(--accent)}
           (sym === "=" ? "#0284c7" : "#1e293b") + ";color:#f8fafc;";
         b.onclick = function() {
           if (sym === "=") {
-            evaluateChain();
-          } else {
-            exprOps[selectedOpSlot] = sym;
-            if (selectedOpSlot < exprOps.length - 1) selectedOpSlot++;
-            else selectedOpSlot = 0;
-            renderChainBuilder(document.getElementById("fmoChainBox"));
+            runChainEq();
+          } else if (chainOps.length > 0) {
+            chainOps[activeOpIdx] = sym;
+            activeOpIdx = (activeOpIdx + 1) % chainOps.length;
+            renderGreenZoneRow(document.getElementById("fmoGreenRow"));
           }
         };
         row.appendChild(b);
       });
 
       var cntInp = document.getElementById("fmoChainCount");
-      cntInp.addEventListener("change", function() {
-        exprFaceCount = Math.max(2, Math.min(MAX_FACES, parseInt(cntInp.value, 10) || 2));
-        cntInp.value = String(exprFaceCount);
-        renderChainBuilder(document.getElementById("fmoChainBox"));
-      });
+      cntInp.onchange = function() {
+        chainLen = Math.max(2, Math.min(MAX_FACES, parseInt(cntInp.value, 10) || 2));
+        cntInp.value = String(chainLen);
+        renderGreenZoneRow(document.getElementById("fmoGreenRow"));
+      };
 
-      renderChainBuilder(document.getElementById("fmoChainBox"));
+      renderGreenZoneRow(document.getElementById("fmoGreenRow"));
     }
   }
 
-  mountAll();
-  new MutationObserver(mountAll).observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(mountAll, 700);
+  syncUI();
+  new MutationObserver(syncUI).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(syncUI, 700);
 })();
 </script>
-<!--FOUAD_OPS_PANEL_END-->
-<!--FOUAD_SINGLE_6FACES_END-->
+<!--FOUAD_V8_FACES_OPS_END-->
 </body>
 </html>
