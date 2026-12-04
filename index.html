@@ -1975,5 +1975,67 @@ footer a{color:var(--accent)}
 })();
 </script>
 <!--FOUAD_KILL_FACES_BAR_END-->
+<!--FOUAD_SINGLE_6FACES_START-->
+<script>
+(function() {
+  function ensureSingleSixFaces() {
+    var matEl = document.getElementById("fmkMat");
+    if (!matEl) return;
+
+    // إزالة أي أشرطة أوجه مكررة والإبقاء على شريط واحد فقط
+    var strips = Array.from(document.querySelectorAll('[id="fouadFacesStrip"]'));
+    if (strips.length > 1) {
+      strips.slice(1).forEach(function(s) { s.remove(); });
+    }
+
+    var strip = document.getElementById("fouadFacesStrip");
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.id = "fouadFacesStrip";
+      strip.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;padding:8px;background:#020617;border:1px solid #1e293b;border-radius:10px;direction:rtl;";
+      matEl.insertAdjacentElement("afterend", strip);
+    }
+
+    if (!strip.getAttribute("data-built-6")) {
+      strip.setAttribute("data-built-6", "1");
+      strip.innerHTML = "";
+      var activeFace = 1;
+      var snapshots = {};
+
+      for (var i = 1; i <= 6; i++) {
+        (function(faceNum) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = "الوجه " + faceNum;
+          b.style.cssText = "padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid " +
+            (faceNum === activeFace ? "#14b8a6" : "#334155") + ";background:" +
+            (faceNum === activeFace ? "#0d9488" : "#1e293b") + ";color:#f8fafc;";
+          b.onclick = function() {
+            var cells = Array.from(matEl.querySelectorAll(".fmk-cell"));
+            snapshots[activeFace] = cells.map(function(c) { return c.value; });
+            activeFace = faceNum;
+            if (snapshots[faceNum] && snapshots[faceNum].length === cells.length) {
+              cells.forEach(function(c, idx) { c.value = snapshots[faceNum][idx]; });
+            }
+            Array.from(strip.children).forEach(function(btn, idx) {
+              var on = ((idx + 1) === activeFace);
+              btn.style.background = on ? "#0d9488" : "#1e293b";
+              btn.style.borderColor = on ? "#14b8a6" : "#334155";
+            });
+            var outEl = document.getElementById("fmkOut");
+            if (outEl) outEl.textContent = "الوجه النشط: الوجه " + activeFace + " من 6";
+          };
+          strip.appendChild(b);
+        })(i);
+      }
+    }
+  }
+
+  ensureSingleSixFaces();
+  new MutationObserver(ensureSingleSixFaces).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(ensureSingleSixFaces, 600);
+})();
+</script>
+<!--FOUAD_SINGLE_6FACES_END-->
 </body>
 </html>
