@@ -1132,44 +1132,53 @@ footer a{color:var(--accent)}
 })();
 </script>
 
+
 <!--FOUAD_LAB_UPGRADE_START-->
 <style>
-  .fpad-wrap {
+  /* إخفاء زر استوديو الرموز القديم (الدائرة الحمراء) */
+  button[aria-label*="الرموز"],
+  a[aria-label*="الرموز"],
+  .old-symbol-studio-btn {
+    display: none !important;
+  }
+
+  #fouadMatrixKeypadBox {
     background: #07101d;
     border: 1px solid #1e293b;
     border-radius: 14px;
     padding: 12px;
-    margin: 10px 0 14px;
+    margin: 12px 0;
     color: #f8fafc;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  .fpad-top {
+  .fmk-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
     margin-bottom: 10px;
   }
-  .fpad-dim-box {
-    background: #0f172a;
+  .fmk-screen {
+    background: #020617;
     border: 1px solid #38bdf8;
     color: #e0f2fe;
     border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 16px;
+    padding: 8px 14px;
+    font-size: 17px;
     font-weight: 700;
-    min-width: 110px;
+    min-width: 105px;
     text-align: center;
     direction: ltr;
   }
-  .fpad-grid {
+  .fmk-keypad {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    direction: ltr;
     max-width: 340px;
+    direction: ltr;
+    margin-bottom: 12px;
   }
-  .fpad-key {
+  .fmk-btn {
     background: #1e293b;
     color: #f8fafc;
     border: 1px solid #334155;
@@ -1179,33 +1188,30 @@ footer a{color:var(--accent)}
     font-weight: 700;
     cursor: pointer;
   }
-  .fpad-key:active {
+  .fmk-btn:active {
     background: #0d9488;
-    transform: scale(0.96);
   }
-  .fpad-key.mul {
+  .fmk-btn.mul {
     background: #0f766e;
     border-color: #14b8a6;
-    color: #ffffff;
   }
-  .fpad-key.apply {
+  .fmk-btn.apply {
     background: #0284c7;
     border-color: #38bdf8;
-    color: #ffffff;
     grid-column: span 2;
     font-size: 15px;
   }
-  .fpad-key.clr {
+  .fmk-btn.clr {
     background: #334155;
     font-size: 15px;
   }
-  .fpad-matrix-grid {
+  .fmk-grid {
     display: grid;
     gap: 8px;
     margin: 12px 0;
     direction: ltr;
   }
-  .fpad-cell {
+  .fmk-cell {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -1214,70 +1220,10 @@ footer a{color:var(--accent)}
     border: 1px solid #475569;
     border-radius: 8px;
     padding: 8px 4px;
-    font-size: 15px;
+    font-size: 16px;
     text-align: center;
   }
-  .fpro-section {
-    max-width: 980px;
-    margin: 16px auto 32px;
-    padding: 0 12px;
-    color: #e2e8f0;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-  .fpro-box {
-    background: #0f172a;
-    border: 1px solid #334155;
-    border-radius: 14px;
-    padding: 14px;
-  }
-  .fpro-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .fpro-tab {
-    background: #1e293b;
-    color: #cbd5e1;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 6px 11px;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .fpro-tab.active {
-    background: #0d9488;
-    color: #fff;
-    border-color: #14b8a6;
-  }
-  .fpro-syms {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .fpro-sym {
-    height: 40px;
-    background: #1e293b;
-    color: #f8fafc;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    font-size: 17px;
-    cursor: pointer;
-  }
-  .fpro-btn {
-    background: #0d9488;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .fpro-btn.gray {
-    background: #334155;
-  }
-  .fpro-out {
+  .fmk-out {
     background: #020617;
     border: 1px solid #334155;
     border-radius: 10px;
@@ -1289,236 +1235,320 @@ footer a{color:var(--accent)}
     font-size: 13px;
     margin-top: 10px;
   }
+
+  #fouadSymbolStudioPro {
+    max-width: 980px;
+    margin: 16px auto 32px;
+    padding: 0 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #e2e8f0;
+  }
+  .fss-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .fss-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .fss-tab {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .fss-tab.active {
+    background: #0d9488;
+    color: #fff;
+    border-color: #14b8a6;
+  }
+  .fss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .fss-sym {
+    height: 40px;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .fss-sym:active {
+    background: #0d9488;
+  }
+  .fmk-act {
+    background: #0d9488;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fmk-act.gray {
+    background: #334155;
+  }
 </style>
 
-<section class="fpro-section" id="fproSymbolStudioSection">
-  <div class="fpro-box">
+<section id="fouadSymbolStudioPro">
+  <div class="fss-card">
     <h3 style="margin:0 0 10px;">✨ استوديو الرموز المطوّر</h3>
-    <div id="fproTabs" class="fpro-tabs"></div>
+    <div id="fssTabs" class="fss-tabs"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <input id="fproLineInput" type="text" placeholder="اجمع الرموز لتكوين سطر..." style="flex:1;min-width:160px;background:#020617;color:#fff;border:1px solid #475569;border-radius:8px;padding:8px 10px;" />
-      <button id="fproCopyBtn" type="button" class="fpro-btn">نسخ السطر</button>
-      <button id="fproClearLineBtn" type="button" class="fpro-btn gray">مسح</button>
+      <input id="fssLine" type="text" placeholder="اجمع الرموز هنا لتكوين سطر..." style="flex:1;min-width:160px;background:#020617;color:#fff;border:1px solid #475569;border-radius:8px;padding:8px 10px;" />
+      <button id="fssCopy" type="button" class="fmk-act">نسخ السطر</button>
+      <button id="fssClear" type="button" class="fmk-act gray">مسح</button>
     </div>
-    <div id="fproSymGrid" class="fpro-syms"></div>
-    <div id="fproSymMsg" style="margin-top:8px;font-size:12px;color:#5eead4;">اضغط أي رمز لنسخه وإضافته للسطر.</div>
+    <div id="fssGrid" class="fss-grid"></div>
+    <div id="fssMsg" style="margin-top:8px;font-size:12px;color:#5eead4;">اضغط أي رمز لنسخه فوراً وإضافته للسطر.</div>
   </div>
 </section>
 
 <script>
 (function() {
-  // 1) إخفاء زر "استوديو الرموز" القديم (الدائرة الحمراء)
-  function hideOldSymbolButton() {
-    document.querySelectorAll("button, a, div, span").forEach(el => {
+  // إخفاء زر استوديو الرموز القديم بنص دقيق
+  function hideOldSymbolBtn() {
+    const nodes = document.querySelectorAll("button, a, div, span");
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.closest("#fouadSymbolStudioPro") || el.closest("#fouadMatrixKeypadBox")) continue;
       const t = (el.textContent || "").trim();
-      if (t === "استوديو الرموز" || t === "✨ استوديو الرموز") {
-        if (el.closest("#fproSymbolStudioSection")) return;
-        const target = el.closest("button, a") || el;
-        target.style.display = "none";
+      if ((t === "استوديو الرموز" || t === "✨ استوديو الرموز") && el.children.length === 0) {
+        const btn = el.closest("button, a") || el;
+        btn.style.display = "none";
       }
-    });
+    }
   }
 
-  // 2) إضافة كيبورد الأرقام (0-9) وزر الضرب (×) داخل صندوق المصفوفات (مكان الدائرة الخضراء)
-  function mountKeypadInsideMatrix() {
-    document.querySelectorAll("*").forEach(box => {
-      if (box.dataset.fpadMounted) return;
-      const txt = (box.textContent || "");
-      const hasMatrixTitle = txt.includes("منشئ مصفوفة") || txt.includes("المصفوفات");
-      const hasOps = txt.includes("Transpose") || txt.includes("Det");
-      if (hasMatrixTitle && hasOps && box.offsetHeight > 140 && box.querySelectorAll("button").length <= 8) {
-        box.dataset.fpadMounted = "1";
-
-        const wrap = document.createElement("div");
-        wrap.className = "fpad-wrap";
-        wrap.innerHTML = `
-          <div style="font-size:13px;color:#94a3b8;margin-bottom:6px;">لوحة أرقام و × لتحديد حجم المصفوفة N×N (مثال: 4×4 أو 6×6):</div>
-          <div class="fpad-top">
-            <div id="fpadExpr" class="fpad-dim-box">3×3</div>
-            <button id="fpadApply" type="button" class="fpad-key apply">تطبيق الحجم N×N</button>
-            <button id="fpadClear" type="button" class="fpad-key clr">مسح</button>
-          </div>
-          <div class="fpad-grid" id="fpadKeys"></div>
-          <div id="fpadGrid" class="fpad-matrix-grid"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="fpadTr" type="button" class="fpro-btn">نقل (Transpose)</button>
-            <button id="fpadDet" type="button" class="fpro-btn">المحدد (Det)</button>
-          </div>
-          <div id="fpadOut" class="fpro-out">الحجم الحالي: 3×3 — أدخل الأرقام من لوحة الأرقام.</div>
-        `;
-
-        // إخفاء الشبكة القديمة داخل هذا الصندوق لتجنب التكرار البصري
-        Array.from(box.children).forEach(ch => {
-          if (!ch.textContent.includes("منشئ مصفوفة") && !ch.textContent.includes("المصفوفات") && !ch.textContent.includes("إغلاق")) {
-            ch.style.display = "none";
-          }
-        });
-        box.appendChild(wrap);
-
-        let expr = "3×3";
-        let nVal = 3;
-        const exprEl = wrap.querySelector("#fpadExpr");
-        const keysEl = wrap.querySelector("#fpadKeys");
-        const gridEl = wrap.querySelector("#fpadGrid");
-        const outEl = wrap.querySelector("#fpadOut");
-
-        const keys = ["1","2","3","×","4","5","6","7","8","9","0","⌫"];
-        keys.forEach(k => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = k;
-          btn.className = "fpad-key" + (k === "×" ? " mul" : "") + (k === "⌫" ? " clr" : "");
-          btn.onclick = () => {
-            if (k === "⌫") {
-              expr = expr.slice(0, -1);
-            } else if (k === "×") {
-              if (!expr.includes("×")) expr = (expr || "3") + "×";
-            } else {
-              expr += k;
-            }
-            exprEl.textContent = expr || "0";
-          };
-          keysEl.appendChild(btn);
-        });
-
-        function parseNFromExpr(str) {
-          const parts = str.split("×").filter(Boolean);
-          const first = parseInt(parts[0], 10);
-          if (Number.isFinite(first) && first >= 1 && first <= 8) return first;
-          const m = str.match(/\d+/);
-          const num = m ? parseInt(m[0], 10) : 3;
-          return Math.max(1, Math.min(8, num || 3));
-        }
-
-        function buildCells(size) {
-          nVal = size;
-          gridEl.style.gridTemplateColumns = `repeat(${nVal}, minmax(0, 1fr))`;
-          gridEl.innerHTML = "";
-          for (let r = 0; r < nVal; r++) {
-            for (let c = 0; c < nVal; c++) {
-              const inp = document.createElement("input");
-              inp.type = "text";
-              inp.inputMode = "decimal";
-              inp.className = "fpad-cell";
-              inp.value = "0";
-              inp.dataset.r = r;
-              inp.dataset.c = c;
-              gridEl.appendChild(inp);
-            }
-          }
-        }
-
-        function applySize() {
-          const n = parseNFromExpr(expr);
-          expr = `${n}×${n}`;
-          exprEl.textContent = expr;
-          buildCells(n);
-          outEl.textContent = `تم إنشاء مصفوفة ${n}×${n}.`;
-        }
-
-        wrap.querySelector("#fpadApply").onclick = applySize;
-        wrap.querySelector("#fpadClear").onclick = () => {
-          expr = "";
-          exprEl.textContent = "0";
-        };
-
-        function readCells() {
-          const m = Array.from({ length: nVal }, () => Array(nVal).fill(0));
-          gridEl.querySelectorAll(".fpad-cell").forEach(el => {
-            const v = parseFloat(el.value);
-            m[+el.dataset.r][+el.dataset.c] = Number.isFinite(v) ? v : 0;
-          });
-          return m;
-        }
-
-        function detMat(m) {
-          const k = m.length;
-          if (k === 1) return m[0][0];
-          if (k === 2) return m[0][0] * m[1][1] - m[0][1] * m[1][0];
-          let s = 0;
-          for (let col = 0; col < k; col++) {
-            const sub = m.slice(1).map(row => row.filter((_, idx) => idx !== col));
-            s += (col % 2 === 0 ? 1 : -1) * m[0][col] * detMat(sub);
-          }
-          return s;
-        }
-
-        wrap.querySelector("#fpadTr").onclick = () => {
-          const m = readCells();
-          const tr = Array.from({ length: nVal }, (_, r) =>
-            Array.from({ length: nVal }, (_, c) => m[c][r])
-          );
-          outEl.textContent = `Transpose (${nVal}×${nVal}):
-` + tr.map(row => "[ " + row.join(" , ") + " ]").join("
-");
-        };
-
-        wrap.querySelector("#fpadDet").onclick = () => {
-          outEl.textContent = `Determinant (${nVal}×${nVal}) = ${detMat(readCells())}`;
-        };
-
-        buildCells(3);
+  // تركيب لوحة الأرقام (0-9) وزر الضرب (×) داخل صندوق المصفوفات
+  function injectMatrixKeypad() {
+    if (document.getElementById("fouadMatrixKeypadBox")) return;
+    const all = document.querySelectorAll("div, section");
+    let targetBox = null;
+    for (let i = 0; i < all.length; i++) {
+      const el = all[i];
+      if (el.id === "fouadSymbolStudioPro" || el.id === "fouadMatrixKeypadBox") continue;
+      const txt = el.textContent || "";
+      if ((txt.indexOf("منشئ مصفوفة") !== -1 || txt.indexOf("المصفوفات") !== -1) &&
+          (txt.indexOf("Transpose") !== -1 || txt.indexOf("Det") !== -1) &&
+          el.querySelectorAll("input").length >= 4) {
+        targetBox = el;
+        break;
       }
+    }
+    if (!targetBox) return;
+
+    const box = document.createElement("div");
+    box.id = "fouadMatrixKeypadBox";
+    box.innerHTML = `
+      <div style="font-size:13px;color:#94a3b8;margin-bottom:6px;">لوحة أرقام و × لتحديد حجم المصفوفة N×N (مثال: 4×4 أو 6×6):</div>
+      <div class="fmk-bar">
+        <div id="fmkScreen" class="fmk-screen">3×3</div>
+        <button id="fmkApply" type="button" class="fmk-btn apply">تطبيق الحجم N×N</button>
+        <button id="fmkClr" type="button" class="fmk-btn clr">مسح</button>
+      </div>
+      <div id="fmkKeypad" class="fmk-keypad"></div>
+      <div id="fmkGrid" class="fmk-grid"></div>
+      <div class="fmk-bar">
+        <button id="fmkTr" type="button" class="fmk-act">نقل (Transpose)</button>
+        <button id="fmkDet" type="button" class="fmk-act">المحدد (Det)</button>
+        <button id="fmkZero" type="button" class="fmk-act gray">تصفير</button>
+      </div>
+      <div id="fmkOut" class="fmk-out">الحجم الحالي: 3×3 — أدخل الأرقام من لوحة الأرقام.</div>
+    `;
+
+    // إخفاء الشبكة القديمة داخل نفس الصندوق
+    for (let c = 0; c < targetBox.children.length; c++) {
+      const child = targetBox.children[c];
+      const cTxt = child.textContent || "";
+      if (cTxt.indexOf("منشئ مصفوفة") === -1 && cTxt.indexOf("المصفوفات") === -1 && cTxt.indexOf("إغلاق") === -1) {
+        child.style.display = "none";
+      }
+    }
+    targetBox.appendChild(box);
+
+    let expr = "3×3";
+    let nCur = 3;
+    const screenEl = document.getElementById("fmkScreen");
+    const kpEl = document.getElementById("fmkKeypad");
+    const gridEl = document.getElementById("fmkGrid");
+    const outEl = document.getElementById("fmkOut");
+
+    const keys = ["1","2","3","×","4","5","6","7","8","9","0","⌫"];
+    keys.forEach(k => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = k;
+      b.className = "fmk-btn" + (k === "×" ? " mul" : (k === "⌫" ? " clr" : ""));
+      b.onclick = () => {
+        if (k === "⌫") {
+          expr = expr.slice(0, -1);
+        } else if (k === "×") {
+          if (expr.indexOf("×") === -1) expr = (expr || "3") + "×";
+        } else {
+          expr += k;
+        }
+        screenEl.textContent = expr || "0";
+      };
+      kpEl.appendChild(b);
     });
+
+    function extractN(str) {
+      const parts = str.split("×");
+      const firstNum = parseInt(parts[0], 10);
+      if (!isNaN(firstNum) && firstNum >= 1 && firstNum <= 8) return firstNum;
+      let digits = "";
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] >= "0" && str[i] <= "9") digits += str[i];
+        else if (digits) break;
+      }
+      const n = parseInt(digits, 10) || 3;
+      return Math.max(1, Math.min(8, n));
+    }
+
+    function makeMatrix(size) {
+      nCur = size;
+      gridEl.style.gridTemplateColumns = "repeat(" + nCur + ", minmax(0, 1fr))";
+      gridEl.innerHTML = "";
+      for (let r = 0; r < nCur; r++) {
+        for (let c = 0; c < nCur; c++) {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.inputMode = "decimal";
+          inp.className = "fmk-cell";
+          inp.value = "0";
+          inp.setAttribute("data-r", String(r));
+          inp.setAttribute("data-c", String(c));
+          gridEl.appendChild(inp);
+        }
+      }
+    }
+
+    document.getElementById("fmkApply").onclick = () => {
+      const n = extractN(expr);
+      expr = n + "×" + n;
+      screenEl.textContent = expr;
+      makeMatrix(n);
+      outEl.textContent = "تم إنشاء مصفوفة " + n + "×" + n + ".";
+    };
+
+    document.getElementById("fmkClr").onclick = () => {
+      expr = "";
+      screenEl.textContent = "0";
+    };
+
+    document.getElementById("fmkZero").onclick = () => {
+      gridEl.querySelectorAll(".fmk-cell").forEach(el => { el.value = "0"; });
+      outEl.textContent = "تم تصفير الخلايا.";
+    };
+
+    function getVals() {
+      const m = Array.from({ length: nCur }, () => Array(nCur).fill(0));
+      gridEl.querySelectorAll(".fmk-cell").forEach(el => {
+        const r = parseInt(el.getAttribute("data-r"), 10);
+        const c = parseInt(el.getAttribute("data-c"), 10);
+        const v = parseFloat(el.value);
+        m[r][c] = isFinite(v) ? v : 0;
+      });
+      return m;
+    }
+
+    function detCalc(m) {
+      const k = m.length;
+      if (k === 1) return m[0][0];
+      if (k === 2) return m[0][0] * m[1][1] - m[0][1] * m[1][0];
+      let sum = 0;
+      for (let col = 0; col < k; col++) {
+        const sub = m.slice(1).map(row => row.filter((_, idx) => idx !== col));
+        sum += (col % 2 === 0 ? 1 : -1) * m[0][col] * detCalc(sub);
+      }
+      return sum;
+    }
+
+    document.getElementById("fmkTr").onclick = () => {
+      const m = getVals();
+      const tr = Array.from({ length: nCur }, (_, r) =>
+        Array.from({ length: nCur }, (_, c) => m[c][r])
+      );
+      outEl.textContent = "Transpose (" + nCur + "×" + nCur + "):\n" + tr.map(r => "[ " + r.join(" , ") + " ]").join("\n");
+    };
+
+    document.getElementById("fmkDet").onclick = () => {
+      outEl.textContent = "Determinant (" + nCur + "×" + nCur + ") = " + detCalc(getVals());
+    };
+
+    makeMatrix(3);
   }
 
-  // 3) تشغيل استوديو الرموز المطوّر
-  const CATS = {
+  // استوديو الرموز المطوّر
+  const SYM_CATS = {
     "رياضيات": ["∑","∏","∫","√","∞","≈","≠","≤","≥","±","×","÷","∂","∇","∈","⊂","∪","∩","∀","∃","∴"],
     "أسهم": ["←","↑","→","↓","↔","↕","↖","↗","↘","↙","⇐","⇒","⇔","➜","➤","↩","↪"],
     "أرقام وشارات": ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","★","☆","✦","❖","◆","●","○","■","✓","✕"],
     "فواصل": ["•","·","▪","▫","—","–","‖","§","¶","※","«","»","【","】","⟨","⟩"]
   };
-  let activeCat = Object.keys(CATS)[0];
-  const tabsEl = document.getElementById("fproTabs");
-  const symGridEl = document.getElementById("fproSymGrid");
-  const lineEl = document.getElementById("fproLineInput");
-  const msgEl = document.getElementById("fproSymMsg");
+  let catNow = Object.keys(SYM_CATS)[0];
+  const tabsDiv = document.getElementById("fssTabs");
+  const gridDiv = document.getElementById("fssGrid");
+  const lineInp = document.getElementById("fssLine");
+  const msgDiv = document.getElementById("fssMsg");
 
-  function copyStr(txt) {
-    if (!txt) return;
+  function doCopy(s) {
+    if (!s) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).catch(() => {});
+      navigator.clipboard.writeText(s).catch(() => {});
     }
-    msgEl.textContent = "تم النسخ: " + txt;
+    msgDiv.textContent = "تم النسخ: " + s;
   }
 
-  function renderCats() {
-    tabsEl.innerHTML = "";
-    Object.keys(CATS).forEach(c => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "fpro-tab" + (c === activeCat ? " active" : "");
-      b.textContent = c;
-      b.onclick = () => { activeCat = c; renderCats(); };
-      tabsEl.appendChild(b);
-    });
-    symGridEl.innerHTML = "";
-    (CATS[activeCat] || []).forEach(sym => {
+  function paintSyms() {
+    tabsDiv.innerHTML = "";
+    Object.keys(SYM_CATS).forEach(cat => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "fpro-sym";
-      btn.textContent = sym;
-      btn.onclick = () => {
-        lineEl.value += sym;
-        copyStr(sym);
+      btn.className = "fss-tab" + (cat === catNow ? " active" : "");
+      btn.textContent = cat;
+      btn.onclick = () => { catNow = cat; paintSyms(); };
+      tabsDiv.appendChild(btn);
+    });
+    gridDiv.innerHTML = "";
+    (SYM_CATS[catNow] || []).forEach(sym => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fss-sym";
+      b.textContent = sym;
+      b.onclick = () => {
+        lineInp.value += sym;
+        doCopy(sym);
       };
-      symGridEl.appendChild(btn);
+      gridDiv.appendChild(b);
     });
   }
-  document.getElementById("fproCopyBtn").onclick = () => copyStr(lineEl.value);
-  document.getElementById("fproClearLineBtn").onclick = () => { lineEl.value = ""; msgEl.textContent = "تم المسح."; };
-  renderCats();
 
-  function tick() {
-    hideOldSymbolButton();
-    mountKeypadInsideMatrix();
-  }
-  window.addEventListener("DOMContentLoaded", () => {
-    setTimeout(tick, 200);
-    new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
-  });
-  setInterval(tick, 500);
+  document.getElementById("fssCopy").onclick = () => doCopy(lineInp.value);
+  document.getElementById("fssClear").onclick = () => { lineInp.value = ""; msgDiv.textContent = "تم المسح."; };
+  paintSyms();
+
+  setTimeout(() => {
+    hideOldSymbolBtn();
+    injectMatrixKeypad();
+  }, 300);
+  setTimeout(() => {
+    hideOldSymbolBtn();
+    injectMatrixKeypad();
+  }, 1200);
 })();
 </script>
 <!--FOUAD_LAB_UPGRADE_END-->
