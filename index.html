@@ -1134,6 +1134,7 @@ footer a{color:var(--accent)}
 
 
 
+
 <!--FOUAD_LAB_UPGRADE_START-->
 <style>
   button[aria-label*="الرموز"],
@@ -1182,7 +1183,6 @@ footer a{color:var(--accent)}
     min-width: 82px;
     text-align: center;
   }
-  /* كيبورد عمودي منظم 3 أعمدة: 1-9 ثم × 0 ⌫ */
   .fmk-pad {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 68px));
@@ -1242,7 +1242,7 @@ footer a{color:var(--accent)}
     gap: 6px;
     margin: 10px 0 12px;
     direction: ltr;
-    max-width: 340px;
+    max-width: 260px;
   }
   .fmk-cell {
     width: 100%;
@@ -1284,15 +1284,17 @@ footer a{color:var(--accent)}
     background: #020617;
     border: 1px solid #334155;
     border-radius: 10px;
-    padding: 10px;
+    padding: 12px;
     font-family: monospace;
-    white-space: pre-wrap;
+    white-space: pre;
     direction: ltr;
     text-align: left;
-    font-size: 13px;
+    font-size: 15px;
+    line-height: 1.6;
     margin-top: 10px;
     max-width: 100%;
     box-sizing: border-box;
+    overflow-x: auto;
   }
 
   #fouadSymbolStudioPro {
@@ -1481,7 +1483,7 @@ footer a{color:var(--accent)}
       expr = n + "×" + n;
       screenEl.textContent = expr;
       makeMatrix(n);
-      outEl.textContent = "تم إنشاء مصفوفة " + n + "×" + n + ".";
+      outEl.textContent = "Matrix " + n + "×" + n + " ready.";
     };
 
     document.getElementById("fmkClrTop").onclick = () => {
@@ -1491,7 +1493,7 @@ footer a{color:var(--accent)}
 
     document.getElementById("fmkZero").onclick = () => {
       matEl.querySelectorAll(".fmk-cell").forEach(el => { el.value = "0"; });
-      outEl.textContent = "تم تصفير الخلايا.";
+      outEl.textContent = "Cleared.";
     };
 
     function getVals() {
@@ -1517,12 +1519,17 @@ footer a{color:var(--accent)}
       return sum;
     }
 
+    // عرض Transpose بشكل عمودي/طولي كما كتبته
     document.getElementById("fmkTr").onclick = () => {
       const m = getVals();
       const tr = Array.from({ length: nCur }, (_, r) =>
         Array.from({ length: nCur }, (_, c) => m[c][r])
       );
-      outEl.textContent = "Transpose (" + nCur + "×" + nCur + "):\n" + tr.map(r => "[ " + r.join(" , ") + " ]").join("\n");
+      const lines = ["Transpose (" + nCur + "×" + nCur + "):"];
+      for (let r = 0; r < nCur; r++) {
+        lines.push(tr[r].join("    "));
+      }
+      outEl.textContent = lines.join("\n");
     };
 
     document.getElementById("fmkDet").onclick = () => {
