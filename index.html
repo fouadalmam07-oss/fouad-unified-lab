@@ -1347,19 +1347,7 @@ footer a{color:var(--accent)}
   }
 </style>
 
-<section id="fouadSymbolStudioPro">
-  <div class="fss-card">
-    <h3 style="margin:0 0 10px;">✨ استوديو الرموز المطوّر</h3>
-    <div id="fssTabs" class="fss-tabs"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <input id="fssLine" type="text" placeholder="اجمع الرموز هنا لتكوين سطر..." style="flex:1;min-width:160px;background:#020617;color:#fff;border:1px solid #475569;border-radius:8px;padding:8px 10px;" />
-      <button id="fssCopy" type="button" class="fmk-act">نسخ السطر</button>
-      <button id="fssClear" type="button" class="fmk-act gray">مسح</button>
-    </div>
-    <div id="fssGrid" class="fss-grid"></div>
-    <div id="fssMsg" style="margin-top:8px;font-size:12px;color:#5eead4;">اضغط أي رمز لنسخه فوراً وإضافته للسطر.</div>
-  </div>
-</section>
+
 
 <script>
 (function() {
@@ -1538,54 +1526,6 @@ footer a{color:var(--accent)}
 
     makeMatrix(3);
   }
-
-  const SYM_CATS = {
-    "رياضيات": ["∑","∏","∫","√","∞","≈","≠","≤","≥","±","×","÷","∂","∇","∈","⊂","∪","∩","∀","∃","∴"],
-    "أسهم": ["←","↑","→","↓","↔","↕","↖","↗","↘","↙","⇐","⇒","⇔","➜","➤","↩","↪"],
-    "أرقام وشارات": ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","★","☆","✦","❖","◆","●","○","■","✓","✕"],
-    "فواصل": ["•","·","▪","▫","—","–","‖","§","¶","※","«","»","【","】","⟨","⟩"]
-  };
-  let catNow = Object.keys(SYM_CATS)[0];
-  const tabsDiv = document.getElementById("fssTabs");
-  const gridDiv = document.getElementById("fssGrid");
-  const lineInp = document.getElementById("fssLine");
-  const msgDiv = document.getElementById("fssMsg");
-
-  function doCopy(s) {
-    if (!s) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(s).catch(() => {});
-    }
-    msgDiv.textContent = "تم النسخ: " + s;
-  }
-
-  function paintSyms() {
-    tabsDiv.innerHTML = "";
-    Object.keys(SYM_CATS).forEach(cat => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "fss-tab" + (cat === catNow ? " active" : "");
-      btn.textContent = cat;
-      btn.onclick = () => { catNow = cat; paintSyms(); };
-      tabsDiv.appendChild(btn);
-    });
-    gridDiv.innerHTML = "";
-    (SYM_CATS[catNow] || []).forEach(sym => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "fss-sym";
-      b.textContent = sym;
-      b.onclick = () => {
-        lineInp.value += sym;
-        doCopy(sym);
-      };
-      gridDiv.appendChild(b);
-    });
-  }
-
-  document.getElementById("fssCopy").onclick = () => doCopy(lineInp.value);
-  document.getElementById("fssClear").onclick = () => { lineInp.value = ""; msgDiv.textContent = "تم المسح."; };
-  paintSyms();
 
   setTimeout(() => {
     hideOldSymbolBtn();
