@@ -17,17 +17,68 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);min-height:100vh}
-body{padding:clamp(12px,3vw,28px);padding-bottom:160px;line-height:1.6}
+body{padding:clamp(12px,3vw,28px);padding-top:76px;padding-bottom:160px;line-height:1.6}
 h1,h2,h3{margin:0 0 10px;font-weight:700}
 h1{font-size:clamp(1.3rem,3.5vw,2rem)}
 h2{font-size:clamp(1.1rem,2.5vw,1.4rem);color:var(--accent)}
 p{color:var(--muted);margin:6px 0}
-button{cursor:pointer;font-family:inherit;border:none;border-radius:12px;padding:10px 16px;font-weight:600;font-size:.92rem;transition:transform .15s,background .15s}
+button,input{font-family:inherit}
+button{cursor:pointer;border:none;border-radius:12px;padding:10px 16px;font-weight:600;font-size:.92rem;transition:transform .15s,background .15s}
 button:active{transform:scale(.97)}
 .btn-primary{background:var(--accent);color:#06251f}
 .btn-primary:hover{background:#6ee7de}
 .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt);margin:4px 4px 4px 0}
 .btn-ghost:hover{background:var(--panel2)}
+
+/* Floating corner controls */
+.corner-fab{
+  position:fixed;top:14px;width:48px;height:48px;border-radius:50%;
+  background:var(--panel);border:1px solid var(--line);color:var(--txt);
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+  box-shadow:var(--shadow);z-index:160;transition:transform .15s,border-color .15s,background .15s
+}
+.corner-fab:hover{border-color:var(--accent);background:var(--panel2)}
+#menu-fab{right:14px}
+#globe-fab{left:14px}
+
+/* Popover menus */
+.corner-popover{
+  display:none;position:fixed;top:70px;width:min(320px,calc(100vw - 28px));
+  max-height:72vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);z-index:170;
+  animation:fadeIn .2s ease-out
+}
+.corner-popover.open{display:block}
+#menu-popover{right:14px}
+#globe-popover{left:14px}
+
+.popover-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.popover-title strong{color:var(--accent);font-size:.95rem}
+.popover-close{background:var(--panel2);color:var(--txt);padding:4px 10px;font-size:.8rem;border:1px solid var(--line)}
+
+.menu-list{display:flex;flex-direction:column;gap:6px}
+.menu-item{
+  width:100%;text-align:start;background:var(--bg2);color:var(--txt);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem;
+  display:flex;justify-content:space-between;align-items:center;text-decoration:none
+}
+.menu-item:hover{border-color:var(--accent);background:var(--panel2)}
+.menu-sep{height:1px;background:var(--line);margin:6px 0}
+
+#lang-search{
+  width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);
+  border-radius:10px;padding:9px 12px;font-size:.88rem;margin-bottom:10px
+}
+#lang-search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.globe-lang-list{display:grid;grid-template-columns:1fr;gap:6px}
+.globe-lang-btn{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg2);color:var(--txt);border:1px solid var(--line);
+  border-radius:10px;padding:9px 12px;font-size:.86rem;text-align:start
+}
+.globe-lang-btn:hover,.globe-lang-btn.active{border-color:var(--accent);background:var(--panel2)}
+.globe-lang-btn span.code{font-family:var(--mono);color:var(--accent);font-size:.78rem}
+
 header.lab-header{max-width:1100px;margin:0 auto 24px;text-align:center}
 main.lab-main{max-width:1100px;margin:0 auto}
 footer.lab-footer{max-width:1100px;margin:40px auto 0;text-align:center;color:var(--muted);font-size:.85rem}
@@ -105,46 +156,82 @@ footer a{color:var(--accent)}
 </style>
 </head>
 <body>
+<!-- Corner Controls -->
+<button id="menu-fab" class="corner-fab" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-popover">☰</button>
+<button id="globe-fab" class="corner-fab" type="button" aria-label="Language" aria-expanded="false" aria-controls="globe-popover">🌐</button>
+
+<!-- Menu Popover -->
+<nav id="menu-popover" class="corner-popover" aria-label="Menu">
+  <div class="popover-title">
+    <strong data-i18n="menuTitle">القائمة</strong>
+    <button type="button" class="popover-close" data-pop-close>✕</button>
+  </div>
+  <div class="menu-list">
+    <button type="button" class="menu-item" data-open="ctx-password"><span data-i18n="pwTitle">🔑 كلمة المرور</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="ctx-network"><span data-i18n="netTitle">🌐 الشبكة</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="termux-langs"><span data-i18n="langTitle">💻 اللغات البرمجية</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="quick-projects"><span data-i18n="projTitle">📁 المشاريع الأربعة</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="symbols-studio"><span data-i18n="symTitle">✨ استوديو الرموز</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="matrix-builder"><span data-i18n="mxTitle">🔢 المصفوفات</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="rubik"><span data-i18n="rubikTitle">🧊 روبيك</span><span>›</span></button>
+    <div class="menu-sep"></div>
+    <a class="menu-item" href="./projects/PPPP/">🧩 PPPP <span>↗</span></a>
+    <a class="menu-item" href="./projects/password-generator-Verification/">🔑 Password Verification <span>↗</span></a>
+    <a class="menu-item" href="./projects/Fouad-Triplet-Conjecture/">📐 Fouad Triplet <span>↗</span></a>
+    <a class="menu-item" href="./projects/interactive-code-lab/">🧪 Interactive Code Lab <span>↗</span></a>
+  </div>
+</nav>
+
+<!-- Globe Language & Search Popover -->
+<aside id="globe-popover" class="corner-popover" aria-label="Language Selector">
+  <div class="popover-title">
+    <strong data-i18n="globeTitle">اللغات والترجمة</strong>
+    <button type="button" class="popover-close" data-pop-close>✕</button>
+  </div>
+  <input id="lang-search" type="search" autocomplete="off" placeholder="ابحث عن لغة... (Search language)">
+  <div id="globe-lang-list" class="globe-lang-list"></div>
+</aside>
+
 <header class="lab-header">
-  <h1>⚡ الأدوات الرئيسية</h1>
-  <p>Fouad Unified Lab — اختر القسم من الخيارات لفتحه</p>
+  <h1 data-i18n="mainHeading">⚡ الأدوات الرئيسية</h1>
+  <p data-i18n="mainSub">Fouad Unified Lab — اختر القسم من الخيارات لفتحه</p>
 </header>
 
 <main class="lab-main">
   <section id="center-three-hub" aria-label="البطاقات الرئيسية">
     <article class="hub-card">
-      <h3>🔑 كلمة المرور</h3>
-      <p>توليد كلمات المرور والتحقق من قوتها محلياً عبر Web Crypto.</p>
-      <button class="btn-primary" data-open="ctx-password">فتح المولّد</button>
+      <h3 data-i18n="cardPwTitle">🔑 كلمة المرور</h3>
+      <p data-i18n="cardPwDesc">توليد كلمات المرور والتحقق من قوتها محلياً عبر Web Crypto.</p>
+      <button class="btn-primary" data-open="ctx-password" data-i18n="openGen">فتح المولّد</button>
     </article>
     <article class="hub-card">
-      <h3>🌐 الشبكة</h3>
-      <p>فحص حالة الاتصال وزمن الاستجابة ومعلومات المتصفح والجهاز.</p>
-      <button class="btn-primary" data-open="ctx-network">فحص الشبكة</button>
+      <h3 data-i18n="cardNetTitle">🌐 الشبكة</h3>
+      <p data-i18n="cardNetDesc">فحص حالة الاتصال وزمن الاستجابة ومعلومات المتصفح والجهاز.</p>
+      <button class="btn-primary" data-open="ctx-network" data-i18n="openNet">فحص الشبكة</button>
     </article>
     <article class="hub-card">
-      <h3>💻 اللغات البرمجية</h3>
-      <p>أوامر Termux للغات البرمجية جاهزة بنقرة نسخ.</p>
-      <button class="btn-primary" data-open="termux-langs">استعراض</button>
+      <h3 data-i18n="cardLangTitle">💻 اللغات البرمجية</h3>
+      <p data-i18n="cardLangDesc">أوامر Termux للغات البرمجية جاهزة بنقرة نسخ.</p>
+      <button class="btn-primary" data-open="termux-langs" data-i18n="openBrowse">استعراض</button>
     </article>
   </section>
 
   <div style="margin-bottom:24px;text-align:center">
-    <button class="btn-ghost" data-open="quick-projects">📁 المشاريع الأربعة</button>
-    <button class="btn-ghost" data-open="symbols-studio">✨ استوديو الرموز</button>
-    <button class="btn-ghost" data-open="matrix-builder">🔢 المصفوفات</button>
-    <button class="btn-ghost" data-open="rubik">🧊 روبيك</button>
+    <button class="btn-ghost" data-open="quick-projects" data-i18n="projBtn">📁 المشاريع الأربعة</button>
+    <button class="btn-ghost" data-open="symbols-studio" data-i18n="symBtn">✨ استوديو الرموز</button>
+    <button class="btn-ghost" data-open="matrix-builder" data-i18n="mxBtn">🔢 المصفوفات</button>
+    <button class="btn-ghost" data-open="rubik" data-i18n="rubikBtn">🧊 روبيك</button>
   </div>
 
   <section class="section-panel" id="ctx-password">
-    <div class="panel-head"><h2>🔑 مولّد كلمة المرور</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="panel-head"><h2 data-i18n="pwTitle">🔑 مولّد كلمة المرور</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
     <div class="pw-display">
       <input id="pw-out" type="text" readonly placeholder="اضغط توليد...">
-      <button class="btn-primary" id="pw-gen">توليد</button>
-      <button class="btn-ghost" id="pw-copy">نسخ</button>
+      <button class="btn-primary" id="pw-gen" data-i18n="genBtn">توليد</button>
+      <button class="btn-ghost" id="pw-copy" data-i18n="copyBtn">نسخ</button>
     </div>
     <div class="pw-options">
-      <label>الطول: <input type="range" id="pw-len" min="8" max="64" value="20"><span id="pw-len-v">20</span></label>
+      <label><span data-i18n="lenLabel">الطول:</span> <input type="range" id="pw-len" min="8" max="64" value="20"><span id="pw-len-v">20</span></label>
       <label><input type="checkbox" id="pw-lower" checked>a-z</label>
       <label><input type="checkbox" id="pw-upper" checked>A-Z</label>
       <label><input type="checkbox" id="pw-digits" checked>0-9</label>
@@ -154,18 +241,18 @@ footer a{color:var(--accent)}
   </section>
 
   <section class="section-panel" id="ctx-network">
-    <div class="panel-head"><h2>🌐 فحص الشبكة</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="panel-head"><h2 data-i18n="netTitle">🌐 فحص الشبكة</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
     <div class="net-grid" id="net-grid"></div>
-    <button class="btn-primary" id="net-test">قياس زمن الاستجابة</button>
+    <button class="btn-primary" id="net-test" data-i18n="pingBtn">قياس زمن الاستجابة</button>
   </section>
 
   <section class="section-panel" id="termux-langs">
-    <div class="panel-head"><h2>💻 اللغات البرمجية وأوامر Termux</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="panel-head"><h2 data-i18n="langTitle">💻 اللغات البرمجية وأوامر Termux</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
     <div class="lang-grid" id="lang-grid"></div>
   </section>
 
   <section class="section-panel" id="quick-projects">
-    <div class="panel-head"><h2>📁 المشاريع الأربعة الموحدة</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
+    <div class="panel-head"><h2 data-i18n="projTitle">📁 المشاريع الأربعة الموحدة</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
     <div class="projects-grid">
       <a class="project-btn" href="./projects/PPPP/">🧩 <span>PPPP</span></a>
       <a class="project-btn" href="./projects/password-generator-Verification/">🔑 <span>Password Verification</span></a>
@@ -175,24 +262,24 @@ footer a{color:var(--accent)}
   </section>
 
   <section class="section-panel" id="rubik">
-    <div class="panel-head"><h2>🧊 روبيك (3×3 تجريبي)</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
-    <p>اضغط أي مربع لتدويره بين الألوان.</p>
+    <div class="panel-head"><h2 data-i18n="rubikTitle">🧊 روبيك (3×3 تجريبي)</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
+    <p data-i18n="rubikHint">اضغط أي مربع لتدويره بين الألوان.</p>
     <div id="rubik-view"></div>
-    <button class="btn-ghost" id="rubik-reset">إعادة تعيين</button>
+    <button class="btn-ghost" id="rubik-reset" data-i18n="resetBtn">إعادة تعيين</button>
   </section>
 
   <section class="section-panel" id="matrix-builder">
-    <div class="panel-head"><h2>🔢 منشئ مصفوفة 3×3</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
-    <p>أدخل مصفوفة 3×3:</p>
+    <div class="panel-head"><h2 data-i18n="mxTitle">🔢 منشئ مصفوفة 3×3</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
+    <p data-i18n="mxHint">أدخل مصفوفة 3×3:</p>
     <div id="mx-inputs"></div>
-    <button class="btn-primary" id="mx-transpose">نقل (Transpose)</button>
-    <button class="btn-ghost" id="mx-det">المحدد (Det)</button>
+    <button class="btn-primary" id="mx-transpose" data-i18n="trBtn">نقل (Transpose)</button>
+    <button class="btn-ghost" id="mx-det" data-i18n="detBtn">المحدد (Det)</button>
     <div class="mx-out" id="mx-out">—</div>
   </section>
 
   <section class="section-panel" id="symbols-studio">
-    <div class="panel-head"><h2>✨ استوديو الرموز</h2><button class="panel-close" data-close>إغلاق ✕</button></div>
-    <p>اضغط أي رمز لنسخه.</p>
+    <div class="panel-head"><h2 data-i18n="symTitle">✨ استوديو الرموز</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
+    <p data-i18n="symHint">اضغط أي رمز لنسخه.</p>
     <div class="sym-grid" id="sym-grid"></div>
   </section>
 </main>
@@ -203,7 +290,7 @@ footer a{color:var(--accent)}
 
 <div id="floor-mirror">
   <video id="mirror-video" autoplay playsinline muted></video>
-  <div class="mirror-ph">المرآة الأرضية<br>الكاميرا متوقفة</div>
+  <div class="mirror-ph" id="mirror-ph-text">المرآة الأرضية<br>الكاميرا متوقفة</div>
   <div class="mirror-actions"><button class="btn-primary" id="mirror-toggle" aria-pressed="false">تشغيل</button></div>
 </div>
 
@@ -225,6 +312,157 @@ footer a{color:var(--accent)}
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
   }
 
+  /* ---------- Languages & Globe Translation ---------- */
+  const LANGUAGES = [
+    { code: 'ar', native: 'العربية', english: 'Arabic', dir: 'rtl' },
+    { code: 'en', native: 'English', english: 'English', dir: 'ltr' },
+    { code: 'fr', native: 'Français', english: 'French', dir: 'ltr' },
+    { code: 'es', native: 'Español', english: 'Spanish', dir: 'ltr' },
+    { code: 'de', native: 'Deutsch', english: 'German', dir: 'ltr' },
+    { code: 'tr', native: 'Türkçe', english: 'Turkish', dir: 'ltr' },
+    { code: 'ru', native: 'Русский', english: 'Russian', dir: 'ltr' },
+    { code: 'ja', native: '日本語', english: 'Japanese', dir: 'ltr' },
+    { code: 'zh', native: '中文', english: 'Chinese', dir: 'ltr' },
+    { code: 'hi', native: 'हिन्दी', english: 'Hindi', dir: 'ltr' },
+    { code: 'pt', native: 'Português', english: 'Portuguese', dir: 'ltr' },
+    { code: 'it', native: 'Italiano', english: 'Italian', dir: 'ltr' }
+  ];
+
+  const I18N = {
+    ar: {
+      menuTitle: 'القائمة', globeTitle: 'اللغات والترجمة', searchPh: 'ابحث عن لغة... (Search language)',
+      mainHeading: '⚡ الأدوات الرئيسية', mainSub: 'Fouad Unified Lab — اختر القسم من الخيارات لفتحه',
+      cardPwTitle: '🔑 كلمة المرور', cardPwDesc: 'توليد كلمات المرور والتحقق من قوتها محلياً عبر Web Crypto.', openGen: 'فتح المولّد',
+      cardNetTitle: '🌐 الشبكة', cardNetDesc: 'فحص حالة الاتصال وزمن الاستجابة ومعلومات المتصفح والجهاز.', openNet: 'فحص الشبكة',
+      cardLangTitle: '💻 اللغات البرمجية', cardLangDesc: 'أوامر Termux للغات البرمجية جاهزة بنقرة نسخ.', openBrowse: 'استعراض',
+      projBtn: '📁 المشاريع الأربعة', symBtn: '✨ استوديو الرموز', mxBtn: '🔢 المصفوفات', rubikBtn: '🧊 روبيك',
+      pwTitle: '🔑 مولّد كلمة المرور', netTitle: '🌐 فحص الشبكة', langTitle: '💻 اللغات البرمجية وأوامر Termux',
+      projTitle: '📁 المشاريع الأربعة الموحدة', rubikTitle: '🧊 روبيك (3×3 تجريبي)', mxTitle: '🔢 منشئ مصفوفة 3×3', symTitle: '✨ استوديو الرموز',
+      closeBtn: 'إغلاق ✕', genBtn: 'توليد', copyBtn: 'نسخ', lenLabel: 'الطول:', pingBtn: 'قياس زمن الاستجابة',
+      rubikHint: 'اضغط أي مربع لتدويره بين الألوان.', resetBtn: 'إعادة تعيين', mxHint: 'أدخل مصفوفة 3×3:',
+      trBtn: 'نقل (Transpose)', detBtn: 'المحدد (Det)', symHint: 'اضغط أي رمز لنسخه.',
+      mirrorOff: 'المرآة الأرضية<br>الكاميرا متوقفة', mirrorOnBtn: 'تشغيل', mirrorStopBtn: 'إيقاف',
+      copied: 'تم النسخ', langApplied: 'تم تغيير اللغة إلى'
+    },
+    en: {
+      menuTitle: 'Menu', globeTitle: 'Languages & Translation', searchPh: 'Search language...',
+      mainHeading: '⚡ Main Tools', mainSub: 'Fouad Unified Lab — Select a section from the options to open',
+      cardPwTitle: '🔑 Password', cardPwDesc: 'Generate strong passwords and check strength locally via Web Crypto.', openGen: 'Open Generator',
+      cardNetTitle: '🌐 Network', cardNetDesc: 'Check connection status, latency, browser, and device info.', openNet: 'Check Network',
+      cardLangTitle: '💻 Programming Languages', cardLangDesc: 'Ready-to-copy Termux commands for programming languages.', openBrowse: 'Browse',
+      projBtn: '📁 Four Projects', symBtn: '✨ Symbols Studio', mxBtn: '🔢 Matrices', rubikBtn: '🧊 Rubik',
+      pwTitle: '🔑 Password Generator', netTitle: '🌐 Network Check', langTitle: '💻 Programming Languages & Termux',
+      projTitle: '📁 Four Unified Projects', rubikTitle: '🧊 Rubik (3×3 Demo)', mxTitle: '🔢 3×3 Matrix Builder', symTitle: '✨ Symbols Studio',
+      closeBtn: 'Close ✕', genBtn: 'Generate', copyBtn: 'Copy', lenLabel: 'Length:', pingBtn: 'Measure Latency',
+      rubikHint: 'Tap any square to cycle its color.', resetBtn: 'Reset', mxHint: 'Enter a 3×3 matrix:',
+      trBtn: 'Transpose', detBtn: 'Determinant', symHint: 'Tap any symbol to copy it.',
+      mirrorOff: 'Floor Mirror<br>Camera Off', mirrorOnBtn: 'Start', mirrorStopBtn: 'Stop',
+      copied: 'Copied', langApplied: 'Language switched to'
+    }
+  };
+
+  function getDict(code) {
+    if (I18N[code]) return I18N[code];
+    const meta = LANGUAGES.find(l => l.code === code) || LANGUAGES[1];
+    return {
+      ...I18N.en,
+      globeTitle: `${meta.native} (${meta.english})`,
+      searchPh: `Search ${meta.english} / language...`,
+      langApplied: `${meta.native} (${meta.english})`
+    };
+  }
+
+  let currentLang = (() => {
+    try { return localStorage.getItem('lab:lang') || 'ar'; } catch (_) { return 'ar'; }
+  })();
+
+  const mirrorPhEl = $('#mirror-ph-text');
+  const mirrorToggleEl = $('#mirror-toggle');
+  const langSearchEl = $('#lang-search');
+  const globeLangListEl = $('#globe-lang-list');
+  let mirrorLive = false;
+
+  function applyLanguage(code) {
+    const meta = LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+    currentLang = meta.code;
+    const t = getDict(currentLang);
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = meta.dir;
+    try { localStorage.setItem('lab:lang', currentLang); } catch (_) {}
+
+    $$('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (t[k] !== undefined) el.textContent = t[k];
+    });
+    langSearchEl.placeholder = t.searchPh;
+    mirrorPhEl.innerHTML = t.mirrorOff;
+    mirrorToggleEl.textContent = mirrorLive ? t.mirrorStopBtn : t.mirrorOnBtn;
+    renderGlobeLanguages(langSearchEl.value);
+  }
+
+  function renderGlobeLanguages(query = '') {
+    const q = query.trim().toLowerCase();
+    const filtered = LANGUAGES.filter(l =>
+      !q ||
+      l.code.toLowerCase().includes(q) ||
+      l.native.toLowerCase().includes(q) ||
+      l.english.toLowerCase().includes(q)
+    );
+    globeLangListEl.replaceChildren(...filtered.map(l => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'globe-lang-btn' + (l.code === currentLang ? ' active' : '');
+      const left = document.createElement('span');
+      left.textContent = `${l.native} — ${l.english}`;
+      const right = document.createElement('span');
+      right.className = 'code';
+      right.textContent = `${l.code.toUpperCase()} · ${l.dir.toUpperCase()}`;
+      btn.append(left, right);
+      btn.addEventListener('click', () => {
+        applyLanguage(l.code);
+        toast(`${getDict(l.code).langApplied}: ${l.native}`);
+        closePopovers();
+      });
+      return btn;
+    }));
+  }
+
+  langSearchEl.addEventListener('input', () => renderGlobeLanguages(langSearchEl.value));
+
+  /* ---------- Popovers (Menu & Globe) ---------- */
+  const menuFab = $('#menu-fab');
+  const globeFab = $('#globe-fab');
+  const menuPop = $('#menu-popover');
+  const globePop = $('#globe-popover');
+
+  function closePopovers() {
+    menuPop.classList.remove('open');
+    globePop.classList.remove('open');
+    menuFab.setAttribute('aria-expanded', 'false');
+    globeFab.setAttribute('aria-expanded', 'false');
+  }
+
+  function togglePopover(pop, fab, otherPop, otherFab) {
+    const willOpen = !pop.classList.contains('open');
+    otherPop.classList.remove('open');
+    otherFab.setAttribute('aria-expanded', 'false');
+    pop.classList.toggle('open', willOpen);
+    fab.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen && pop === globePop) {
+      langSearchEl.value = '';
+      renderGlobeLanguages('');
+      setTimeout(() => langSearchEl.focus(), 20);
+    }
+  }
+
+  menuFab.addEventListener('click', e => { e.stopPropagation(); togglePopover(menuPop, menuFab, globePop, globeFab); });
+  globeFab.addEventListener('click', e => { e.stopPropagation(); togglePopover(globePop, globeFab, menuPop, menuFab); });
+  $$('[data-pop-close]').forEach(b => b.addEventListener('click', closePopovers));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.corner-popover') && !e.target.closest('.corner-fab')) closePopovers();
+  });
+
+  /* ---------- Sections ---------- */
   const panels = $$('.section-panel');
   const LAST_KEY = 'lab:lastSection';
 
@@ -236,6 +474,7 @@ footer a{color:var(--accent)}
     if (!id) return;
     const target = document.getElementById(id);
     if (!target || !panels.includes(target)) return;
+    closePopovers();
     panels.forEach(p => p.classList.toggle('active', p === target));
     if (!opts.noScroll) target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     try { localStorage.setItem(LAST_KEY, id); } catch (_) {}
@@ -259,7 +498,7 @@ footer a{color:var(--accent)}
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeAll();
+    if (e.key === 'Escape') { closePopovers(); closeAll(); }
   });
 
   window.addEventListener('hashchange', () => {
@@ -272,13 +511,13 @@ footer a{color:var(--accent)}
   })();
   if (initial) openSection(initial, { noFocus: true, noScroll: true });
 
-  const mirror    = $('#floor-mirror');
-  const video     = $('#mirror-video');
-  const toggleBtn = $('#mirror-toggle');
-  let stream = null;
+  /* ---------- Floor Mirror ---------- */
+  const mirror = $('#floor-mirror');
+  const video  = $('#mirror-video');
+  let stream   = null;
 
   async function startMirror() {
-    if (!navigator.mediaDevices?.getUserMedia) { toast('الكاميرا غير مدعومة'); return; }
+    if (!navigator.mediaDevices?.getUserMedia) { toast('Camera unavailable'); return; }
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'user', width: { ideal: 640 } },
@@ -286,11 +525,12 @@ footer a{color:var(--accent)}
       });
       video.srcObject = stream;
       await video.play().catch(() => {});
+      mirrorLive = true;
       mirror.classList.add('live');
-      toggleBtn.textContent = 'إيقاف';
-      toggleBtn.setAttribute('aria-pressed', 'true');
+      mirrorToggleEl.textContent = getDict(currentLang).mirrorStopBtn;
+      mirrorToggleEl.setAttribute('aria-pressed', 'true');
     } catch (err) {
-      toast('تعذّر الوصول للكاميرا');
+      toast('Camera access failed');
       console.warn('mirror:', err);
       if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
     }
@@ -299,15 +539,17 @@ footer a{color:var(--accent)}
   function stopMirror() {
     if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
     video.srcObject = null;
+    mirrorLive = false;
     mirror.classList.remove('live');
-    toggleBtn.textContent = 'تشغيل';
-    toggleBtn.setAttribute('aria-pressed', 'false');
+    mirrorToggleEl.textContent = getDict(currentLang).mirrorOnBtn;
+    mirrorToggleEl.setAttribute('aria-pressed', 'false');
   }
 
-  toggleBtn.addEventListener('click', () => stream ? stopMirror() : startMirror());
+  mirrorToggleEl.addEventListener('click', () => stream ? stopMirror() : startMirror());
   window.addEventListener('pagehide', stopMirror);
   window.addEventListener('beforeunload', stopMirror);
 
+  /* ---------- Password Generator ---------- */
   const pwOut  = $('#pw-out');
   const pwLen  = $('#pw-len');
   const pwLenV = $('#pw-len-v');
@@ -377,7 +619,7 @@ footer a{color:var(--accent)}
       digits:  $('#pw-digits').checked,
       symbols: $('#pw-symbols').checked
     });
-    if (!pw) { toast('اختر نوعاً واحداً على الأقل'); return; }
+    if (!pw) { toast('Select at least one character set'); return; }
     pwOut.value = pw;
     updateStrength(pw);
   });
@@ -399,20 +641,21 @@ footer a{color:var(--accent)}
 
   $('#pw-copy').addEventListener('click', async () => {
     if (!pwOut.value) return;
-    toast(await copyText(pwOut.value) ? 'تم النسخ' : 'فشل النسخ');
+    toast(await copyText(pwOut.value) ? getDict(currentLang).copied : 'Copy failed');
   });
 
+  /* ---------- Network ---------- */
   const netGrid = $('#net-grid');
   function renderNet(extra = {}) {
     const items = [
-      ['الحالة',       navigator.onLine ? 'متصل ✓' : 'غير متصل ✕'],
-      ['المتصفح',      navigator.userAgent.split(' ').slice(-2).join(' ') || '—'],
-      ['اللغة',        navigator.language || '—'],
-      ['المنصة',       navigator.platform || '—'],
-      ['النواة',       navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' cores' : '—'],
-      ['الذاكرة',      navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '—'],
-      ['نوع الاتصال',  navigator.connection?.effectiveType || '—'],
-      ['زمن الاستجابة', extra.latency != null ? extra.latency + ' ms' : '—']
+      ['Status',   navigator.onLine ? 'Online ✓' : 'Offline ✕'],
+      ['Browser',  navigator.userAgent.split(' ').slice(-2).join(' ') || '—'],
+      ['Language', navigator.language || '—'],
+      ['Platform', navigator.platform || '—'],
+      ['Cores',    navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' cores' : '—'],
+      ['Memory',   navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '—'],
+      ['Network',  navigator.connection?.effectiveType || '—'],
+      ['Latency',  extra.latency != null ? extra.latency + ' ms' : '—']
     ];
     netGrid.replaceChildren(...items.map(([l, v]) => {
       const div = document.createElement('div');
@@ -426,8 +669,6 @@ footer a{color:var(--accent)}
     }));
   }
   renderNet();
-  window.addEventListener('online',  () => { toast('عاد الاتصال');  renderNet(); });
-  window.addEventListener('offline', () => { toast('انقطع الاتصال'); renderNet(); });
 
   $('#net-test').addEventListener('click', async () => {
     renderNet({ latency: null });
@@ -441,12 +682,13 @@ footer a{color:var(--accent)}
       await fetch(url.toString(), { cache: 'no-store', method: 'HEAD', signal: ctrl.signal });
       renderNet({ latency: Math.round(performance.now() - t0) });
     } catch (_) {
-      renderNet({ latency: 'فشل' });
+      renderNet({ latency: 'Failed' });
     } finally {
       clearTimeout(tmo);
     }
   });
 
+  /* ---------- Termux Languages ---------- */
   const langs = [
     ['Python',  'pkg install python'],
     ['Node.js', 'pkg install nodejs'],
@@ -474,7 +716,7 @@ footer a{color:var(--accent)}
   async function handleChip(e) {
     const chip = e.target.closest('.lang-chip');
     if (!chip) return;
-    toast(await copyText(chip.dataset.cmd) ? 'تم نسخ الأمر' : chip.dataset.cmd);
+    toast(await copyText(chip.dataset.cmd) ? getDict(currentLang).copied : chip.dataset.cmd);
   }
   langGrid.addEventListener('click', handleChip);
   langGrid.addEventListener('keydown', e => {
@@ -484,6 +726,7 @@ footer a{color:var(--accent)}
     }
   });
 
+  /* ---------- Symbols Studio ---------- */
   const symbols = ['★','☆','✦','✧','❖','✺','✹','✷','✶','✵','✴','✳','✲','✱','✰','♥','♦','♣','♠','♤','♡','♢','♧','⚡','☀','☁','☂','☃','❄','☄','→','←','↑','↓','↔','↕','⇒','⇐','⇑','⇓','⟶','⟵','✓','✗','✘','①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','ⓐ','ⓑ','ⓒ','ⓓ','ⓔ','█','▓','▒','░','▀','▄','▌','▐','●','○','◉','◎','◈','◊','◌'];
   const symGrid = $('#sym-grid');
   symGrid.replaceChildren(...symbols.map(sym => {
@@ -498,9 +741,10 @@ footer a{color:var(--accent)}
   symGrid.addEventListener('click', async e => {
     const cell = e.target.closest('.sym-cell');
     if (!cell) return;
-    toast(await copyText(cell.dataset.sym) ? 'نسخ: ' + cell.dataset.sym : cell.dataset.sym);
+    toast(await copyText(cell.dataset.sym) ? `${getDict(currentLang).copied}: ${cell.dataset.sym}` : cell.dataset.sym);
   });
 
+  /* ---------- Rubik ---------- */
   const COLORS = ['#ff6b6b', '#3ddc97', '#4fd1c5', '#f5a623', '#7c5cff', '#e6edf6'];
   const rubikView = $('#rubik-view');
   let rubikState = [];
@@ -512,7 +756,7 @@ footer a{color:var(--accent)}
       div.style.background = color;
       div.setAttribute('role', 'button');
       div.setAttribute('tabindex', '0');
-      div.setAttribute('aria-label', 'مربع ' + (i + 1));
+      div.setAttribute('aria-label', 'Face ' + (i + 1));
       return div;
     }));
   }
@@ -530,6 +774,7 @@ footer a{color:var(--accent)}
   $('#rubik-reset').addEventListener('click', resetRubik);
   resetRubik();
 
+  /* ---------- Matrix Builder ---------- */
   const mxInputs = $('#mx-inputs');
   const mxOut    = $('#mx-out');
   mxInputs.replaceChildren(...[0, 1, 2].map(() => {
@@ -565,6 +810,8 @@ footer a{color:var(--accent)}
               + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
     mxOut.textContent = 'Determinant: ' + det;
   });
+
+  applyLanguage(currentLang);
 })();
 </script>
 </body>
