@@ -1653,25 +1653,25 @@ footer a{color:var(--accent)}
 
 
 <script id="fouadMatrixOpsScript">
+// === FOUAD_OPS_START ===
 (function() {
-  function mountMatrixOps() {
+  function ensureOpsMounted() {
     const box = document.getElementById("fouadMatrixKeypadBox");
     const matEl = document.getElementById("fmkMat");
     const outEl = document.getElementById("fmkOut");
-    if (!box || !matEl || document.getElementById("fouadOpsToggleBtn")) return;
+    if (!box || !matEl) return;
+    if (document.getElementById("fouadOpsToggleBtn") && document.getElementById("fouadMatrixOpsPanel")) return;
 
-    // 1) زر خصوصي في مكان الدائرة الخضراء لفتح/إخفاء عمليات المصفوفات
     const btn = document.createElement("button");
     btn.id = "fouadOpsToggleBtn";
     btn.type = "button";
     btn.textContent = "العمليات (+ - * ÷ =)";
-    btn.style.cssText = "float:right;margin:0 0 8px 8px;background:#0f766e;color:#f8fafc;border:1px solid #14b8a6;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;";
+    btn.style.cssText = "float:right;margin:0 0 8px 8px;background:#0f766e;color:#f8fafc;border:1px solid #14b8a6;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;z-index:5;";
     box.insertBefore(btn, box.firstChild);
 
-    // 2) لوحة مستقلة لعمليات المصفوفات (+ - * ÷ =)
     const panel = document.createElement("div");
     panel.id = "fouadMatrixOpsPanel";
-    panel.style.cssText = "display:none;background:#020617;border:1px solid #14b8a6;border-radius:10px;padding:10px;margin:8px 0 12px;direction:rtl;";
+    panel.style.cssText = "display:none;clear:both;background:#020617;border:1px solid #14b8a6;border-radius:10px;padding:10px;margin:8px 0 12px;direction:rtl;";
     panel.innerHTML = `
       <div style="font-size:12px;color:#5eead4;margin-bottom:8px;font-weight:700;">عمليات حسابية مستقلة للمصفوفات:</div>
       <div id="fmoKeys" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;direction:ltr;"></div>
@@ -1684,13 +1684,12 @@ footer a{color:var(--accent)}
         <button id="fmoEqBtn" type="button"
           style="background:#0284c7;color:#fff;border:1px solid #38bdf8;border-radius:7px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;">=</button>
       </div>
-      <div id="fmoHint" style="font-size:11px;color:#94a3b8;">+ و - يجمعان/يطرحان المعامل أو المصفوفة، * يضرب المصفوفة، ÷ يقسم على المعامل، و= ينفذ العملية.</div>
+      <div style="font-size:11px;color:#94a3b8;">+ جمع، - طرح، * ضرب، ÷ قسمة على المعامل، و= لتنفيذ العملية.</div>
     `;
     matEl.insertAdjacentElement("beforebegin", panel);
 
-    btn.addEventListener("click", () => {
-      const shown = panel.style.display !== "none";
-      panel.style.display = shown ? "none" : "block";
+    btn.addEventListener("click", function() {
+      panel.style.display = (panel.style.display === "none") ? "block" : "none";
     });
 
     const ops = ["+", "-", "*", "÷", "="];
@@ -1749,8 +1748,7 @@ footer a{color:var(--accent)}
       if (outEl) {
         const lines = ["Result (" + currentOp + " " + val + ") [" + n + "×" + n + "]:"];
         res.forEach(row => lines.push(row.map(x => Number(x.toFixed(4))).join("    ")));
-        outEl.textContent = lines.join("
-");
+        outEl.textContent = lines.join("\n");
       }
     }
 
@@ -1761,7 +1759,7 @@ footer a{color:var(--accent)}
       b.style.cssText = "min-width:42px;height:36px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;border:1px solid " +
         (sym === "=" ? "#38bdf8" : (sym === currentOp ? "#14b8a6" : "#334155")) + ";background:" +
         (sym === "=" ? "#0284c7" : (sym === currentOp ? "#0d9488" : "#1e293b")) + ";color:#f8fafc;";
-      b.onclick = () => {
+      b.onclick = function() {
         if (sym === "=") {
           applyOperation();
         } else {
@@ -1783,9 +1781,12 @@ footer a{color:var(--accent)}
     eqBtn.addEventListener("click", applyOperation);
   }
 
-  setTimeout(mountMatrixOps, 450);
-  setTimeout(mountMatrixOps, 1400);
+  ensureOpsMounted();
+  const obs = new MutationObserver(ensureOpsMounted);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(ensureOpsMounted, 800);
 })();
+// === FOUAD_OPS_END ===
 </script>
 
 <!--FOUAD_LAB_UPGRADE_END-->
