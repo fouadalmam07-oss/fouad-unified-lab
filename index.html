@@ -63,7 +63,6 @@ button:active{transform:scale(.97)}
   display:flex;justify-content:space-between;align-items:center;text-decoration:none
 }
 .menu-item:hover{border-color:var(--accent);background:var(--panel2)}
-.menu-sep{height:1px;background:var(--line);margin:6px 0}
 
 #lang-search{
   width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);
@@ -128,10 +127,6 @@ footer a{color:var(--accent)}
 .lang-chip:hover,.lang-chip:focus-visible{border-color:var(--accent);outline:none}
 .lang-chip small{display:block;color:var(--muted);font-size:.72rem;margin-top:4px;font-family:var(--font)}
 
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
-.project-btn{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--txt);text-align:center;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;text-decoration:none}
-.project-btn:hover{background:var(--panel);border-color:var(--accent2)}
-
 .sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:12px 0}
 .sym-cell{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:1.4rem;cursor:pointer;transition:background .15s,border-color .15s}
 .sym-cell:hover,.sym-cell:focus-visible{background:var(--panel2);border-color:var(--accent);outline:none}
@@ -167,18 +162,12 @@ footer a{color:var(--accent)}
     <button type="button" class="popover-close" data-pop-close>✕</button>
   </div>
   <div class="menu-list">
-    <button type="button" class="menu-item" data-open="ctx-password"><span data-i18n="pwTitle">🔑 كلمة المرور</span><span>›</span></button>
-    <button type="button" class="menu-item" data-open="ctx-network"><span data-i18n="netTitle">🌐 الشبكة</span><span>›</span></button>
-    <button type="button" class="menu-item" data-open="termux-langs"><span data-i18n="langTitle">💻 اللغات البرمجية</span><span>›</span></button>
-    <button type="button" class="menu-item" data-open="quick-projects"><span data-i18n="projTitle">📁 المشاريع الأربعة</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="ctx-password"><span data-i18n="pwTitle">🔑 مولّد كلمة المرور</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="ctx-network"><span data-i18n="netTitle">🌐 فحص الشبكة</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="termux-langs"><span data-i18n="langTitle">💻 اللغات البرمجية وأوامر Termux</span><span>›</span></button>
     <button type="button" class="menu-item" data-open="symbols-studio"><span data-i18n="symTitle">✨ استوديو الرموز</span><span>›</span></button>
-    <button type="button" class="menu-item" data-open="matrix-builder"><span data-i18n="mxTitle">🔢 المصفوفات</span><span>›</span></button>
-    <button type="button" class="menu-item" data-open="rubik"><span data-i18n="rubikTitle">🧊 روبيك</span><span>›</span></button>
-    <div class="menu-sep"></div>
-    <a class="menu-item" href="./projects/PPPP/">🧩 PPPP <span>↗</span></a>
-    <a class="menu-item" href="./projects/password-generator-Verification/">🔑 Password Verification <span>↗</span></a>
-    <a class="menu-item" href="./projects/Fouad-Triplet-Conjecture/">📐 Fouad Triplet <span>↗</span></a>
-    <a class="menu-item" href="./projects/interactive-code-lab/">🧪 Interactive Code Lab <span>↗</span></a>
+    <button type="button" class="menu-item" data-open="matrix-builder"><span data-i18n="mxTitle">🔢 منشئ مصفوفة 3×3</span><span>›</span></button>
+    <button type="button" class="menu-item" data-open="rubik"><span data-i18n="rubikTitle">🧊 روبيك (3×3 تجريبي)</span><span>›</span></button>
   </div>
 </nav>
 
@@ -217,7 +206,6 @@ footer a{color:var(--accent)}
   </section>
 
   <div style="margin-bottom:24px;text-align:center">
-    <button class="btn-ghost" data-open="quick-projects" data-i18n="projBtn">📁 المشاريع الأربعة</button>
     <button class="btn-ghost" data-open="symbols-studio" data-i18n="symBtn">✨ استوديو الرموز</button>
     <button class="btn-ghost" data-open="matrix-builder" data-i18n="mxBtn">🔢 المصفوفات</button>
     <button class="btn-ghost" data-open="rubik" data-i18n="rubikBtn">🧊 روبيك</button>
@@ -249,16 +237,6 @@ footer a{color:var(--accent)}
   <section class="section-panel" id="termux-langs">
     <div class="panel-head"><h2 data-i18n="langTitle">💻 اللغات البرمجية وأوامر Termux</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
     <div class="lang-grid" id="lang-grid"></div>
-  </section>
-
-  <section class="section-panel" id="quick-projects">
-    <div class="panel-head"><h2 data-i18n="projTitle">📁 المشاريع الأربعة الموحدة</h2><button class="panel-close" data-close data-i18n="closeBtn">إغلاق ✕</button></div>
-    <div class="projects-grid">
-      <a class="project-btn" href="./projects/PPPP/">🧩 <span>PPPP</span></a>
-      <a class="project-btn" href="./projects/password-generator-Verification/">🔑 <span>Password Verification</span></a>
-      <a class="project-btn" href="./projects/Fouad-Triplet-Conjecture/">📐 <span>Fouad Triplet</span></a>
-      <a class="project-btn" href="./projects/interactive-code-lab/">🧪 <span>Interactive Code Lab</span></a>
-    </div>
   </section>
 
   <section class="section-panel" id="rubik">
@@ -335,9 +313,9 @@ footer a{color:var(--accent)}
       cardPwTitle: '🔑 كلمة المرور', cardPwDesc: 'توليد كلمات المرور والتحقق من قوتها محلياً عبر Web Crypto.', openGen: 'فتح المولّد',
       cardNetTitle: '🌐 الشبكة', cardNetDesc: 'فحص حالة الاتصال وزمن الاستجابة ومعلومات المتصفح والجهاز.', openNet: 'فحص الشبكة',
       cardLangTitle: '💻 اللغات البرمجية', cardLangDesc: 'أوامر Termux للغات البرمجية جاهزة بنقرة نسخ.', openBrowse: 'استعراض',
-      projBtn: '📁 المشاريع الأربعة', symBtn: '✨ استوديو الرموز', mxBtn: '🔢 المصفوفات', rubikBtn: '🧊 روبيك',
+      symBtn: '✨ استوديو الرموز', mxBtn: '🔢 المصفوفات', rubikBtn: '🧊 روبيك',
       pwTitle: '🔑 مولّد كلمة المرور', netTitle: '🌐 فحص الشبكة', langTitle: '💻 اللغات البرمجية وأوامر Termux',
-      projTitle: '📁 المشاريع الأربعة الموحدة', rubikTitle: '🧊 روبيك (3×3 تجريبي)', mxTitle: '🔢 منشئ مصفوفة 3×3', symTitle: '✨ استوديو الرموز',
+      rubikTitle: '🧊 روبيك (3×3 تجريبي)', mxTitle: '🔢 منشئ مصفوفة 3×3', symTitle: '✨ استوديو الرموز',
       closeBtn: 'إغلاق ✕', genBtn: 'توليد', copyBtn: 'نسخ', lenLabel: 'الطول:', pingBtn: 'قياس زمن الاستجابة',
       rubikHint: 'اضغط أي مربع لتدويره بين الألوان.', resetBtn: 'إعادة تعيين', mxHint: 'أدخل مصفوفة 3×3:',
       trBtn: 'نقل (Transpose)', detBtn: 'المحدد (Det)', symHint: 'اضغط أي رمز لنسخه.',
@@ -350,9 +328,9 @@ footer a{color:var(--accent)}
       cardPwTitle: '🔑 Password', cardPwDesc: 'Generate strong passwords and check strength locally via Web Crypto.', openGen: 'Open Generator',
       cardNetTitle: '🌐 Network', cardNetDesc: 'Check connection status, latency, browser, and device info.', openNet: 'Check Network',
       cardLangTitle: '💻 Programming Languages', cardLangDesc: 'Ready-to-copy Termux commands for programming languages.', openBrowse: 'Browse',
-      projBtn: '📁 Four Projects', symBtn: '✨ Symbols Studio', mxBtn: '🔢 Matrices', rubikBtn: '🧊 Rubik',
+      symBtn: '✨ Symbols Studio', mxBtn: '🔢 Matrices', rubikBtn: '🧊 Rubik',
       pwTitle: '🔑 Password Generator', netTitle: '🌐 Network Check', langTitle: '💻 Programming Languages & Termux',
-      projTitle: '📁 Four Unified Projects', rubikTitle: '🧊 Rubik (3×3 Demo)', mxTitle: '🔢 3×3 Matrix Builder', symTitle: '✨ Symbols Studio',
+      rubikTitle: '🧊 Rubik (3×3 Demo)', mxTitle: '🔢 3×3 Matrix Builder', symTitle: '✨ Symbols Studio',
       closeBtn: 'Close ✕', genBtn: 'Generate', copyBtn: 'Copy', lenLabel: 'Length:', pingBtn: 'Measure Latency',
       rubikHint: 'Tap any square to cycle its color.', resetBtn: 'Reset', mxHint: 'Enter a 3×3 matrix:',
       trBtn: 'Transpose', detBtn: 'Determinant', symHint: 'Tap any symbol to copy it.',
@@ -509,7 +487,7 @@ footer a{color:var(--accent)}
   const initial = location.hash.slice(1) || (() => {
     try { return localStorage.getItem(LAST_KEY) || ''; } catch (_) { return ''; }
   })();
-  if (initial) openSection(initial, { noFocus: true, noScroll: true });
+  if (initial && document.getElementById(initial)) openSection(initial, { noFocus: true, noScroll: true });
 
   /* ---------- Floor Mirror ---------- */
   const mirror = $('#floor-mirror');
