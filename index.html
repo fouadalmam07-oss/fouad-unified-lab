@@ -1943,5 +1943,37 @@ footer a{color:var(--accent)}
 })();
 </script>
 <!--FOUAD_HIDE_FACES_CTRL_END-->
+<!--FOUAD_KILL_FACES_BAR_START-->
+<style>
+  #fouadFacesControls,
+  #fmkFacesCount,
+  #fmkFacesRange,
+  #fmkFacesApply {
+    display: none !important;
+  }
+</style>
+<script>
+(function() {
+  function purgeFacesBar() {
+    ["fouadFacesControls", "fmkFacesCount", "fmkFacesRange", "fmkFacesApply"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    document.querySelectorAll("div, span, button, input").forEach(function(el) {
+      if (el.id === "fouadMatrixKeypadBox" || el.id === "fouadFacesStrip") return;
+      var t = (el.textContent || "").trim();
+      if (t === "تحديث الأوجه" || (t.indexOf("الأوجه:") !== -1 && el.querySelector && el.querySelector('input[type="range"]'))) {
+        var parent = el.closest("div");
+        if (parent && parent.id !== "fouadMatrixKeypadBox") parent.remove();
+        else el.remove();
+      }
+    });
+  }
+  purgeFacesBar();
+  new MutationObserver(purgeFacesBar).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(purgeFacesBar, 400);
+})();
+</script>
+<!--FOUAD_KILL_FACES_BAR_END-->
 </body>
 </html>
