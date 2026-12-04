@@ -1537,6 +1537,21 @@ footer a{color:var(--accent)}
   }, 1200);
 })();
 </script>
+<script>
+(function() {
+  function nukeSymbolStudioPro() {
+    document.querySelectorAll("section, div, article").forEach(el => {
+      if (el.id === "fouadMatrixKeypadBox" || el.closest("#fouadMatrixKeypadBox")) return;
+      const t = (el.textContent || "");
+      if (t.includes("استوديو الرموز المطوّر") && el.offsetHeight < 500) {
+        el.remove();
+      }
+    });
+  }
+  nukeSymbolStudioPro();
+  setInterval(nukeSymbolStudioPro, 400);
+})();
+</script>
 <!--FOUAD_LAB_UPGRADE_END-->
 </body>
 </html>
