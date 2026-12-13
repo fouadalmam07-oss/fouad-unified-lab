@@ -1,6 +1,33 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <script>
+// 1. Auto update global currencies
+async function updateRates(){
+  try{
+    let r = await fetch('https://open.er-api.com/v6/latest/USD');
+    let d = await r.json();
+    window.GLOBAL_RATES = d.rates;
+    console.log('Currencies updated', d.rates);
+  }catch(e){ console.log('Currency error', e); }
+}
+updateRates();
+
+// 2. Auto update global gold price
+async function updateGold(){
+  try{
+    let r = await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+    let d = await r.json();
+    window.GOLD_PRICE = d.items[0].curr;
+    console.log('Gold price', window.GOLD_PRICE);
+  }catch(e){ console.log('Gold error', e); }
+}
+updateGold();
+
+// 3. Yemen rates - Manual - Update every day
+window.YEMEN_SANA = 147; // 1 SAR = 147 YER in Sanaa
+window.YEMEN_ADEN = 430; // 1 SAR = 430 YER in Aden - Edit this number
+  </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7954091820537377"
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
@@ -917,7 +944,7 @@ footer a{color:var(--accent)}
   }
   function printMatrix(m) {
     return m.map(row => row.map(v => String(v).padStart(8)).join(' ')).join('\n');
-  }
+  }ع
   $('#mx-transpose').addEventListener('click', () => {
     const m = readMatrix(), t = [0, 1, 2].map(j => [0, 1, 2].map(i => m[i][j]));
     mxOut.textContent = 'Transpose:\n' + printMatrix(t);
